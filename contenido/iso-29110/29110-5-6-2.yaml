@@ -1,0 +1,25 @@
+# Guía de ingeniería de sistemas, Perfil Básico (HU-23, responsable I4).
+# Estado: borrador con los datos de la tabla 6 de la guía de actividad.
+# Pendiente antes de importar (ver docs/04-contenido/familia-29110.md):
+#   - procesos y actividades tomados del texto de la norma;
+#   - al menos cinco ítems con redacción propia y cita (RN-06);
+#   - introducción, audiencia y contenido principal con redacción propia y cita;
+#   - confirmar en ISO Publicly Available Standards si es gratuita, enlace y fecha de verificación.
+familia: ISO/IEC 29110
+norma:
+  codigo: 29110-5-6-2
+  titulo: Guía de ingeniería de sistemas, Básico
+  edicion: "2014"
+  tipo: guias
+  audiencia: ""
+  perfiles: [Básico]
+  proposito: Productos que combinan hardware y software.
+  introduccion: ""
+  contenido_principal: ""
+  fuentes:
+    - "Guía de actividad práctica ISO/IEC 29110, ESPE, tabla 6."
+  normas_vinculadas: []
+  enlace_oficial: ""
+  tipo_acceso: ""
+  enlace_verificado_el: null
+apartados: []
