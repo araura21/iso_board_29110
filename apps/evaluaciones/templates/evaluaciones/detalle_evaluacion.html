@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% load indicadores %}
+{% block titulo %}{{ detalle.evaluacion.norma.codigo }} · {{ detalle.evaluacion.organizacion.nombre }}{% endblock %}
+{% block contenido %}
+{% with ev=detalle.evaluacion ind=detalle.indicador %}
+<nav aria-label="Ruta"><ol class="breadcrumb">
+  <li class="breadcrumb-item"><a href="{% url 'evaluaciones:tablero' %}">Tablero</a></li>
+  <li class="breadcrumb-item"><a href="{% url 'evaluaciones:tablero_organizacion' ev.organizacion.pk %}">{{ ev.organizacion.nombre }}</a></li>
+  <li class="breadcrumb-item active" aria-current="page">{{ ev.norma.codigo }}</li>
+</ol></nav>
+
+<h1 class="h3">{{ ev.norma.codigo }} {{ ev.norma.titulo }}</h1>
+<p class="text-body-secondary">Evaluación del {{ ev.fecha|date:"d/m/Y" }} por {{ ev.evaluador.nombre_visible }}{% if ev.cerrada %} · cerrada{% endif %}</p>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body">
+    <p class="text-body-secondary mb-1">Cumplimiento</p><p class="h4 mb-0">{{ ind.porcentaje_texto }}</p>
+  </div></div></div>
+  <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body">
+    <p class="text-body-secondary mb-1">Estado</p><p class="h4 mb-0">{% insignia_estado ind.estado %}</p>
+  </div></div></div>
+  <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body">
+    <p class="text-body-secondary mb-1">Respondidos</p><p class="h4 mb-0">{{ ind.conteo.respondidos }} de {{ ind.conteo.total }}</p>
+  </div></div></div>
+  <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body">
+    <p class="text-body-secondary mb-1">Brechas (NC o P)</p><p class="h4 mb-0">{{ ind.conteo.brechas }}</p>
+  </div></div></div>
+</div>
+
+{% if detalle.items_sin_evidencia %}
+<div class="alert alert-warning" role="status">
+  <h2 class="h6">Evidencias que faltan para declarar Conforme</h2>
+  <ul class="mb-0">
+    {% for item in detalle.items_sin_evidencia %}<li><strong>{{ item.codigo }}</strong> {{ item.enunciado }}</li>{% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+<div class="row g-4 mb-4">
+  <div class="col-lg-8">
+    {% include "evaluaciones/_grafico.html" with id="grafico-apartados" tipo="bar" titulo="Cumplimiento por proceso" serie=detalle.grafico_apartados porcentaje=1 %}
+  </div>
+  <div class="col-lg-4">
+    {% include "evaluaciones/_grafico.html" with id="grafico-respuestas" tipo="doughnut" titulo="Distribución de respuestas" serie=detalle.grafico_respuestas %}
+  </div>
+</div>
+
+<div class="table-responsive">
+  <table class="table align-middle">
+    <caption>Cumplimiento por proceso o apartado principal.</caption>
+    <thead>
+      <tr>
+        <th scope="col">Apartado</th>
+        <th scope="col" class="text-end">C</th><th scope="col" class="text-end">P</th>
+        <th scope="col" class="text-end">NC</th><th scope="col" class="text-end">NA</th>
+        <th scope="col" class="text-end">Sin respuesta</th>
+        <th scope="col" class="text-end">Cumplimiento</th>
+        <th scope="col">Estado</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for fila in detalle.apartados %}
+      <tr>
+        <th scope="row">{{ fila.apartado.codigo }} <span class="fw-normal">{{ fila.apartado.nombre }}</span></th>
+        <td class="text-end">{{ fila.indicador.conteo.cumple }}</td>
+        <td class="text-end">{{ fila.indicador.conteo.parcial }}</td>
+        <td class="text-end">{{ fila.indicador.conteo.no_cumple }}</td>
+        <td class="text-end">{{ fila.indicador.conteo.no_aplica }}</td>
+        <td class="text-end">{{ fila.indicador.conteo.sin_respuesta }}</td>
+        <td class="text-end">{{ fila.indicador.porcentaje_texto }}</td>
+        <td>{% insignia_estado fila.indicador.estado %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p><a href="{% url 'evaluaciones:historial' ev.organizacion.pk ev.norma.pk %}">Ver historial y comparar evaluaciones</a></p>
+{% endwith %}
+{% endblock %}

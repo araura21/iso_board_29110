@@ -1,0 +1,11 @@
+{% comment %}
+Gráfico reutilizable. Parámetros: id, tipo (bar, line, doughnut), titulo, serie (SerieGrafico), porcentaje (1 o 0).
+La tabla de datos de la misma página sirve de alternativa textual (RNF-07).
+{% endcomment %}{% with fuente=id|add:"-datos" %}
+<figure class="mb-0">
+  <figcaption class="h6">{{ titulo }}</figcaption>
+  <canvas id="{{ id }}" data-grafico="{{ tipo }}" data-fuente="{{ fuente }}" data-titulo="{{ titulo }}"
+          data-porcentaje="{{ porcentaje|default:0 }}" role="img" aria-label="{{ titulo }}. Los valores están en la tabla de esta página."></canvas>
+  {{ serie.como_dict|json_script:fuente }}
+</figure>
+{% endwith %}

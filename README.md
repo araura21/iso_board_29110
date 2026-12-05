@@ -1,2 +1,50 @@
 # iso_board_29110
-Digital library for ISO/IEC 29110 information. 
+
+Biblioteca digital, listas de verificación y tablero de estado de la familia ISO/IEC 29110. Proyecto académico de Aseguramiento de la Calidad del Software (ESPE). La documentación está en [docs/](docs/README.md).
+
+## Requisitos
+
+- Python 3.10 o superior (el proyecto apunta a 3.12; Django 5.2 necesita 3.10+).
+- Git.
+
+## Instalación
+
+```bash
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# Linux o macOS
+source .venv/bin/activate
+
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py createsuperuser   # queda con rol administrador
+```
+
+## Ejecución
+
+```bash
+python manage.py runserver
+```
+
+Abrir http://127.0.0.1:8000/. Los usuarios y su rol (administrador, evaluador o consultor) se crean desde `/admin/`.
+
+## Pruebas
+
+```bash
+python -m pytest
+```
+
+Las pruebas unitarias del cálculo y del estado (casos PU-01 a PU-12 del [plan de pruebas](docs/07-pruebas/plan-pruebas.md)) están en `tests/unitarias/`; las de integración, en `tests/integracion/`.
+
+## Variables de entorno
+
+| Variable | Uso | Por defecto |
+|---|---|---|
+| `DJANGO_DEBUG` | `1` en desarrollo, `0` en producción | `1` |
+| `DJANGO_SECRET_KEY` | Clave secreta; obligatoria si `DJANGO_DEBUG=0` | clave local de desarrollo |
+| `DJANGO_ALLOWED_HOSTS` | Dominios separados por comas | `localhost,127.0.0.1` |
+| `DJANGO_DB_PATH` | Ruta del archivo SQLite | `db.sqlite3` |
+| `DJANGO_MEDIA_ROOT` | Carpeta de evidencias | `media/` |
+
+La base de datos, las evidencias y los secretos no se suben al repositorio.
