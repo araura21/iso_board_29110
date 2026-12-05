@@ -36,13 +36,13 @@ La introducción de cada ficha se redacta a partir de fuentes oficiales, con par
 | 29110-3-2 | | [ ] | | | [ ] |
 | 29110-4-1 | | [ ] | | | [ ] |
 | 29110-5-1-1 | | [ ] | | | [ ] |
-| 29110-5-1-2 | | [ ] | | | [ ] completa |
+| 29110-5-1-2 | I4 | [ ] | | | [ ] completa (13 ítems mínimos cargados) |
 | 29110-5-1-3 | | [ ] | | | [ ] |
 | 29110-5-1-4 | | [ ] | | | [ ] |
 | 29110-5-3 | | [ ] | | | [ ] |
 | 29110-5-4 | | [ ] | | | [ ] |
 | 29110-5-6-1 | | [ ] | | | [ ] |
-| 29110-5-6-2 | | [ ] | | | [ ] |
+| 29110-5-6-2 | I4 | [ ] | | | [ ] |
 
 ## Enlaces que aparecen en la guía
 

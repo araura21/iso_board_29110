@@ -12,7 +12,7 @@ Definición de terminado: código en `main` mediante pull request revisado por o
 |---|---|---|---|---|---|---|---|
 | HU-01 | Crear proyecto, repositorio en GitHub y README de instalación | Otro integrante lo ejecuta siguiendo el README | 2 | I3 | 1 | 25 nov | Pendiente |
 | HU-02 | Crear el modelo de datos y las migraciones (I4 apoya con usuario y roles) | Incluye todas las entidades y campos del [modelo](../03-base-de-datos/modelo-datos.md), con usuario personalizado en la primera migración; los datos persisten | 5 | I2 | 1 | 26 nov | Pendiente |
-| HU-03 | Como usuario quiero iniciar sesión según mi rol | Contraseña cifrada; el consultor no puede editar | 3 | I4 | 1 | 27 nov | Pendiente |
+| HU-03 | Como usuario quiero iniciar sesión según mi rol | Contraseña cifrada; el consultor no puede editar | 3 | I4 | 1 | 27 nov | En revisión |
 
 ## M1. Biblioteca
 
@@ -54,17 +54,17 @@ Reparto de HU-23. Las introducciones se entregan el 1 de diciembre y las listas 
 
 | ID | Historia | Criterios de aceptación | Pts | Resp. | Sprint | Fecha límite | Estado |
 |---|---|---|---|---|---|---|---|
-| HU-15 | Calcular el porcentaje por norma, proceso y organización | RN-01, pruebas unitarias | 3 | I4 | 1 | 28 nov | Pendiente |
-| HU-16 | Asignar el estado de aplicación | RN-02, pruebas unitarias | 2 | I4 | 1 | 28 nov | Pendiente |
-| HU-17 | Ver tablero con indicadores y gráficos | RF-11; integrado con respuestas reales | 5 | I4 | 2 | 2 dic | Pendiente |
+| HU-15 | Calcular el porcentaje por norma, proceso y organización | RN-01, pruebas unitarias | 3 | I4 | 1 | 28 nov | En revisión |
+| HU-16 | Asignar el estado de aplicación | RN-02, pruebas unitarias | 2 | I4 | 1 | 28 nov | En revisión |
+| HU-17 | Ver tablero con indicadores y gráficos | RF-11; integrado con respuestas reales | 5 | I4 | 2 | 2 dic | En revisión; falta integrar con HU-13 |
 | HU-18 | Listar brechas y registrar acciones de mejora | RF-12 | 3 | I1 | 2 | 3 dic | Pendiente |
-| HU-19 | Comparar evaluaciones en el tiempo | RF-14 | 3 | I4 | 3 | 5 dic | Pendiente |
+| HU-19 | Comparar evaluaciones en el tiempo | RF-14 | 3 | I4 | 3 | 5 dic | En revisión |
 
 ## M6 y M7. Reportes y administración
 
 | ID | Historia | Criterios de aceptación | Pts | Resp. | Sprint | Fecha límite | Estado |
 |---|---|---|---|---|---|---|---|
-| HU-20 | Exportar el estado a PDF y hoja de cálculo | Incluye fecha y responsable | 5 | I4 | 3 | 5 dic | Pendiente |
+| HU-20 | Exportar el estado a PDF y hoja de cálculo | Incluye fecha y responsable | 5 | I4 | 3 | 5 dic | En revisión |
 | HU-21 | Administrar familias, normas, apartados e ítems | Se registra una familia nueva sin tocar código | 5 | I2 | 3 | 5 dic | Pendiente |
 | HU-22 | Administrar usuarios y roles | Solo el administrador | 2 | I1 | 3 | 4 dic | Pendiente |
 
