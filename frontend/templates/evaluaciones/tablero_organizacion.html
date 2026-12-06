@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% load indicadores %}
+{% block titulo %}Tablero · {{ resumen.organizacion.nombre }}{% endblock %}
+{% block contenido %}
+{% with org=resumen.organizacion ind=resumen.indicador %}
+<nav aria-label="Ruta"><ol class="breadcrumb">
+  <li class="breadcrumb-item"><a href="{% url 'evaluaciones:tablero' %}">Tablero</a></li>
+  <li class="breadcrumb-item active" aria-current="page">{{ org.nombre }}</li>
+</ol></nav>
+
+<div class="d-flex flex-wrap justify-content-between align-items-start mb-3 gap-2">
+  <div>
+    <h1 class="h3 mb-1">{{ org.nombre }}</h1>
+    <p class="text-body-secondary mb-0">{{ org.numero_personas }} personas · Perfil objetivo: {{ org.perfil_objetivo }}</p>
+  </div>
+  {# RN-04: los tres roles pueden exportar; el servidor lo verifica de nuevo. #}
+  <div class="btn-group" role="group" aria-label="Exportar reporte">
+    <a class="btn btn-outline-primary" href="{% url 'reportes:exportar' org.pk 'pdf' %}">Exportar PDF</a>
+    <a class="btn btn-outline-primary" href="{% url 'reportes:exportar' org.pk 'xlsx' %}">Exportar hoja de cálculo</a>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body">
+    <p class="text-body-secondary mb-1">Cumplimiento</p>
+    <p class="h4 mb-0">{{ ind.porcentaje_texto }}</p>
+  </div></div></div>
+  <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body">
+    <p class="text-body-secondary mb-1">Estado</p>
+    <p class="h4 mb-0">{% insignia_estado ind.estado %}</p>
+  </div></div></div>
+  <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body">
+    <p class="text-body-secondary mb-1">Normas evaluadas</p>
+    <p class="h4 mb-0">{{ resumen.filas|length }}</p>
+  </div></div></div>
+  <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body">
+    <p class="text-body-secondary mb-1">Brechas (NC o P)</p>
+    <p class="h4 mb-0">{{ ind.conteo.brechas }}</p>
+  </div></div></div>
+</div>
+
+{% if resumen.filas %}
+<div class="row g-4 mb-4">
+  <div class="col-lg-8">
+    {% include "evaluaciones/_grafico.html" with id="grafico-normas" tipo="bar" titulo="Cumplimiento por norma" serie=resumen.grafico_normas porcentaje=1 %}
+  </div>
+  <div class="col-lg-4">
+    {% include "evaluaciones/_grafico.html" with id="grafico-respuestas" tipo="doughnut" titulo="Distribución de respuestas" serie=resumen.grafico_respuestas %}
+  </div>
+</div>
+
+<div class="table-responsive">
+  <table class="table align-middle">
+    <caption>Última evaluación de cada norma.</caption>
+    <thead>
+      <tr>
+        <th scope="col">Norma</th>
+        <th scope="col">Fecha</th>
+        <th scope="col">Evaluador</th>
+        <th scope="col" class="text-end">Ítems</th>
+        <th scope="col" class="text-end">Brechas</th>
+        <th scope="col" class="text-end">Cumplimiento</th>
+        <th scope="col">Estado</th>
+        <th scope="col"><span class="visually-hidden">Acciones</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for fila in resumen.filas %}
+      <tr>
+        <th scope="row">{{ fila.evaluacion.norma.codigo }} <span class="fw-normal">{{ fila.evaluacion.norma.titulo }}</span></th>
+        <td>{{ fila.evaluacion.fecha|date:"d/m/Y" }}</td>
+        <td>{{ fila.evaluacion.evaluador.nombre_visible }}</td>
+        <td class="text-end">{{ fila.indicador.conteo.total }}</td>
+        <td class="text-end">{{ fila.indicador.conteo.brechas }}</td>
+        <td class="text-end">{{ fila.indicador.porcentaje_texto }}</td>
+        <td>{% insignia_estado fila.indicador.estado %}</td>
+        <td class="text-nowrap">
+          <a href="{% url 'evaluaciones:detalle_evaluacion' fila.evaluacion.pk %}">Detalle<span class="visually-hidden"> de {{ fila.evaluacion.norma.codigo }}</span></a> ·
+          <a href="{% url 'evaluaciones:historial' org.pk fila.evaluacion.norma.pk %}">Historial<span class="visually-hidden"> de {{ fila.evaluacion.norma.codigo }}</span></a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+  <p>Esta organización aún no tiene evaluaciones.</p>
+{% endif %}
+{% endwith %}
+{% endblock %}

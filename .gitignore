@@ -1,0 +1,23 @@
+# Entorno y caché de Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Base de datos, evidencias y secretos: nunca se suben
+db.sqlite3
+media/
+.env
+
+# Notas locales de avance (no se versionan)
+.local/
+*.md.local
+
+# Editores
+.vscode/
+.idea/
+
+.agents
+.claude
+skills-lock.json

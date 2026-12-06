@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% load indicadores %}
+{% block titulo %}Historial · {{ norma.codigo }}{% endblock %}
+{% block contenido %}
+<nav aria-label="Ruta"><ol class="breadcrumb">
+  <li class="breadcrumb-item"><a href="{% url 'evaluaciones:tablero' %}">Tablero</a></li>
+  <li class="breadcrumb-item"><a href="{% url 'evaluaciones:tablero_organizacion' organizacion.pk %}">{{ organizacion.nombre }}</a></li>
+  <li class="breadcrumb-item active" aria-current="page">Historial {{ norma.codigo }}</li>
+</ol></nav>
+
+<h1 class="h3">Historial de {{ norma.codigo }} en {{ organizacion.nombre }}</h1>
+
+{% if puntos %}
+  {% include "evaluaciones/_grafico.html" with id="grafico-historial" tipo="line" titulo="Cumplimiento en el tiempo" serie=grafico porcentaje=1 %}
+
+  <div class="table-responsive mt-3">
+    <table class="table align-middle">
+      <caption>Evaluaciones de la norma, de la más antigua a la más reciente.</caption>
+      <thead><tr>
+        <th scope="col">Fecha</th><th scope="col">Evaluador</th>
+        <th scope="col" class="text-end">Cumplimiento</th><th scope="col">Estado</th>
+        <th scope="col"><span class="visually-hidden">Acciones</span></th>
+      </tr></thead>
+      <tbody>
+        {% for punto in puntos %}
+        <tr>
+          <th scope="row">{{ punto.evaluacion.fecha|date:"d/m/Y" }}</th>
+          <td>{{ punto.evaluacion.evaluador.nombre_visible }}</td>
+          <td class="text-end">{{ punto.indicador.porcentaje_texto }}</td>
+          <td>{% insignia_estado punto.indicador.estado %}</td>
+          <td><a href="{% url 'evaluaciones:detalle_evaluacion' punto.evaluacion.pk %}">Detalle<span class="visually-hidden"> del {{ punto.evaluacion.fecha|date:"d/m/Y" }}</span></a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="h5 mt-4">Comparar dos evaluaciones</h2>
+  {% if puntos|length < 2 %}
+    <p>Se necesitan al menos dos evaluaciones para comparar.</p>
+  {% else %}
+  <form method="get" class="row g-2 align-items-end mb-3">
+    {% for campo in form %}
+      <div class="col-md-4">
+        <label class="form-label" for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+        {{ campo }}
+      </div>
+    {% endfor %}
+    <div class="col-md-2"><button type="submit" class="btn btn-primary">Comparar</button></div>
+    {% if form.non_field_errors %}<div class="col-12 text-danger" role="alert">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+  </form>
+  {% endif %}
+
+  {% if resultado %}
+    {% with c=resultado.comparacion %}
+    <div class="row g-3 mb-3">
+      <div class="col-md-4"><div class="card h-100"><div class="card-body">
+        <p class="text-body-secondary mb-1">{{ resultado.anterior.fecha|date:"d/m/Y" }}</p>
+        <p class="h5 mb-0">{{ c.anterior.porcentaje_texto }} {% insignia_estado c.anterior.estado %}</p>
+      </div></div></div>
+      <div class="col-md-4"><div class="card h-100"><div class="card-body">
+        <p class="text-body-secondary mb-1">{{ resultado.posterior.fecha|date:"d/m/Y" }}</p>
+        <p class="h5 mb-0">{{ c.posterior.porcentaje_texto }} {% insignia_estado c.posterior.estado %}</p>
+      </div></div></div>
+      <div class="col-md-4"><div class="card h-100"><div class="card-body">
+        <p class="text-body-secondary mb-1">Variación</p>
+        <p class="h5 mb-0">{% if c.diferencia_puntos is None %}No comparable{% else %}{{ c.diferencia_puntos|porcentaje }}{% endif %}</p>
+        <p class="mb-0 small">{{ resultado.mejoras }} mejoras · {{ resultado.retrocesos }} retrocesos</p>
+      </div></div></div>
+    </div>
+    {% if resultado.filas %}
+    <div class="table-responsive">
+      <table class="table table-sm align-middle">
+        <caption>Ítems cuyo valor cambió entre ambas evaluaciones.</caption>
+        <thead><tr>
+          <th scope="col">Ítem</th><th scope="col">Enunciado</th>
+          <th scope="col">Antes</th><th scope="col">Después</th><th scope="col">Tendencia</th>
+        </tr></thead>
+        <tbody>
+          {% for fila in resultado.filas %}
+          <tr>
+            <th scope="row">{{ fila.codigo }}</th><td>{{ fila.enunciado }}</td>
+            <td>{{ fila.antes }}</td><td>{{ fila.despues }}</td><td>{{ fila.tendencia.etiqueta }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+      <p>No hay cambios en las respuestas.</p>
+    {% endif %}
+    {% endwith %}
+  {% endif %}
+{% else %}
+  <p>No hay evaluaciones de esta norma.</p>
+{% endif %}
+{% endblock %}

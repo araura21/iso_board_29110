@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load indicadores %}
+{% block titulo %}Tablero{% endblock %}
+{% block contenido %}
+<h1 class="h3 mb-3">Tablero de estado</h1>
+{% if resumenes %}
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <caption>Cumplimiento de cada organización con la última evaluación de cada norma.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Organización</th>
+          <th scope="col">Perfil objetivo</th>
+          <th scope="col" class="text-end">Normas evaluadas</th>
+          <th scope="col" class="text-end">Cumplimiento</th>
+          <th scope="col">Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for resumen in resumenes %}
+          <tr>
+            <th scope="row"><a href="{% url 'evaluaciones:tablero_organizacion' resumen.organizacion.pk %}">{{ resumen.organizacion.nombre }}</a></th>
+            <td>{{ resumen.organizacion.perfil_objetivo }}</td>
+            <td class="text-end">{{ resumen.filas|length }}</td>
+            <td class="text-end">{{ resumen.indicador.porcentaje_texto }}</td>
+            <td>{% insignia_estado resumen.indicador.estado %}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <p>Aún no hay organizaciones registradas.</p>
+{% endif %}
+{% endblock %}
