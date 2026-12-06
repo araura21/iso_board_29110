@@ -38,20 +38,24 @@ Sigue el [stack](stack.md).
 
 ```
 iso_board_29110/
-├── config/            # configuración del proyecto
-├── apps/
-│   ├── catalogo/      # M1, M2, M3: familias, normas, apartados, ítems
-│   ├── evaluaciones/  # M4, M5: organizaciones, evaluaciones, evidencias
-│   │   └── servicios/ # cálculo y estado (funciones puras)
-│   ├── reportes/      # M6
-│   └── cuentas/       # M7: usuarios y roles
-├── contenido/         # YAML de normas y listas
-├── templates/
-├── static/
-├── tests/
+├── backend/               # proyecto Django (se ejecuta desde aquí)
+│   ├── config/            # configuración del proyecto
+│   ├── apps/
+│   │   ├── catalogo/      # M1, M2, M3: familias, normas, apartados, ítems
+│   │   ├── evaluaciones/  # M4, M5: organizaciones, evaluaciones, evidencias
+│   │   │   └── servicios/ # cálculo y estado (funciones puras)
+│   │   ├── reportes/      # M6
+│   │   └── cuentas/       # M7: usuarios y roles
+│   └── tests/
+├── frontend/
+│   ├── templates/         # plantillas Django, una carpeta por módulo
+│   └── static/            # JavaScript y estilos
+├── contenido/             # YAML de normas y listas
 ├── docs/
 └── README.md
 ```
+
+La separación en carpetas no crea dos aplicaciones: sigue siendo un monolito y Django renderiza las plantillas de `frontend/`.
 
 ## Extensibilidad
 

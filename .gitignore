@@ -17,3 +17,7 @@ media/
 # Editores
 .vscode/
 .idea/
+
+.agents
+.claude
+skills-lock.json

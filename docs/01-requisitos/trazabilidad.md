@@ -2,7 +2,7 @@
 
 Las columnas de diseño y código se completan durante la construcción. El Perfil Básico pide esta matriz (ítem IS.3).
 
-"En revisión" significa código y pruebas en la rama del responsable, pendiente del pull request revisado por otro integrante. Las pruebas automatizadas de cada componente están en `tests/` (PU-01 a PU-12 en `tests/unitarias/test_calculo_estado.py`).
+"En revisión" significa código y pruebas en la rama del responsable, pendiente del pull request revisado por otro integrante. Las pruebas automatizadas de cada componente están en `backend/tests/` (PU-01 a PU-12 en `backend/tests/unitarias/test_calculo_estado.py`).
 
 | Requisito | Módulo | Historias | Prueba | Componente (código) | Estado |
 |---|---|---|---|---|---|
@@ -14,16 +14,16 @@ Las columnas de diseño y código se completan durante la construcción. El Perf
 | RF-06 | M4 | HU-12 | PF-06 | | Pendiente |
 | RF-07 | M4 | HU-13 | PF-07 | | Pendiente |
 | RF-08 | M4 | HU-14 | PF-08 | | Pendiente |
-| RF-09 | M5 | HU-15 | PU-01 a PU-12 | `apps/evaluaciones/servicios/calculo.py`, `resultados.py` | En revisión |
-| RF-10 | M5 | HU-16 | PU-01 a PU-12 | `apps/evaluaciones/servicios/estado.py`, `indicadores.py` | En revisión |
-| RF-11 | M5 | HU-17 | PF-09 | `apps/evaluaciones/servicios/tablero.py`, `views.py`, plantillas `evaluaciones/` | En revisión |
+| RF-09 | M5 | HU-15 | PU-01 a PU-12 | `backend/apps/evaluaciones/servicios/calculo.py`, `resultados.py` | En revisión |
+| RF-10 | M5 | HU-16 | PU-01 a PU-12 | `backend/apps/evaluaciones/servicios/estado.py`, `indicadores.py` | En revisión |
+| RF-11 | M5 | HU-17 | PF-09 | `backend/apps/evaluaciones/servicios/tablero.py`, `views.py`, `frontend/templates/evaluaciones/` | En revisión |
 | RF-12 | M5 | HU-18 | PF-10 | | Pendiente |
-| RF-13 | M6 | HU-20 | PF-11 | `apps/reportes/servicios/` (`datos.py`, `pdf.py`, `xlsx.py`), `apps/reportes/views.py` | En revisión |
-| RF-14 | M5 | HU-19 | PF-12 | `apps/evaluaciones/servicios/historial.py`, `comparacion.py` | En revisión |
+| RF-13 | M6 | HU-20 | PF-11 | `backend/apps/reportes/servicios/` (`datos.py`, `pdf.py`, `xlsx.py`), `backend/apps/reportes/views.py` | En revisión |
+| RF-14 | M5 | HU-19 | PF-12 | `backend/apps/evaluaciones/servicios/historial.py`, `comparacion.py` | En revisión |
 | RF-15 | M7 | HU-21, HU-22 | PF-13 | | Pendiente |
 | RNF-01 | M4 | HU-13 | PNF-01 | | Pendiente |
 | RNF-02 | E0 | HU-02 | PNF-02 | | Pendiente |
-| RNF-03 | E0 | HU-03 | PNF-03 | `apps/cuentas/` (`models.py`, `permisos.py`, `decoradores.py`) | En revisión |
+| RNF-03 | E0 | HU-03 | PNF-03 | `backend/apps/cuentas/` (`models.py`, `permisos.py`, `decoradores.py`) | En revisión |
 | RNF-04 | Todos | HU-24 | PNF-04 | | Pendiente |
 | RNF-05 | E0 | HU-01 | PNF-05 | | Pendiente |
 | RNF-06 | Cierre | HU-25 | PNF-06 | | Pendiente |
