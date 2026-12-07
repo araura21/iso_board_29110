@@ -31,6 +31,9 @@
             <input id="busqueda-global" class="form-control form-control-sm me-2" type="search" name="q" placeholder="Buscar norma" value="{{ request.GET.q|default:'' }}">
             <button class="btn btn-outline-light btn-sm" type="submit">Buscar</button>
           </form>
+          {% if user.is_staff %}
+            <a class="btn btn-outline-warning btn-sm me-3" href="{% url 'admin:index' %}">Administración</a>
+          {% endif %}
           <span class="navbar-text me-3 small">{{ user.nombre_visible }} ({{ user.get_rol_display }})</span>
           <form method="post" action="{% url 'cuentas:logout' %}" class="d-inline">
             {% csrf_token %}

@@ -39,7 +39,7 @@ Desde la carpeta `backend/`:
 python manage.py runserver
 ```
 
-Abrir http://127.0.0.1:8000/. Los usuarios y su rol (administrador, evaluador o consultor) se crean desde `/admin/`.
+Abrir http://127.0.0.1:8000/. Los usuarios y su rol (administrador, evaluador o consultor) se crean desde `/admin/` (enlace "Administración" del menú). Solo entra el rol administrador: el acceso al panel lo da el rol, no la casilla `is_staff` de Django. Si el sistema se queda sin administradores, `python manage.py createsuperuser` crea uno nuevo.
 
 ## Importación de contenido
 

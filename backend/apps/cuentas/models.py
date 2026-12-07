@@ -24,7 +24,18 @@ class Usuario(AbstractUser):
         # Un superusuario creado por consola es siempre administrador del sistema.
         if self.is_superuser:
             self.rol = Rol.ADMINISTRADOR.value
+        # El acceso al panel de administración lo da el rol, no una casilla aparte (RN-04, HU-22).
+        self.is_staff = self.rol == Rol.ADMINISTRADOR.value
         super().save(*args, **kwargs)
+
+    # El panel de Django pregunta por permisos por modelo; aquí responde la matriz de RN-04:
+    # el administrador activo administra todo y los demás roles nada. No se usan grupos ni
+    # permisos sueltos de Django.
+    def has_perm(self, perm, obj=None) -> bool:
+        return self.puede(Accion.ADMINISTRAR)
+
+    def has_module_perms(self, app_label) -> bool:
+        return self.puede(Accion.ADMINISTRAR)
 
     def puede(self, accion: Accion) -> bool:
         return self.is_active and puede(self.rol, accion)

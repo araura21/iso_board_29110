@@ -20,7 +20,7 @@ Las columnas de diseño y código se completan durante la construcción. El Perf
 | RF-12 | M5 | HU-18 | PF-10 | `backend/apps/evaluaciones/servicios/resultados.py` (`brechas`), `views.py` (`brechas_evaluacion`), `frontend/templates/evaluaciones/brechas.html`; pruebas en `backend/tests/integracion/test_brechas.py` | En revisión |
 | RF-13 | M6 | HU-20 | PF-11 | `backend/apps/reportes/servicios/` (`datos.py`, `pdf.py`, `xlsx.py`), `backend/apps/reportes/views.py` | En revisión |
 | RF-14 | M5 | HU-19 | PF-12 | `backend/apps/evaluaciones/servicios/historial.py`, `comparacion.py` | En revisión |
-| RF-15 | M7 | HU-21, HU-22 | PF-13 | | Pendiente |
+| RF-15 | M7 | HU-21, HU-22 | PF-13 | Usuarios y roles (HU-22): `backend/apps/cuentas/admin.py` (`UsuarioAdmin`), `models.py` (`Usuario.save`, `has_perm`); pruebas en `backend/tests/integracion/test_administracion.py` | HU-22 en revisión; HU-21 pendiente |
 | RNF-01 | M4 | HU-13 | PNF-01 | | Pendiente |
 | RNF-02 | E0 | HU-02 | PNF-02 | | Pendiente |
 | RNF-03 | E0 | HU-03 | PNF-03 | `backend/apps/cuentas/` (`models.py`, `permisos.py`, `decoradores.py`) | En revisión |

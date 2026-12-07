@@ -66,7 +66,7 @@ Reparto de HU-23. Las introducciones se entregan el 1 de diciembre y las listas 
 |---|---|---|---|---|---|---|---|
 | HU-20 | Exportar el estado a PDF y hoja de cálculo | Incluye fecha y responsable | 5 | I4 | 3 | 5 dic | En revisión |
 | HU-21 | Administrar familias, normas, apartados e ítems | Se registra una familia nueva sin tocar código | 5 | I2 | 3 | 5 dic | Pendiente |
-| HU-22 | Administrar usuarios y roles | Solo el administrador | 2 | I1 | 3 | 4 dic | Pendiente |
+| HU-22 | Administrar usuarios y roles | Solo el administrador | 2 | I1 | 3 | 4 dic | En revisión |
 
 ## Cierre
 
