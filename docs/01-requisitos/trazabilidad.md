@@ -29,3 +29,12 @@ Las columnas de diseÃ±o y cÃ³digo se completan durante la construcciÃ³n. E
 | RNF-06 | Cierre | HU-25 | PNF-06 | | Pendiente |
 | RNF-07 | Todos | HU-24 | PNF-07 | | Pendiente |
 
+## Trazabilidad de funciones mínimas de M1 sin código RF
+
+Estas funciones adicionales de M1 se especifican en [requisitos funcionales](funcionales.md). HU-07 está asociada a RF-03 en la matriz anterior.
+
+| Función | Historia | Prueba | Componente (código) | Estado |
+|---|---|---|---|---|
+| Índice general y navegación anterior/siguiente | HU-05 | `test_catalogo.py` / `test_guia_muestra_indice_y_navegacion` | `backend/apps/catalogo/views.py`, `frontend/templates/catalogo/guia.html` | En revisión (PR #I3) |
+| Búsqueda por código, título e introducción | HU-06 | `test_catalogo.py` / `test_busqueda_encuentra_por_codigo_titulo_o_introduccion`, `test_busqueda_sin_resultados_muestra_mensaje` | `backend/apps/catalogo/views.py`, `frontend/templates/catalogo/buscar.html` | En revisión (PR #I3) |
+
