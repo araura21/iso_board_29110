@@ -1,15 +1,16 @@
-"""Vistas del tablero (HU-17) y del historial (HU-19).
+"""Vistas del tablero (HU-17), del historial (HU-19) y del registro de organizaciones (HU-11).
 
 Capa de presentación: obtiene objetos, llama a los servicios y renderiza. No
 calcula porcentajes ni estados.
 """
-from django.shortcuts import get_object_or_404, render
+from django.contrib import messages
+from django.shortcuts import get_object_or_404, redirect, render
 
 from apps.catalogo.models import Norma
 from apps.cuentas.decoradores import requiere_permiso
 from apps.cuentas.permisos import Accion
 
-from .forms import ComparacionForm
+from .forms import LIMITE_PERSONAS_VSE, ComparacionForm, OrganizacionForm
 from .models import Evaluacion, Organizacion
 from .servicios.comparacion import comparar_evaluaciones, historial, serie_historial
 from .servicios.tablero import detalle_evaluacion, resumen_organizacion, resumenes_organizaciones
@@ -17,7 +18,23 @@ from .servicios.tablero import detalle_evaluacion, resumen_organizacion, resumen
 
 @requiere_permiso(Accion.CONSULTAR)
 def tablero(request):
-    return render(request, "evaluaciones/tablero.html", {"resumenes": resumenes_organizaciones()})
+    contexto = {"resumenes": resumenes_organizaciones(), "puede_evaluar": request.user.puede(Accion.EVALUAR)}
+    return render(request, "evaluaciones/tablero.html", contexto)
+
+
+@requiere_permiso(Accion.EVALUAR)
+def registrar_organizacion(request):
+    form = OrganizacionForm(request.POST or None)
+    if form.is_valid():
+        organizacion = form.save()
+        messages.success(request, f"Organización «{organizacion.nombre}» registrada.")
+        if form.supera_limite_vse:
+            messages.warning(
+                request,
+                f"El equipo tiene más de {LIMITE_PERSONAS_VSE} personas; la ISO/IEC 29110 está pensada para entidades muy pequeñas.",
+            )
+        return redirect("evaluaciones:tablero_organizacion", organizacion.pk)
+    return render(request, "evaluaciones/organizacion_form.html", {"form": form})
 
 
 @requiere_permiso(Accion.CONSULTAR)

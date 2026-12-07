@@ -10,7 +10,7 @@ Las columnas de diseño y código se completan durante la construcción. El Perf
 | RF-02 | M2 | HU-08, HU-09 | PF-02 | Importador (HU-08): `backend/apps/catalogo/servicios/importador.py`, comando `importar_contenido`, pruebas en `backend/tests/integracion/test_importador.py` | HU-08 en revisión; HU-09 pendiente |
 | RF-03 | M1 | HU-07 | PF-03 | | Pendiente |
 | RF-04 | M3 | HU-10 | PF-04 | | Pendiente |
-| RF-05 | M4 | HU-11 | PF-05 | | Pendiente |
+| RF-05 | M4 | HU-11 | PF-05 | `backend/apps/evaluaciones/forms.py` (`OrganizacionForm`), `views.py` (`registrar_organizacion`), `frontend/templates/evaluaciones/organizacion_form.html`; pruebas en `backend/tests/integracion/test_organizaciones.py` | En revisión |
 | RF-06 | M4 | HU-12 | PF-06 | | Pendiente |
 | RF-07 | M4 | HU-13 | PF-07 | | Pendiente |
 | RF-08 | M4 | HU-14 | PF-08 | | Pendiente |

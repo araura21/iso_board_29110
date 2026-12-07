@@ -24,6 +24,9 @@
     </div>
   </nav>
   <main id="contenido" class="container py-4">
+    {% for mensaje in messages %}
+      <div class="alert alert-{% if mensaje.level_tag == 'error' %}danger{% else %}{{ mensaje.level_tag }}{% endif %}" role="status">{{ mensaje }}</div>
+    {% endfor %}
     {% block contenido %}{% endblock %}
   </main>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>

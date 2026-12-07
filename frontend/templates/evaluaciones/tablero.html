@@ -2,7 +2,12 @@
 {% load indicadores %}
 {% block titulo %}Tablero{% endblock %}
 {% block contenido %}
-<h1 class="h3 mb-3">Tablero de estado</h1>
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Tablero de estado</h1>
+  {% if puede_evaluar %}
+    <a class="btn btn-primary" href="{% url 'evaluaciones:registrar_organizacion' %}">Registrar organización</a>
+  {% endif %}
+</div>
 {% if resumenes %}
   <div class="table-responsive">
     <table class="table table-hover align-middle">
