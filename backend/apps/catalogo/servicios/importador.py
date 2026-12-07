@@ -61,6 +61,8 @@ def _validar(datos, origen: str) -> list[str]:
             errores.append(f"{origen}: campo obligatorio vacío: {campo}")
     if _texto(norma.get("tipo_acceso")) not in TIPOS_ACCESO:
         errores.append(f"{origen}: tipo_acceso no válido: {norma.get('tipo_acceso')}")
+    if norma.get("tipo_orden") is not None and not isinstance(norma["tipo_orden"], int):
+        errores.append(f"{origen}: tipo_orden debe ser un número entero")
     enlace = _texto(norma.get("enlace_oficial"))
     if enlace and not enlace.startswith(("http://", "https://")):
         errores.append(f"{origen}: enlace_oficial debe empezar por http o https")
@@ -99,9 +101,15 @@ def _guardar_norma(datos) -> tuple[Norma, list[str]]:
     tipo = None
     if _texto(n.get("tipo")):
         clave = _texto(n["tipo"])
-        # ponytail: nombre inicial derivado de la clave; se corrige desde administración y no se sobrescribe.
+        # Nombre y orden del grupo solo se fijan al crearlo (tipo_nombre y tipo_orden son opcionales);
+        # después se corrigen desde administración y el importador no los sobrescribe.
         tipo, _ = TipoDocumento.objects.get_or_create(
-            familia=familia, clave=clave, defaults={"nombre": clave.replace("-", " ").capitalize()}
+            familia=familia,
+            clave=clave,
+            defaults={
+                "nombre": _texto(n.get("tipo_nombre")) or clave.replace("-", " ").capitalize(),
+                "orden": n.get("tipo_orden") or 0,
+            },
         )
     fecha = n.get("enlace_verificado_el")
     if fecha and not isinstance(fecha, datetime.date):

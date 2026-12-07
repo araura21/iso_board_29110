@@ -7,6 +7,8 @@ norma:
   titulo: Guía del Perfil Avanzado
   edicion: "2018"
   tipo: guias
+  tipo_nombre: Guías
+  tipo_orden: 4
   audiencia: VSE que desarrollan software no crítico y buscan sostener y hacer crecer su negocio de desarrollo de software.
   perfiles: [Avanzado]
   proposito: Proporcionar orientación de gestión e ingeniería para VSE que desean sostenerse y crecer como un negocio competitivo e independiente de desarrollo de software.

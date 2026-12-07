@@ -13,6 +13,8 @@ norma:
   titulo: Guía del Perfil Básico
   edicion: "2011"
   tipo: guias
+  tipo_nombre: Guías    # opcional: nombre y orden del grupo en la biblioteca,
+  tipo_orden: 4          # solo se usan al crear el grupo
   audiencia: ""
   perfiles: [Básico]
   proposito: Procesos GP e IS para una VSE con un proyecto a la vez.

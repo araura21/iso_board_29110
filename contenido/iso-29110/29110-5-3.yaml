@@ -7,6 +7,8 @@ norma:
   titulo: Guía de prestación de servicios
   edicion: "2018"
   tipo: guias
+  tipo_nombre: Guías
+  tipo_orden: 4
   audiencia: VSE que entregan servicios a clientes internos o externos y necesitan organizar la prestación del servicio de forma controlada.
   perfiles: [Básico]
   proposito: Brindar orientación para que una VSE gestione la entrega de servicios de manera efectiva y eficiente.

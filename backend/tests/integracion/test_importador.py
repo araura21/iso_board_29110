@@ -53,7 +53,7 @@ def test_importa_norma_apartados_e_items(tmp_path):
 
     norma = Norma.objects.get(codigo="N-1")
     assert norma.familia.nombre == "Familia YAML"
-    assert norma.tipo.clave == "guias"
+    assert norma.tipo.clave == "guias" and norma.tipo.nombre == "Guias"
     assert [p.nombre for p in norma.perfiles.all()] == ["Básico"]
     assert norma.fuentes == "Fuente A\nFuente B"
     assert str(norma.enlace_verificado_el) == "2026-12-01"
@@ -61,6 +61,21 @@ def test_importa_norma_apartados_e_items(tmp_path):
     assert actividad.padre.codigo == "P1" and actividad.tipo == "actividad"
     item = Item.objects.get(codigo="P1.1.1")
     assert item.apartado == actividad and item.rol_responsable == "GP, LT"
+
+
+@pytest.mark.django_db
+def test_tipo_nombre_y_orden_solo_al_crear_el_grupo(tmp_path):
+    con_nombre = YAML_BASE.replace("tipo: guias", "tipo: guias\n  tipo_nombre: Guías\n  tipo_orden: 4")
+    escribir(tmp_path, "n1.yaml", con_nombre)
+    importar([tmp_path])
+    tipo = Norma.objects.get(codigo="N-1").tipo
+    assert (tipo.nombre, tipo.orden) == ("Guías", 4)
+
+    tipo.nombre = "Guías de aplicación"  # corregido desde administración
+    tipo.save()
+    importar([tmp_path])
+    tipo.refresh_from_db()
+    assert tipo.nombre == "Guías de aplicación"
 
 
 @pytest.mark.django_db
@@ -108,6 +123,7 @@ def test_vincula_normas_entre_archivos(tmp_path):
         (("titulo: Norma uno", "titulo: \"\""), "norma.titulo"),
         (("tipo_acceso: gratuito", "tipo_acceso: libre"), "tipo_acceso"),
         (("https://ejemplo.test/n1", "ftp://ejemplo.test/n1"), "enlace_oficial"),
+        (("tipo: guias", "tipo: guias\n  tipo_orden: primero"), "tipo_orden"),
     ],
 )
 def test_rechaza_contenido_invalido_sin_escribir_nada(tmp_path, cambio, mensaje):

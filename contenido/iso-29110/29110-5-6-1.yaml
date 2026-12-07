@@ -7,6 +7,8 @@ norma:
   titulo: Guía de ingeniería de sistemas, Entrada
   edicion: "2015"
   tipo: guias
+  tipo_nombre: Guías
+  tipo_orden: 4
   audiencia: VSE que inician proyectos de ingeniería de sistemas no críticos, incluyendo productos que combinan hardware y software.
   perfiles: [Entrada]
   proposito: Entregar una guía de gestión e ingeniería para que una VSE aplique el Perfil de Entrada en proyectos de desarrollo de sistemas.
