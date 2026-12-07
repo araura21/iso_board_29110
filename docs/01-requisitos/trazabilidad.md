@@ -6,10 +6,10 @@ Las columnas de diseño y código se completan durante la construcción. El Perf
 
 | Requisito | Módulo | Historias | Prueba | Componente (código) | Estado |
 |---|---|---|---|---|---|
-| RF-01 | M1 | HU-04 | PF-01 | | Pendiente |
-| RF-02 | M2 | HU-08, HU-09 | PF-02 | Importador (HU-08): `backend/apps/catalogo/servicios/importador.py`, comando `importar_contenido`, pruebas en `backend/tests/integracion/test_importador.py` | HU-08 en revisión; HU-09 pendiente |
-| RF-03 | M1 | HU-07 | PF-03 | | Pendiente |
-| RF-04 | M3 | HU-10 | PF-04 | | Pendiente |
+| RF-01 | M1 | HU-04 | PF-01 / `test_catalogo.py` | `backend/apps/catalogo/views.py`, `frontend/templates/catalogo/biblioteca.html` | En revisión (PR #I3) |
+| RF-02 | M2 | HU-08, HU-09 | PF-02 / `test_catalogo.py`, `test_importador.py` | Importador (HU-08): `backend/apps/catalogo/servicios/importador.py`, comando `importar_contenido`; ficha (HU-09): `backend/apps/catalogo/views.py`, `frontend/templates/catalogo/ficha.html` | HU-08 y HU-09 en revisión |
+| RF-03 | M1 | HU-07 | PF-03 / `test_catalogo.py` | `backend/apps/catalogo/views.py`, `frontend/templates/catalogo/mapa.html` | En revisión (PR #I3) |
+| RF-04 | M3 | HU-10 | PF-04 / `test_catalogo.py` | `frontend/templates/catalogo/ficha.html` | En revisión (PR #I3) |
 | RF-05 | M4 | HU-11 | PF-05 | `backend/apps/evaluaciones/forms.py` (`OrganizacionForm`), `views.py` (`registrar_organizacion`), `frontend/templates/evaluaciones/organizacion_form.html`; pruebas en `backend/tests/integracion/test_organizaciones.py` | En revisión |
 | RF-06 | M4 | HU-12 | PF-06 | `backend/apps/catalogo/servicios/lista.py` (`arbol_lista`), `backend/apps/evaluaciones/views.py` (`listas`, `lista_verificacion`), `frontend/templates/evaluaciones/lista_verificacion.html`, `_nodos_lista.html`; pruebas en `backend/tests/integracion/test_lista_verificacion.py` | En revisión |
 | RF-07 | M4 | HU-13 | PF-07 | | Pendiente |
@@ -28,3 +28,13 @@ Las columnas de diseño y código se completan durante la construcción. El Perf
 | RNF-05 | E0 | HU-01 | PNF-05 | | Pendiente |
 | RNF-06 | Cierre | HU-25 | PNF-06 | | Pendiente |
 | RNF-07 | Todos | HU-24 | PNF-07 | | Pendiente |
+
+## Trazabilidad de funciones mínimas de M1 sin código RF
+
+Estas funciones adicionales de M1 se especifican en [requisitos funcionales](funcionales.md). HU-07 está asociada a RF-03 en la matriz anterior.
+
+| Función | Historia | Prueba | Componente (código) | Estado |
+|---|---|---|---|---|
+| Índice general y navegación anterior/siguiente | HU-05 | `test_catalogo.py` / `test_guia_muestra_indice_y_navegacion` | `backend/apps/catalogo/views.py`, `frontend/templates/catalogo/guia.html` | En revisión (PR #I3) |
+| Búsqueda por código, título e introducción | HU-06 | `test_catalogo.py` / `test_busqueda_encuentra_por_codigo_titulo_o_introduccion`, `test_busqueda_sin_resultados_muestra_mensaje` | `backend/apps/catalogo/views.py`, `frontend/templates/catalogo/buscar.html` | En revisión (PR #I3) |
+

@@ -18,19 +18,19 @@ Definición de terminado: código en `main` mediante pull request revisado por o
 
 | ID | Historia | Criterios de aceptación | Pts | Resp. | Sprint | Fecha límite | Estado |
 |---|---|---|---|---|---|---|---|
-| HU-04 | Ver las partes agrupadas por tipo de documento | RF-01 | 3 | I3 | 1 | 28 nov | Pendiente |
-| HU-05 | Recorrer la guía por capítulos desde un índice general | Índice, anterior y siguiente | 3 | I3 | 2 | 30 nov | Pendiente |
-| HU-06 | Buscar normas por palabra clave | Busca en código, título e introducción | 2 | I3 | 2 | 30 nov | Pendiente |
-| HU-07 | Navegar desde el mapa gráfico a cada ficha | RF-03 | 5 | I3 | 3 | 4 dic | Pendiente |
+| HU-04 | Ver las partes agrupadas por tipo de documento | RF-01 | 3 | I3 | 1 | 28 nov | En revisión (PR) |
+| HU-05 | Recorrer la guía por capítulos desde un índice general | Índice, anterior y siguiente | 3 | I3 | 2 | 30 nov | En revisión (PR) |
+| HU-06 | Buscar normas por palabra clave | Busca en código, título e introducción | 2 | I3 | 2 | 30 nov | En revisión (PR) |
+| HU-07 | Navegar desde el mapa gráfico a cada ficha | RF-03 | 5 | I3 | 3 | 4 dic | En revisión (PR) |
 
 ## M2 y M3. Fichas y acceso
 
 | ID | Historia | Criterios de aceptación | Pts | Resp. | Sprint | Fecha límite | Estado |
 |---|---|---|---|---|---|---|---|
 | HU-08 | Importar el contenido de las normas desde YAML | Cumple las [reglas del importador](../03-base-de-datos/carga-contenido.md) | 5 | I1 | 1 | 28 nov | En revisión |
-| HU-09 | Consultar la ficha completa de una norma | Todos los campos de M2 y fuentes; espacio para el enlace a la lista | 3 | I3 | 2 | 29 nov | Pendiente |
+| HU-09 | Consultar la ficha completa de una norma | Todos los campos de M2 y fuentes; espacio para el enlace a la lista | 3 | I3 | 2 | 29 nov | En revisión (PR) |
 | HU-23 | Investigar y redactar las 14 fichas y listas | [Tabla de carga](../04-contenido/familia-29110.md) completa | 8 | Todos | 1 y 2 | 3 dic | Pendiente |
-| HU-10 | Descargar o consultar el documento oficial | RF-04 | 2 | I3 | 2 | 1 dic | Pendiente |
+| HU-10 | Descargar o consultar el documento oficial | RF-04 | 2 | I3 | 2 | 1 dic | En revisión (PR) |
 
 Reparto de HU-23. Las introducciones se entregan el 1 de diciembre y las listas el 3. I4 tiene menos partes porque la lista de 5-1-2 debe incluir todas las tareas de la norma.
 
@@ -89,3 +89,4 @@ Reparto de HU-23. Las introducciones se entregan el 1 de diciembre y las listas 
 | I4 | 8 | 5 | 10 | 23 |
 
 Los 11 puntos compartidos (HU-23 y HU-29) se reparten entre los cuatro. Total del backlog: 103.
+
