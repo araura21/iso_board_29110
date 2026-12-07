@@ -7,7 +7,7 @@ Las columnas de diseño y código se completan durante la construcción. El Perf
 | Requisito | Módulo | Historias | Prueba | Componente (código) | Estado |
 |---|---|---|---|---|---|
 | RF-01 | M1 | HU-04 | PF-01 | | Pendiente |
-| RF-02 | M2 | HU-08, HU-09 | PF-02 | | Pendiente |
+| RF-02 | M2 | HU-08, HU-09 | PF-02 | Importador (HU-08): `backend/apps/catalogo/servicios/importador.py`, comando `importar_contenido`, pruebas en `backend/tests/integracion/test_importador.py` | HU-08 en revisión; HU-09 pendiente |
 | RF-03 | M1 | HU-07 | PF-03 | | Pendiente |
 | RF-04 | M3 | HU-10 | PF-04 | | Pendiente |
 | RF-05 | M4 | HU-11 | PF-05 | | Pendiente |

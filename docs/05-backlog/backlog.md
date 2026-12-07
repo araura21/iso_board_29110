@@ -27,7 +27,7 @@ Definición de terminado: código en `main` mediante pull request revisado por o
 
 | ID | Historia | Criterios de aceptación | Pts | Resp. | Sprint | Fecha límite | Estado |
 |---|---|---|---|---|---|---|---|
-| HU-08 | Importar el contenido de las normas desde YAML | Cumple las [reglas del importador](../03-base-de-datos/carga-contenido.md) | 5 | I1 | 1 | 28 nov | Pendiente |
+| HU-08 | Importar el contenido de las normas desde YAML | Cumple las [reglas del importador](../03-base-de-datos/carga-contenido.md) | 5 | I1 | 1 | 28 nov | En revisión |
 | HU-09 | Consultar la ficha completa de una norma | Todos los campos de M2 y fuentes; espacio para el enlace a la lista | 3 | I3 | 2 | 29 nov | Pendiente |
 | HU-23 | Investigar y redactar las 14 fichas y listas | [Tabla de carga](../04-contenido/familia-29110.md) completa | 8 | Todos | 1 y 2 | 3 dic | Pendiente |
 | HU-10 | Descargar o consultar el documento oficial | RF-04 | 2 | I3 | 2 | 1 dic | Pendiente |
