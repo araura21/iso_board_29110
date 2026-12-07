@@ -29,7 +29,7 @@ Definición de terminado: código en `main` mediante pull request revisado por o
 |---|---|---|---|---|---|---|---|
 | HU-08 | Importar el contenido de las normas desde YAML | Cumple las [reglas del importador](../03-base-de-datos/carga-contenido.md) | 5 | I1 | 1 | 28 nov | En revisión |
 | HU-09 | Consultar la ficha completa de una norma | Todos los campos de M2 y fuentes; espacio para el enlace a la lista | 3 | I3 | 2 | 29 nov | En revisión (PR) |
-| HU-23 | Investigar y redactar las 14 fichas y listas | [Tabla de carga](../04-contenido/familia-29110.md) completa | 8 | Todos | 1 y 2 | 3 dic | Pendiente |
+| HU-23 | Investigar y redactar las 14 fichas y listas | [Tabla de carga](../04-contenido/familia-29110.md) completa | 8 | Todos | 1 y 2 | 3 dic | En progreso: borradores de I1 (1-1, 1-2, 2-1, 3-1) e I3 |
 | HU-10 | Descargar o consultar el documento oficial | RF-04 | 2 | I3 | 2 | 1 dic | En revisión (PR) |
 
 Reparto de HU-23. Las introducciones se entregan el 1 de diciembre y las listas el 3. I4 tiene menos partes porque la lista de 5-1-2 debe incluir todas las tareas de la norma.

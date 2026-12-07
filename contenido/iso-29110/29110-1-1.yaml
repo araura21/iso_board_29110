@@ -1,0 +1,65 @@
+# Visión general (HU-23, responsable I1 / Zaith Manangón).
+# Redacción propia a partir del resumen oficial del catálogo ISO y de la guía de actividad. No copia texto de la norma.
+# Estado: borrador. Los ítems VG.1.1, VG.2.1 y VG.2.2 parten de los ejemplos de la guía de actividad;
+# los demás se derivan del resumen oficial. Contrastar con el documento completo (gratuito) antes de darlos por definitivos.
+familia: ISO/IEC 29110
+norma:
+  codigo: 29110-1-1
+  titulo: Visión general
+  edicion: "2024"
+  tipo: vision-general
+  tipo_nombre: Visión general
+  tipo_orden: 1
+  audiencia: Todas las personas interesadas en la serie, en especial las VSE que quieren adoptarla; también puede usarla una organización más grande que una VSE.
+  perfiles: [Entrada, Básico, Intermedio, Avanzado]
+  proposito: Presentar los conceptos necesarios para entender y usar la serie ISO/IEC 29110.
+  introduccion: >
+    La parte 1-1 es la puerta de entrada a la serie ISO/IEC 29110. Explica qué se
+    entiende por entidad muy pequeña (VSE), qué rasgos y necesidades la distinguen
+    y por qué la serie propone perfiles, especificaciones y guías pensados para ese
+    tipo de organización. También presenta el catálogo de perfiles y cómo se
+    organizan los documentos de la serie. Aunque está pensada para VSE, una
+    organización de mayor tamaño también puede apoyarse en ella. Esta edición de
+    2024 reemplaza al informe técnico ISO/IEC TR 29110-1:2016.
+  contenido_principal: >
+    Conceptos básicos de la serie; características y requisitos de una VSE;
+    justificación de contar con perfiles específicos para VSE; diferencia entre
+    especificaciones de perfil y guías; taxonomía (catálogo) de perfiles; y mapa de
+    las partes que forman la serie ISO/IEC 29110.
+  fuentes:
+    - "ISO/IEC. (2024). ISO/IEC 29110-1-1:2024 Systems and software engineering — Lifecycle profiles for very small entities (VSEs) — Part 1-1: Overview. https://www.iso.org/standard/85337.html"
+    - "Resumen oficial y datos de la página del catálogo ISO (edición 1, mayo de 2024; CHF 0), consultados el 2026-12-07."
+    - "Guía de actividad práctica ISO/IEC 29110, ESPE, tabla 6 y ejemplos de ítems de verificación."
+  normas_vinculadas: [29110-1-2, 29110-2-1, 29110-5-1-2]
+  enlace_oficial: "https://www.iso.org/standard/85337.html"
+  tipo_acceso: gratuito
+  enlace_verificado_el: 2026-12-07
+apartados:
+  - codigo: VG.1
+    nombre: Caracterización de la organización
+    tipo: seccion
+    items:
+      - codigo: VG.1.1
+        enunciado: La organización confirmó que reúne las características de una VSE descritas en la parte 1-1.
+        producto_esperado: Registro de la caracterización de la organización
+        roles: [GP]
+      - codigo: VG.1.2
+        enunciado: Si la organización es más grande que una VSE, dejó registrado que aplica la serie conociendo que fue pensada para entidades muy pequeñas.
+        producto_esperado: Nota de alcance o decisión registrada
+        roles: [GP]
+  - codigo: VG.2
+    nombre: Perfiles y documentos de la serie
+    tipo: seccion
+    items:
+      - codigo: VG.2.1
+        enunciado: La organización identificó en la taxonomía de la serie el perfil adecuado a su contexto.
+        producto_esperado: Perfil objetivo seleccionado y justificado
+        roles: [GP, LT]
+      - codigo: VG.2.2
+        enunciado: La organización conoce qué documentos de la serie le corresponden según el perfil elegido.
+        producto_esperado: Lista de partes de la serie aplicables
+        roles: [GP, LT]
+      - codigo: VG.2.3
+        enunciado: El equipo distingue entre la especificación de un perfil (lo que se exige) y su guía de implementación (cómo aplicarlo).
+        producto_esperado: Referencia a la especificación y a la guía del perfil en el plan
+        roles: [GP, LT, ET]

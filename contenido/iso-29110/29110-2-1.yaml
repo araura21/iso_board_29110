@@ -1,0 +1,68 @@
+# Marco y taxonomía de perfiles (HU-23, responsable I1 / Zaith Manangón).
+# Redacción propia a partir del resumen oficial del catálogo ISO. No copia texto de la norma.
+# Estado: borrador. Documento de pago: los ítems se derivan del resumen público y deben
+# contrastarse con la norma (copia institucional, si existe) antes de darlos por definitivos (RN-06).
+familia: ISO/IEC 29110
+norma:
+  codigo: 29110-2-1
+  titulo: Marco y taxonomía de perfiles
+  edicion: "2015 + Amd 1:2022"
+  tipo: perfiles
+  tipo_nombre: Perfiles
+  tipo_orden: 2
+  audiencia: Principalmente autores y revisores de perfiles normalizados y de otras partes de la serie; a la VSE le sirve para entender cómo están construidos los perfiles.
+  perfiles: [Entrada, Básico, Intermedio, Avanzado]
+  proposito: Establecer la lógica con la que se definen y aplican los perfiles de la serie y los elementos que todos tienen en común.
+  introduccion: >
+    La parte 2-1 explica cómo se construyen los perfiles de ciclo de vida para VSE.
+    Presenta los conceptos de los perfiles de ingeniería de software y de sistemas y
+    fija los elementos que todo perfil normalizado debe tener: su estructura, cómo se
+    declara la conformidad y cómo se evalúa. Sus procesos pueden usarse tanto al
+    adquirir y usar como al desarrollar y suministrar software o sistemas, en
+    cualquier etapa del ciclo de vida, sin impedir que la VSE agregue otros procesos
+    que le resulten útiles. La edición de 2015 sigue vigente (fue confirmada en 2026)
+    y tiene una enmienda de 2022 que actualiza referencias; una segunda enmienda está
+    en desarrollo.
+  contenido_principal: >
+    Conceptos de los perfiles para VSE; lógica de definición y aplicación de
+    perfiles; elementos comunes a todos los perfiles normalizados (estructura,
+    conformidad y evaluación); y aplicabilidad de los procesos a la adquisición y
+    al suministro de software y sistemas.
+  fuentes:
+    - "ISO/IEC. (2015). ISO/IEC 29110-2-1:2015 Software engineering — Lifecycle profiles for Very Small Entities (VSEs) — Part 2-1: Framework and taxonomy. https://www.iso.org/standard/62712.html"
+    - "ISO/IEC. (2022). ISO/IEC 29110-2-1:2015/Amd 1:2022 Update of references and editorial improvements. https://www.iso.org/standard/82492.html"
+    - "ISO/IEC. (en desarrollo). ISO/IEC 29110-2-1:2015/DAmd 2 Removal of definitions not used in the document. https://www.iso.org/standard/94717.html"
+    - "Resumen oficial y datos de la página del catálogo ISO (CHF 159; enmienda 1: CHF 18), consultados el 2026-12-07."
+  normas_vinculadas: [29110-1-1, 29110-4-1]
+  enlace_oficial: "https://www.iso.org/standard/62712.html"
+  tipo_acceso: pago
+  enlace_verificado_el: 2026-12-07
+apartados:
+  - codigo: MT.1
+    nombre: Comprensión del marco de perfiles
+    tipo: seccion
+    items:
+      - codigo: MT.1.1
+        enunciado: La organización conoce los elementos comunes de un perfil (estructura, conformidad y evaluación) antes de adoptarlo.
+        producto_esperado: Resumen del perfil adoptado en el plan
+        roles: [GP, LT]
+      - codigo: MT.1.2
+        enunciado: La organización entiende qué implica declarar conformidad con un perfil y qué evidencias lo respaldan.
+        producto_esperado: Criterios de conformidad identificados
+        roles: [GP]
+      - codigo: MT.1.3
+        enunciado: Se identificó si los procesos del perfil se aplicarán al desarrollar y suministrar, al adquirir y usar, o en ambos casos.
+        producto_esperado: Alcance de aplicación registrado
+        roles: [GP, CL]
+  - codigo: MT.2
+    nombre: Adaptación y vigencia
+    tipo: seccion
+    items:
+      - codigo: MT.2.1
+        enunciado: Los procesos adicionales que la organización incorpora no contradicen los del perfil adoptado.
+        producto_esperado: Descripción de procesos adicionales revisada
+        roles: [LT]
+      - codigo: MT.2.2
+        enunciado: La organización consulta la edición vigente de la parte 2-1 junto con sus enmiendas publicadas.
+        producto_esperado: Referencia a la edición y enmiendas vigentes
+        roles: [GP]
