@@ -1,0 +1,30 @@
+﻿/* Ajustes mínimos de accesibilidad y presentación (HU-24). */
+:focus-visible {
+  outline: 3px solid #0a58ca;
+  outline-offset: 2px;
+}
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { left: 1rem; top: 1rem; z-index: 1000; }
+
+.mapa-familia .mapa-nodo {
+  display: block;
+  padding: 0.9rem;
+  border: 1px solid #495057;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #212529;
+  text-decoration: none;
+  height: 100%;
+}
+.mapa-familia .mapa-nodo:hover,
+.mapa-familia .mapa-nodo:focus-visible {
+  background: #e7f1ff;
+  border-color: #0a58ca;
+}
+.mapa-familia .mapa-codigo { font-weight: 700; display: block; }
+.mapa-familia .mapa-titulo { font-size: 0.9rem; display: block; }
+.badge-acceso-gratuito { background-color: #198754; }
+.badge-acceso-pago { background-color: #6c757d; }
+.badge-acceso-institucional { background-color: #0d6efd; }
+.ficha-dato dt { font-weight: 600; }
+.contenido-principal { white-space: pre-line; }

@@ -1,0 +1,137 @@
+﻿{% extends "base.html" %}
+{% block titulo %}{{ norma.codigo }} - Ficha{% endblock %}
+{% block contenido %}
+<nav aria-label="Ruta de navegación" class="mb-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'catalogo:biblioteca' %}">Biblioteca</a></li>
+    <li class="breadcrumb-item active" aria-current="page">{{ norma.codigo }}</li>
+  </ol>
+</nav>
+
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+  <div>
+    <p class="text-muted mb-1">{{ norma.familia.nombre }}{% if norma.tipo %} / {{ norma.tipo.nombre }}{% endif %}</p>
+    <h1 class="h3 mb-1">{{ norma.codigo }} - {{ norma.titulo }}</h1>
+    <p class="mb-0 text-muted">Edición vigente: {{ norma.edicion|default:"No disponible" }}</p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    {% if norma.enlace_oficial %}
+      <a class="btn btn-primary" href="{{ norma.enlace_oficial }}" target="_blank" rel="noopener noreferrer">
+        Descargar o consultar norma
+      </a>
+    {% else %}
+      <span class="btn btn-secondary disabled" aria-disabled="true">Enlace oficial no disponible</span>
+    {% endif %}
+    <a class="btn btn-outline-secondary" href="{% url 'evaluaciones:tablero' %}" title="La lista de verificación se gestiona desde evaluaciones (M4/M5)">Ver lista de verificación</a>
+  </div>
+</div>
+
+{% if norma.enlace_oficial %}
+  <p class="small text-muted">
+    Acceso:
+    {% if norma.tipo_acceso == "gratuito" %}
+      <span class="badge badge-acceso-gratuito">Gratuito</span>
+    {% elif norma.tipo_acceso == "pago" %}
+      <span class="badge badge-acceso-pago">De pago</span>
+    {% elif norma.tipo_acceso == "institucional" %}
+      <span class="badge badge-acceso-institucional">Institucional</span>
+    {% else %}
+      <span class="badge text-bg-secondary">No especificado</span>
+    {% endif %}
+    {% if norma.enlace_verificado_el %} | Enlace verificado el {{ norma.enlace_verificado_el|date:"d/m/Y" }}{% endif %}
+    | El enlace abre el sitio oficial o institucional correspondiente.
+  </p>
+{% endif %}
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <section class="mb-4" aria-labelledby="sec-proposito">
+      <h2 id="sec-proposito" class="h5">Propósito</h2>
+      <p>{{ norma.proposito|default:"No disponible." }}</p>
+    </section>
+
+    <section class="mb-4" aria-labelledby="sec-introduccion">
+      <h2 id="sec-introduccion" class="h5">Introducción</h2>
+      <p>{{ norma.introduccion|default:"No disponible. Pendiente de redacción con paráfrasis propia y fuentes."|linebreaksbr }}</p>
+    </section>
+
+    <section class="mb-4" aria-labelledby="sec-contenido">
+      <h2 id="sec-contenido" class="h5">Contenido principal</h2>
+      <div class="contenido-principal">{{ norma.contenido_principal|default:"No disponible." }}</div>
+    </section>
+
+    <section class="mb-4" aria-labelledby="sec-apartados">
+      <h2 id="sec-apartados" class="h5">Apartados / procesos de la lista</h2>
+      {% if apartados %}
+        <ul class="list-group">
+          {% for apartado in apartados %}
+            <li class="list-group-item">
+              <div class="fw-semibold">{{ apartado.codigo }} - {{ apartado.nombre|default:"(sin nombre)" }}</div>
+              <div class="small text-muted">{{ apartado.get_tipo_display }}</div>
+              {% if apartado.hijos.all %}
+                <ul class="mt-2 mb-0">
+                  {% for hijo in apartado.hijos.all %}
+                    <li>{{ hijo.codigo }} - {{ hijo.nombre|default:"(sin nombre)" }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-muted">No hay apartados cargados para esta norma.</p>
+      {% endif %}
+    </section>
+  </div>
+
+  <div class="col-lg-4">
+    <section class="card mb-3" aria-labelledby="sec-audiencia">
+      <div class="card-body">
+        <h2 id="sec-audiencia" class="h6">Audiencia</h2>
+        <p class="mb-0">{{ norma.audiencia|default:"No disponible." }}</p>
+      </div>
+    </section>
+
+    <section class="card mb-3" aria-labelledby="sec-perfiles">
+      <div class="card-body">
+        <h2 id="sec-perfiles" class="h6">Perfiles relacionados</h2>
+        {% if perfiles %}
+          <ul class="mb-0">
+            {% for perfil in perfiles %}<li>{{ perfil.nombre }}</li>{% endfor %}
+          </ul>
+        {% else %}
+          <p class="mb-0 text-muted">No disponible.</p>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="card mb-3" aria-labelledby="sec-vinculadas">
+      <div class="card-body">
+        <h2 id="sec-vinculadas" class="h6">Normas vinculadas</h2>
+        {% if vinculadas %}
+          <ul class="mb-0">
+            {% for vinculada in vinculadas %}
+              <li><a href="{% url 'catalogo:ficha' vinculada.codigo %}">{{ vinculada.codigo }} - {{ vinculada.titulo }}</a></li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="mb-0 text-muted">No hay normas vinculadas registradas.</p>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="card mb-3" aria-labelledby="sec-fuentes">
+      <div class="card-body">
+        <h2 id="sec-fuentes" class="h6">Fuentes</h2>
+        {% if fuentes %}
+          <ul class="mb-0 small">
+            {% for fuente in fuentes %}<li>{{ fuente }}</li>{% endfor %}
+          </ul>
+        {% else %}
+          <p class="mb-0 text-muted">No hay fuentes registradas.</p>
+        {% endif %}
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
