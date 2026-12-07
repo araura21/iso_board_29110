@@ -44,6 +44,7 @@ apartados:
 - Rechaza códigos repetidos y campos obligatorios vacíos.
 - No borra respuestas ni evaluaciones existentes.
 - Solo actualiza los registros presentes en los YAML; las familias creadas desde administración no se tocan.
+- Si una norma vinculada todavía no tiene YAML, avisa sin rechazar la importación; el vínculo se crea al reimportar cuando esa norma exista.
 
 ## Fuente oficial
 

@@ -4,7 +4,9 @@ Reglas (docs/03-base-de-datos/carga-contenido.md):
 - idempotente: actualiza por código y no duplica;
 - rechaza códigos repetidos y campos obligatorios vacíos, sin escribir nada;
 - no borra respuestas ni evaluaciones (nunca borra registros);
-- solo toca las familias y normas presentes en los YAML.
+- solo toca las familias y normas presentes en los YAML;
+- una norma vinculada que aún no existe no es error: se avisa y se vincula al reimportar
+  cuando su YAML exista (las fichas se redactan en paralelo).
 
 No conoce ningún código de la 29110: familia, tipos y perfiles salen del YAML.
 """
@@ -157,8 +159,11 @@ def _guardar_norma(datos) -> tuple[Norma, list[str]]:
     return norma, [_texto(c) for c in _lista(n.get("normas_vinculadas"))]
 
 
-def importar(rutas) -> list[Norma]:
-    """Valida todos los archivos y, si no hay errores, los importa en una sola transacción."""
+def importar(rutas) -> tuple[list[Norma], list[str]]:
+    """Valida todos los archivos y, si no hay errores, los importa en una sola transacción.
+
+    Devuelve las normas importadas y los avisos (vínculos a normas que todavía no existen).
+    """
     leidos, errores, vistas = [], [], set()
     for archivo in _archivos(rutas):
         try:
@@ -182,10 +187,11 @@ def importar(rutas) -> list[Norma]:
         # simétrica, así que primero se limpian todas y luego se agregan (un set() pisaría las anteriores).
         for norma, _ in guardadas:
             norma.normas_vinculadas.clear()
+        avisos = []
         for norma, codigos in guardadas:
             vinculadas = list(Norma.objects.filter(familia=norma.familia, codigo__in=codigos))
             faltan = set(codigos) - {v.codigo for v in vinculadas}
             if faltan:
-                raise ErrorDeContenido(f"{norma.codigo}: normas vinculadas inexistentes: {', '.join(sorted(faltan))}")
+                avisos.append(f"{norma.codigo}: normas vinculadas aún no cargadas: {', '.join(sorted(faltan))}")
             norma.normas_vinculadas.add(*vinculadas)
-    return [norma for norma, _ in guardadas]
+    return [norma for norma, _ in guardadas], avisos

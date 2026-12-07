@@ -13,9 +13,11 @@ class Command(BaseCommand):
 
     def handle(self, *args, rutas, **opciones):
         try:
-            normas = importar(rutas or [settings.BASE_DIR.parent / "contenido"])
+            normas, avisos = importar(rutas or [settings.BASE_DIR.parent / "contenido"])
         except ErrorDeContenido as error:
             raise CommandError(f"No se importó nada:\n{error}")
         for norma in normas:
             self.stdout.write(f"  {norma.codigo}: {norma.apartados.count()} apartados")
+        for aviso in avisos:
+            self.stdout.write(self.style.WARNING(f"  Aviso: {aviso}"))
         self.stdout.write(self.style.SUCCESS(f"Importadas {len(normas)} normas."))

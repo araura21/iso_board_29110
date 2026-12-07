@@ -108,7 +108,6 @@ def test_vincula_normas_entre_archivos(tmp_path):
         (("titulo: Norma uno", "titulo: \"\""), "norma.titulo"),
         (("tipo_acceso: gratuito", "tipo_acceso: libre"), "tipo_acceso"),
         (("https://ejemplo.test/n1", "ftp://ejemplo.test/n1"), "enlace_oficial"),
-        (("normas_vinculadas: []", "normas_vinculadas: [NO-EXISTE]"), "NO-EXISTE"),
     ],
 )
 def test_rechaza_contenido_invalido_sin_escribir_nada(tmp_path, cambio, mensaje):
@@ -116,6 +115,20 @@ def test_rechaza_contenido_invalido_sin_escribir_nada(tmp_path, cambio, mensaje)
     with pytest.raises(ErrorDeContenido, match=mensaje):
         importar([tmp_path])
     assert not Norma.objects.exists()
+
+
+@pytest.mark.django_db
+def test_vinculada_inexistente_avisa_y_se_vincula_al_reimportar(tmp_path):
+    escribir(tmp_path, "n1.yaml", YAML_BASE.replace("normas_vinculadas: []", "normas_vinculadas: [N-2]"))
+    normas, avisos = importar([tmp_path])
+    assert [n.codigo for n in normas] == ["N-1"]
+    assert avisos == ["N-1: normas vinculadas aún no cargadas: N-2"]
+    assert not Norma.objects.get(codigo="N-1").normas_vinculadas.exists()
+
+    escribir(tmp_path, "n2.yaml", "familia: Familia YAML\nnorma:\n  codigo: N-2\n  titulo: Norma dos\n")
+    _, avisos = importar([tmp_path])
+    assert avisos == []
+    assert [n.codigo for n in Norma.objects.get(codigo="N-1").normas_vinculadas.all()] == ["N-2"]
 
 
 @pytest.mark.django_db
