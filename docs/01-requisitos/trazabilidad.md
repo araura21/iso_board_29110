@@ -17,7 +17,7 @@ Las columnas de diseño y código se completan durante la construcción. El Perf
 | RF-09 | M5 | HU-15 | PU-01 a PU-12 | `backend/apps/evaluaciones/servicios/calculo.py`, `resultados.py` | En revisión |
 | RF-10 | M5 | HU-16 | PU-01 a PU-12 | `backend/apps/evaluaciones/servicios/estado.py`, `indicadores.py` | En revisión |
 | RF-11 | M5 | HU-17 | PF-09 | `backend/apps/evaluaciones/servicios/tablero.py`, `views.py`, `frontend/templates/evaluaciones/` | En revisión |
-| RF-12 | M5 | HU-18 | PF-10 | | Pendiente |
+| RF-12 | M5 | HU-18 | PF-10 | `backend/apps/evaluaciones/servicios/resultados.py` (`brechas`), `views.py` (`brechas_evaluacion`), `frontend/templates/evaluaciones/brechas.html`; pruebas en `backend/tests/integracion/test_brechas.py` | En revisión |
 | RF-13 | M6 | HU-20 | PF-11 | `backend/apps/reportes/servicios/` (`datos.py`, `pdf.py`, `xlsx.py`), `backend/apps/reportes/views.py` | En revisión |
 | RF-14 | M5 | HU-19 | PF-12 | `backend/apps/evaluaciones/servicios/historial.py`, `comparacion.py` | En revisión |
 | RF-15 | M7 | HU-21, HU-22 | PF-13 | | Pendiente |

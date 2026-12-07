@@ -1,9 +1,11 @@
-"""Vistas del tablero (HU-17), del historial (HU-19) y del registro de organizaciones (HU-11) y de la lista de verificación (HU-12).
+"""Vistas del tablero (HU-17), del historial (HU-19) y del registro de organizaciones (HU-11) de la lista de verificación (HU-12) y de las brechas (HU-18).
 
 Capa de presentación: obtiene objetos, llama a los servicios y renderiza. No
 calcula porcentajes ni estados.
 """
 from django.contrib import messages
+from django.core.exceptions import PermissionDenied
+from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 
 from apps.catalogo.models import Norma
@@ -13,6 +15,7 @@ from apps.cuentas.permisos import Accion
 
 from .forms import LIMITE_PERSONAS_VSE, ComparacionForm, OrganizacionForm
 from .models import Evaluacion, Organizacion
+from .servicios.resultados import brechas
 from .servicios.comparacion import comparar_evaluaciones, historial, serie_historial
 from .servicios.tablero import detalle_evaluacion, resumen_organizacion, resumenes_organizaciones
 
@@ -62,6 +65,28 @@ def tablero_organizacion(request, pk):
 def detalle(request, pk):
     evaluacion = get_object_or_404(Evaluacion.objects.select_related("organizacion", "norma", "evaluador"), pk=pk)
     return render(request, "evaluaciones/detalle_evaluacion.html", {"detalle": detalle_evaluacion(evaluacion)})
+
+
+@requiere_permiso(Accion.CONSULTAR)
+def brechas_evaluacion(request, pk):
+    """Lista las brechas (NC o P) y permite registrar o editar su acción de mejora (RF-12)."""
+    evaluacion = get_object_or_404(Evaluacion.objects.select_related("organizacion", "norma"), pk=pk)
+    puede_editar = request.user.puede(Accion.EVALUAR) and not evaluacion.cerrada
+    if request.method == "POST":
+        if not puede_editar:
+            raise PermissionDenied
+        try:
+            respuesta_pk = int(request.POST.get("respuesta", ""))
+        except ValueError:
+            raise Http404
+        # Solo respuestas de esta evaluación que sean brecha: no se edita nada más por esta vía.
+        respuesta = get_object_or_404(brechas(evaluacion), pk=respuesta_pk)
+        respuesta.accion_mejora = request.POST.get("accion_mejora", "").strip()
+        respuesta.save(update_fields=["accion_mejora"])
+        messages.success(request, f"Acción de mejora de {respuesta.item.codigo} guardada.")
+        return redirect(f"{request.path}#brecha-{respuesta.pk}")
+    contexto = {"evaluacion": evaluacion, "brechas": brechas(evaluacion), "puede_editar": puede_editar}
+    return render(request, "evaluaciones/brechas.html", contexto)
 
 
 @requiere_permiso(Accion.CONSULTAR)

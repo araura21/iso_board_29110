@@ -74,6 +74,9 @@
     </tbody>
   </table>
 </div>
-<p><a href="{% url 'evaluaciones:historial' ev.organizacion.pk ev.norma.pk %}">Ver historial y comparar evaluaciones</a></p>
+<p>
+  <a href="{% url 'evaluaciones:brechas' ev.pk %}">Ver brechas y acciones de mejora ({{ ind.conteo.brechas }})</a> ·
+  <a href="{% url 'evaluaciones:historial' ev.organizacion.pk ev.norma.pk %}">Ver historial y comparar evaluaciones</a>
+</p>
 {% endwith %}
 {% endblock %}

@@ -12,4 +12,4 @@
 | 2026-11-25 | Claude (Claude Code) | Estructura y redacción inicial de la carpeta `docs/` a partir de la guía de actividad, incluidas las propuestas de arquitectura, stack, backlog, reglas no definidas y casos de prueba | |
 | 2026-11-25 | Claude (Claude Code) | CLAUDE.md, ajustes de stack, reglas, roles, backlog y cronograma, y borrador del documento de mantenimiento | |
 | 2026-12-05 | Claude (Claude Code) | Parte de I4: base mínima del proyecto, usuario y roles, cálculo, estado, tablero, historial, exportación PDF y hoja de cálculo, pruebas automatizadas y borradores YAML de 5-1-2 y 5-6-2 | |
-| 2026-12-06 | Claude (Claude Code) | Parte de I1: importador de contenido YAML (HU-08), su comando y sus pruebas de integración; registro de organizaciones (HU-11) y lista de verificación por proceso, actividad y tarea (HU-12), con sus pruebas | |
+| 2026-12-06 | Claude (Claude Code) | Parte de I1: importador de contenido YAML (HU-08), su comando y sus pruebas de integración; registro de organizaciones (HU-11) lista de verificación por proceso, actividad y tarea (HU-12) y brechas con acciones de mejora (HU-18), con sus pruebas | |

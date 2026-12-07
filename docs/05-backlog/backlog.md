@@ -57,7 +57,7 @@ Reparto de HU-23. Las introducciones se entregan el 1 de diciembre y las listas 
 | HU-15 | Calcular el porcentaje por norma, proceso y organización | RN-01, pruebas unitarias | 3 | I4 | 1 | 28 nov | En revisión |
 | HU-16 | Asignar el estado de aplicación | RN-02, pruebas unitarias | 2 | I4 | 1 | 28 nov | En revisión |
 | HU-17 | Ver tablero con indicadores y gráficos | RF-11; integrado con respuestas reales | 5 | I4 | 2 | 2 dic | En revisión; falta integrar con HU-13 |
-| HU-18 | Listar brechas y registrar acciones de mejora | RF-12 | 3 | I1 | 2 | 3 dic | Pendiente |
+| HU-18 | Listar brechas y registrar acciones de mejora | RF-12 | 3 | I1 | 2 | 3 dic | En revisión |
 | HU-19 | Comparar evaluaciones en el tiempo | RF-14 | 3 | I4 | 3 | 5 dic | En revisión |
 
 ## M6 y M7. Reportes y administración
