@@ -1,4 +1,4 @@
-"""Vistas del tablero (HU-17), del historial (HU-19) y del registro de organizaciones (HU-11).
+"""Vistas del tablero (HU-17), del historial (HU-19) y del registro de organizaciones (HU-11) y de la lista de verificación (HU-12).
 
 Capa de presentación: obtiene objetos, llama a los servicios y renderiza. No
 calcula porcentajes ni estados.
@@ -7,6 +7,7 @@ from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
 
 from apps.catalogo.models import Norma
+from apps.catalogo.servicios.lista import arbol_lista
 from apps.cuentas.decoradores import requiere_permiso
 from apps.cuentas.permisos import Accion
 
@@ -35,6 +36,20 @@ def registrar_organizacion(request):
             )
         return redirect("evaluaciones:tablero_organizacion", organizacion.pk)
     return render(request, "evaluaciones/organizacion_form.html", {"form": form})
+
+
+@requiere_permiso(Accion.CONSULTAR)
+def listas(request):
+    normas = Norma.objects.filter(activa=True).select_related("familia")
+    return render(request, "evaluaciones/listas.html", {"normas": normas})
+
+
+@requiere_permiso(Accion.CONSULTAR)
+def lista_verificacion(request, norma_pk):
+    norma = get_object_or_404(Norma.objects.select_related("familia"), pk=norma_pk)
+    arbol = arbol_lista(norma)
+    contexto = {"norma": norma, "arbol": arbol, "total_items": sum(n.total_items for n in arbol)}
+    return render(request, "evaluaciones/lista_verificacion.html", contexto)
 
 
 @requiere_permiso(Accion.CONSULTAR)

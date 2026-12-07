@@ -46,7 +46,7 @@ Reparto de HU-23. Las introducciones se entregan el 1 de diciembre y las listas 
 | ID | Historia | Criterios de aceptación | Pts | Resp. | Sprint | Fecha límite | Estado |
 |---|---|---|---|---|---|---|---|
 | HU-11 | Registrar una organización o proyecto | RF-05 | 2 | I1 | 1 | 28 nov | En revisión |
-| HU-12 | Ver la lista de una norma por proceso, actividad y tarea | RF-06 | 3 | I1 | 2 | 29 nov | Pendiente |
+| HU-12 | Ver la lista de una norma por proceso, actividad y tarea | RF-06 | 3 | I1 | 2 | 29 nov | En revisión |
 | HU-13 | Marcar cada ítem desde la ficha | RF-07 y RNF-01 | 5 | I2 | 2 | 1 dic | Pendiente |
 | HU-14 | Adjuntar evidencias, observación, responsable y fecha | RF-08 | 5 | I2 | 2 | 3 dic | Pendiente |
 
