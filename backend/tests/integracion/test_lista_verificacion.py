@@ -64,3 +64,9 @@ def test_indice_enlaza_cada_norma_activa(client, consultor, norma, familia):
 def test_anonimo_va_al_login(client, norma):
     respuesta = client.get(reverse("evaluaciones:lista_verificacion", args=[norma.pk]))
     assert reverse("cuentas:login") in respuesta.url
+
+
+def test_ficha_enlaza_a_su_lista(client, consultor, norma):
+    client.force_login(consultor)
+    html = client.get(reverse("catalogo:ficha", args=[norma.codigo])).content.decode()
+    assert reverse("evaluaciones:lista_verificacion", args=[norma.pk]) in html
