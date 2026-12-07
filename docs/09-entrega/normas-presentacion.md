@@ -12,4 +12,4 @@
 | 2026-11-25 | Claude (Claude Code) | Estructura y redacciÃ³n inicial de la carpeta `docs/` a partir de la guÃ­a de actividad, incluidas las propuestas de arquitectura, stack, backlog, reglas no definidas y casos de prueba | |
 | 2026-11-25 | Claude (Claude Code) | CLAUDE.md, ajustes de stack, reglas, roles, backlog y cronograma, y borrador del documento de mantenimiento | |
 | 2026-12-05 | Claude (Claude Code) | Parte de I4: base mÃ­nima del proyecto, usuario y roles, cÃ¡lculo, estado, tablero, historial, exportaciÃ³n PDF y hoja de cÃ¡lculo, pruebas automatizadas y borradores YAML de 5-1-2 y 5-6-2 | |
-
+| 2026-12-06 | OpenCode (Big Pickle) | Parte de I3 (Alexander): implementación de vistas/plantillas M1-M3 (biblioteca, guía, búsqueda, mapa, ficha, acceso a documento), prueba de integración `test_catalogo.py`, correcciones ortograficas|

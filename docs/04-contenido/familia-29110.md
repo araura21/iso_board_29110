@@ -13,10 +13,10 @@ Datos de la tabla 6 de la guÃ­a. Las ediciones provienen de ISO/IEC (2024a, 20
 | 29110-5-1-1 | GuÃ­a del Perfil de Entrada | 2012 | CÃ³mo aplicar el perfil inicial en proyectos pequeÃ±os o emprendimientos. | Verificar | GuÃ­as |
 | 29110-5-1-2 | GuÃ­a del Perfil BÃ¡sico | 2011 | Procesos GP e IS para una VSE con un proyecto a la vez. | Verificar | GuÃ­as |
 | 29110-5-1-3 | GuÃ­a del Perfil Intermedio | 2017 | GestiÃ³n de varios proyectos en la organizaciÃ³n. | Verificar | GuÃ­as |
-| 29110-5-1-4 | GuÃ­a del Perfil Avanzado | 2018 | Crecimiento y sostenibilidad de la VSE como negocio. | Verificar | GuÃ­as |
-| 29110-5-3 | GuÃ­a de prestaciÃ³n de servicios | 2018 | Procesos para VSE que operan servicios de TI. | Verificar | GuÃ­as |
-| 29110-5-4 | GuÃ­a de desarrollo Ã¡gil | 2025 | Integra eventos Ã¡giles con las prÃ¡cticas del Perfil BÃ¡sico. | CatÃ¡logo ISO | GuÃ­as |
-| 29110-5-6-1 | GuÃ­a de ingenierÃ­a de sistemas, Entrada | 2015 | Productos que combinan hardware y software. | Verificar | GuÃ­as |
+| 29110-5-1-4 | I3 | [x] borrador con fuentes ISO | 2026-12-06 (ISO 72898) | pago (catálogo ISO/IEC) | [x] borrador (7 ítems, verificar contra norma) |
+| 29110-5-3 | I3 | [x] borrador con fuentes ISO | 2026-12-06 (ISO 69049/86302) | pago (catálogo ISO/IEC) | [x] borrador (6 ítems, verificar contra norma) |
+| 29110-5-4 | I3 | [x] borrador con fuentes ISO | 2026-12-06 (ISO 82668) | pago (catálogo ISO/IEC) | [x] borrador (6 ítems, verificar contra norma) |
+| 29110-5-6-1 | I3 | [x] borrador con fuentes ISO | 2026-12-06 (ISO 66342) | gratuito (CHF 0 en catálogo ISO, verificado 2026-12-06) | [x] borrador (6 ítems, verificar contra norma) |
 | 29110-5-6-2 | GuÃ­a de ingenierÃ­a de sistemas, BÃ¡sico | 2014 | Productos que combinan hardware y software. | Verificar | GuÃ­as |
 
 La guÃ­a presenta 5-6-1 y 5-6-2 en una sola fila. AquÃ­ se separan porque cada parte necesita ficha y lista propias.

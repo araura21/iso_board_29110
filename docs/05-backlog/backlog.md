@@ -19,9 +19,9 @@ DefiniciÃ³n de terminado: cÃ³digo en `main` mediante pull request revisado p
 | ID | Historia | Criterios de aceptaciÃ³n | Pts | Resp. | Sprint | Fecha lÃ­mite | Estado |
 |---|---|---|---|---|---|---|---|
 | HU-04 | Ver las partes agrupadas por tipo de documento | RF-01 | 3 | I3 | 1 | 28 nov | En revisión (PR) |
-| HU-05 | Recorrer la guÃ­a por capÃ­tulos desde un Ã­ndice general | Ãndice, anterior y siguiente | 3 | I3 | 2 | 30 nov | Pendiente |
-| HU-06 | Buscar normas por palabra clave | Busca en cÃ³digo, tÃ­tulo e introducciÃ³n | 2 | I3 | 2 | 30 nov | Pendiente |
-| HU-07 | Navegar desde el mapa grÃ¡fico a cada ficha | RF-03 | 5 | I3 | 3 | 4 dic | Pendiente |
+| HU-05 | Recorrer la guía por capítulos desde un índice general | Índice, anterior y siguiente | 3 | I3 | 2 | 30 nov | En revisión (PR) |
+| HU-06 | Buscar normas por palabra clave | Busca en código, título e introducción | 2 | I3 | 2 | 30 nov | En revisión (PR) |
+| HU-07 | Navegar desde el mapa gráfico a cada ficha | RF-03 | 5 | I3 | 3 | 4 dic | En revisión (PR) |
 
 ## M2 y M3. Fichas y acceso
 
