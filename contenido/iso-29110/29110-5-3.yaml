@@ -1,40 +1,42 @@
-﻿# Guía de prestación de servicios (HU-23, responsable I3 / Alexander Villacres).
-# Redacción propia basada en fuentes oficiales ISO/IEC. No copia texto de la norma.
+# Gu?a de prestaci?n de servicios (HU-23, responsable I3 / Alexander Villacres).
+# Redacci?n propia basada en fuentes oficiales ISO/IEC. No copia texto de la norma.
+# NOTA: ?tems borrador; la estructura se alinea con los procesos nombrados en el resumen oficial ISO (Gobierno, Control del servicio, Relaci?n del servicio, Incidentes), pero debe contrastarse con las tareas reales de la norma (RN-06) antes de darlos por definitivos.
 familia: ISO/IEC 29110
 norma:
   codigo: 29110-5-3
-  titulo: Guía de prestación de servicios
+  titulo: Gu?a de prestaci?n de servicios
   edicion: "2018"
   tipo: guias
-  audiencia: VSE que entregan servicios a clientes internos o externos y necesitan organizar la prestación del servicio de forma controlada.
-  perfiles: [Básico]
-  proposito: Brindar orientación para que una VSE gestione la entrega de servicios de manera efectiva y eficiente.
+  audiencia: VSE que entregan servicios a clientes internos o externos y necesitan organizar la prestaci?n del servicio de forma controlada.
+  perfiles: [B?sico]
+  proposito: Brindar orientaci?n para que una VSE gestione la entrega de servicios de manera efectiva y eficiente.
   introduccion: >
-    La parte 5-3 de ISO/IEC 29110 proporciona orientación para gestionar un conjunto
+    La parte 5-3 de ISO/IEC 29110 proporciona orientaci?n para gestionar un conjunto
     de servicios entregados a clientes. La VSE puede actuar como proveedor interno
-    dentro de la propia organización o como proveedor externo para clientes.
-    La guía se puede usar de forma independiente cuando la VSE solo presta servicios,
-    o junto con otras guías de gestión e ingeniería de la serie 29110. Su enfoque
-    cubre procesos de gobierno, control del servicio, relación con el servicio e
+    dentro de la propia organizaci?n o como proveedor externo para clientes.
+    La gu?a se puede usar de forma independiente cuando la VSE solo presta servicios,
+    o junto con otras gu?as de gesti?n e ingenier?a de la serie 29110. Su enfoque
+    cubre procesos de gobierno, control del servicio, relaci?n con el servicio e
     incidentes del servicio.
   contenido_principal: >
-    La guía trata actividades para acordar y mantener servicios, controlar su
-    operación, gestionar la relación con quienes reciben el servicio y atender
-    incidentes. Está pensada para complementar la operación de sistemas o software
-    después del desarrollo y la instalación, ayudando a la VSE a sostener la entrega
+    La gu?a trata actividades para acordar y mantener servicios, controlar su
+    operaci?n, gestionar la relaci?n con quienes reciben el servicio y atender
+    incidentes. Est? pensada para complementar la operaci?n de sistemas o software
+    despu?s del desarrollo y la instalaci?n, ayudando a la VSE a sostener la entrega
     del servicio con registros y responsabilidades claras.
   fuentes:
-    - "ISO/IEC. (2018). ISO/IEC TR 29110-5-3:2018 Systems and software engineering — Lifecycle profiles for Very Small Entities (VSEs) — Part 5-3: Service delivery guidelines. https://www.iso.org/standard/62619.html"
-    - "ISO/IEC. (en desarrollo). ISO/IEC 29110-5-3 Service delivery guidelines (página oficial). https://www.iso.org/standard/86302.html"
-    - "Guía de actividad práctica ISO/IEC 29110, ESPE, tabla 6."
+    - "ISO/IEC. (2018). ISO/IEC TR 29110-5-3:2018 Systems and software engineering - Lifecycle profiles for Very Small Entities (VSEs) - Part 5-3: Service delivery guidelines. https://www.iso.org/standard/69049.html"
+    - "ISO/IEC. (en desarrollo). ISO/IEC 29110-5-3 Service delivery guidelines (p?gina oficial). https://www.iso.org/standard/86302.html"
+    - "Gu?a de actividad pr?ctica ISO/IEC 29110, ESPE, tabla 6."
+    - "Nota de acceso: documento TR de pago en cat?logo ISO/IEC; no encontrado como descarga gratuita en PAS. Verificado 2026-12-06."
   normas_vinculadas:
     - 29110-5-1-2
-  enlace_oficial: "https://www.iso.org/standard/62619.html"
+  enlace_oficial: "https://www.iso.org/standard/69049.html"
   tipo_acceso: "pago"
   enlace_verificado_el: 2026-12-06
 apartados:
   - codigo: SD
-    nombre: Prestación de servicios
+    nombre: Prestaci?n de servicios
     tipo: proceso
     apartados:
       - codigo: SD.1
@@ -43,33 +45,41 @@ apartados:
         items:
           - codigo: SD.1.1
             enunciado: La VSE define los servicios que ofrece, sus destinatarios y las responsabilidades internas para su entrega.
-            producto_esperado: Catálogo o descripción de servicios.
+            producto_esperado: Cat?logo o descripci?n de servicios.
             roles: [GP, CL]
           - codigo: SD.1.2
-            enunciado: Se establecen acuerdos o condiciones de servicio con el cliente, incluyendo alcance y expectativas de atención.
+            enunciado: Se establecen acuerdos o condiciones de servicio con el cliente, incluyendo alcance y expectativas de atenci?n.
             producto_esperado: Acuerdo de servicio o registro equivalente.
             roles: [GP, CL]
       - codigo: SD.2
-        nombre: Control y relación del servicio
+        nombre: Control del servicio
         tipo: actividad
         items:
           - codigo: SD.2.1
-            enunciado: La operación del servicio se controla con registros que permitan conocer su estado y cumplimiento.
-            producto_esperado: Registros de operación del servicio.
+            enunciado: La operaci?n del servicio se controla con registros que permitan conocer su estado y cumplimiento.
+            producto_esperado: Registros de operaci?n del servicio.
             roles: [GP, ET]
           - codigo: SD.2.2
-            enunciado: La VSE mantiene comunicación con el cliente sobre el estado del servicio, cambios y solicitudes.
-            producto_esperado: Registro de comunicación con el cliente.
-            roles: [GP, CL]
+            enunciado: Los cambios que afectan la prestaci?n del servicio se identifican y se gestionan de forma controlada.
+            producto_esperado: Registro de cambios del servicio.
+            roles: [GP, ET]
       - codigo: SD.3
-        nombre: Gestión de incidentes
+        nombre: Relaci?n del servicio
         tipo: actividad
         items:
           - codigo: SD.3.1
-            enunciado: Los incidentes del servicio se registran, clasifican y atienden según su prioridad.
+            enunciado: La VSE mantiene comunicaci?n con el cliente sobre el estado del servicio, cambios y solicitudes.
+            producto_esperado: Registro de comunicaci?n con el cliente.
+            roles: [GP, CL]
+      - codigo: SD.4
+        nombre: Incidentes del servicio
+        tipo: actividad
+        items:
+          - codigo: SD.4.1
+            enunciado: Los incidentes del servicio se registran, clasifican y atienden seg?n su prioridad.
             producto_esperado: Registro de incidentes.
             roles: [ET, GP]
-          - codigo: SD.3.2
-            enunciado: La solución de incidentes y las acciones tomadas se comunican a las personas afectadas y quedan documentadas.
-            producto_esperado: Evidencia de resolución y comunicación.
+          - codigo: SD.4.2
+            enunciado: La soluci?n de incidentes y las acciones tomadas se comunican a las personas afectadas y quedan documentadas.
+            producto_esperado: Evidencia de resoluci?n y comunicaci?n.
             roles: [ET, CL]

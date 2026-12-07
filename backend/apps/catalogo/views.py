@@ -11,7 +11,9 @@ from apps.cuentas.permisos import Accion
 from .models import Apartado, Familia, Item, Norma, TipoDocumento
 
 
-def _familia_actual():
+def _familia_actual(request=None):
+    # Por ahora se muestra la primera familia registrada. Si se gestionan varias,
+    # se puede seleccionar por parámetro o por contexto de usuario.
     return Familia.objects.order_by("nombre").first()
 
 
@@ -28,19 +30,24 @@ def _tipos_con_normas(familia):
     )
 
 
-@requiere_permiso(Accion.CONSULTAR)
-def biblioteca(request):
-    familia = _familia_actual()
+def _agrupar_normas(familia):
+    """Agrupa normas activas por tipo de documento (RF-01)."""
     grupos = []
     for tipo in _tipos_con_normas(familia):
         normas = list(tipo.normas.all())
         if normas:
             grupos.append({"tipo": tipo, "normas": normas})
-    # Normas activas sin tipo definido se muestran aparte para no perder contenido.
-    sin_tipo = Norma.objects.filter(activa=True, tipo__isnull=True)
+    sin_tipo_qs = Norma.objects.filter(activa=True, tipo__isnull=True).select_related("familia").prefetch_related("perfiles")
     if familia:
-        sin_tipo = sin_tipo.filter(familia=familia)
-    sin_tipo = list(sin_tipo.select_related("familia").prefetch_related("perfiles"))
+        sin_tipo_qs = sin_tipo_qs.filter(familia=familia)
+    sin_tipo = list(sin_tipo_qs)
+    return grupos, sin_tipo
+
+
+@requiere_permiso(Accion.CONSULTAR)
+def biblioteca(request):
+    familia = _familia_actual(request)
+    grupos, sin_tipo = _agrupar_normas(familia)
     contexto = {
         "familia": familia,
         "grupos": grupos,
@@ -53,7 +60,7 @@ def biblioteca(request):
 
 @requiere_permiso(Accion.CONSULTAR)
 def buscar(request):
-    familia = _familia_actual()
+    familia = _familia_actual(request)
     q = request.GET.get("q", "").strip()
     normas = Norma.objects.filter(activa=True).select_related("tipo", "familia").prefetch_related("perfiles")
     if familia:
@@ -67,7 +74,7 @@ def buscar(request):
 
 @requiere_permiso(Accion.CONSULTAR)
 def guia(request):
-    familia = _familia_actual()
+    familia = _familia_actual(request)
     normas = list(
         Norma.objects.filter(activa=True, familia=familia)
         .select_related("tipo")
@@ -139,11 +146,6 @@ def ficha_norma(request, codigo):
 
 @requiere_permiso(Accion.CONSULTAR)
 def mapa(request):
-    familia = _familia_actual()
-    grupos = []
-    for tipo in _tipos_con_normas(familia):
-        normas = list(tipo.normas.all())
-        if normas:
-            grupos.append({"tipo": tipo, "normas": normas})
-    sin_tipo = list(Norma.objects.filter(activa=True, familia=familia, tipo__isnull=True)) if familia else []
+    familia = _familia_actual(request)
+    grupos, sin_tipo = _agrupar_normas(familia)
     return render(request, "catalogo/mapa.html", {"familia": familia, "grupos": grupos, "sin_tipo": sin_tipo})

@@ -1,5 +1,6 @@
 ﻿# Guía de ingeniería de sistemas, Perfil de Entrada (HU-23, responsable I3 / Alexander Villacres).
 # Redacción propia basada en fuentes oficiales ISO/IEC. No copia texto de la norma.
+# NOTA: Ítems borrador basados en el alcance oficial (gestión de proyecto y definición/realización del sistema); deben contrastarse con las tareas reales de la norma (RN-06) antes de darlos por definitivos.
 familia: ISO/IEC 29110
 norma:
   codigo: 29110-5-6-1
@@ -23,14 +24,15 @@ norma:
     correctivas, y seguir un proceso sistemático de definición y realización del
     sistema. Es aplicable a productos que integran componentes de hardware y software.
   fuentes:
-    - "ISO/IEC. (2015). ISO/IEC TR 29110-5-6-1:2015 Systems and software engineering — Lifecycle profiles for Very Small Entities (VSEs) — Part 5-6-1: Systems engineering — Management and engineering guide: Generic profile group: Entry profile. https://www.iso.org/standard/66342.html"
+    - "ISO/IEC. (2015). ISO/IEC TR 29110-5-6-1:2015 Systems and software engineering - Lifecycle profiles for Very Small Entities (VSEs) - Part 5-6-1: Systems engineering - Management and engineering guide: Generic profile group: Entry profile. https://www.iso.org/standard/66342.html"
     - "ISO/IEC. (en desarrollo). ISO/IEC 29110-5-6-1 System engineering guidelines for the generic entry profile (página oficial). https://www.iso.org/standard/86341.html"
     - "Guía de actividad práctica ISO/IEC 29110, ESPE, tabla 6."
+    - "Nota de acceso: ISO indica CHF 0 en la página del catálogo (verificado 2026-12-06); confirmar disponibilidad final de descarga."
   normas_vinculadas:
     - 29110-4-6
     - 29110-5-6-2
   enlace_oficial: "https://www.iso.org/standard/66342.html"
-  tipo_acceso: "pago"
+  tipo_acceso: "gratuito"
   enlace_verificado_el: 2026-12-06
 apartados:
   - codigo: SE

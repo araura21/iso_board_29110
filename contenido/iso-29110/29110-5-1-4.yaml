@@ -1,33 +1,35 @@
-﻿# Guía del Perfil Avanzado (HU-23, responsable I3 / Alexander Villacres).
-# Redacción propia basada en fuentes oficiales ISO/IEC. No copia texto de la norma.
+# Gu?a del Perfil Avanzado (HU-23, responsable I3 / Alexander Villacres).
+# Redacci?n propia basada en fuentes oficiales ISO/IEC. No copia texto de la norma.
+# NOTA: ?tems borrador basados en el alcance descrito oficialmente por ISO; deben contrastarse con las tareas reales de la norma (RN-06) antes de darlos por definitivos.
 familia: ISO/IEC 29110
 norma:
   codigo: 29110-5-1-4
-  titulo: Guía del Perfil Avanzado
+  titulo: Gu?a del Perfil Avanzado
   edicion: "2018"
   tipo: guias
-  audiencia: VSE que desarrollan software no crítico y buscan sostener y hacer crecer su negocio de desarrollo de software.
+  audiencia: VSE que desarrollan software no cr?tico y buscan sostener y hacer crecer su negocio de desarrollo de software.
   perfiles: [Avanzado]
-  proposito: Proporcionar orientación de gestión e ingeniería para VSE que desean sostenerse y crecer como un negocio competitivo e independiente de desarrollo de software.
+  proposito: Proporcionar orientaci?n de gesti?n e ingenier?a para VSE que desean sostenerse y crecer como un negocio competitivo e independiente de desarrollo de software.
   introduccion: >
-    La parte 5-1-4 de ISO/IEC 29110 es una guía del grupo de perfiles genéricos para
+    La parte 5-1-4 de ISO/IEC 29110 es una gu?a del grupo de perfiles gen?ricos para
     el perfil Avanzado, el cuarto nivel de la ruta progresiva de la serie (Entrada,
-    Básico, Intermedio y Avanzado). Está dirigida a entidades muy pequeñas que ya
+    B?sico, Intermedio y Avanzado). Est? dirigida a entidades muy peque?as que ya
     gestionan su trabajo de software y necesitan fortalecer su capacidad de crecimiento,
-    mejora continua y atención al cliente. La guía se aplica a VSE que desarrollan
-    software no crítico y toma como referencia los requisitos del perfil definidos en
+    mejora continua y atenci?n al cliente. La gu?a se aplica a VSE que desarrollan
+    software no cr?tico y toma como referencia los requisitos del perfil definidos en
     ISO/IEC 29110-4-1.
   contenido_principal: >
-    Según la descripción oficial de ISO, esta guía apoya a la VSE en la gestión y
-    monitoreo de más de un proyecto en paralelo con más de un equipo de trabajo, la
-    reutilización de componentes de software existentes, la medición y evaluación
-    continua de proyectos, la evaluación y mejora continua de procesos, la
+    Seg?n la descripci?n oficial de ISO, esta gu?a apoya a la VSE en la gesti?n y
+    monitoreo de m?s de un proyecto en paralelo con m?s de un equipo de trabajo, la
+    reutilizaci?n de componentes de software existentes, la medici?n y evaluaci?n
+    continua de proyectos, la evaluaci?n y mejora continua de procesos, la
     sostenibilidad y crecimiento del negocio, y el apoyo al cliente en actividades
-    posteriores a la entrega como retiro de software e instalación de nuevas versiones.
+    posteriores a la entrega como retiro de software e instalaci?n de nuevas versiones.
   fuentes:
-    - "ISO/IEC. (2018). ISO/IEC TR 29110-5-1-4:2018 Systems and software engineering — Lifecycle profiles for Very Small Entities (VSEs) — Part 5-1-4: Software engineering: Management and engineering guidelines: Generic profile group: Advanced profile. https://www.iso.org/standard/72898.html"
-    - "ISO/IEC. (en desarrollo). ISO/IEC 29110-5-1-4 (edición en publicación). https://www.iso.org/standard/86299.html"
-    - "Guía de actividad práctica ISO/IEC 29110, ESPE, tabla 6."
+    - "ISO/IEC. (2018). ISO/IEC TR 29110-5-1-4:2018 Systems and software engineering - Lifecycle profiles for Very Small Entities (VSEs) - Part 5-1-4: Software engineering: Management and engineering guidelines: Generic profile group: Advanced profile. https://www.iso.org/standard/72898.html"
+    - "ISO/IEC. (en desarrollo). ISO/IEC 29110-5-1-4 (edici?n en publicaci?n). https://www.iso.org/standard/86299.html"
+    - "Gu?a de actividad pr?ctica ISO/IEC 29110, ESPE, tabla 6."
+    - "Nota de acceso: cat?logo ISO muestra precio/venta (no listado como gratuito en PAS). Verificado 2026-12-06."
   normas_vinculadas:
     - 29110-4-1
     - 29110-5-1-3
@@ -37,36 +39,36 @@ norma:
   enlace_verificado_el: 2026-12-06
 apartados:
   - codigo: PA
-    nombre: Prácticas del Perfil Avanzado
+    nombre: Pr?cticas del Perfil Avanzado
     tipo: proceso
     apartados:
       - codigo: PA.1
-        nombre: Gestión de múltiples proyectos y equipos
+        nombre: Gesti?n de m?ltiples proyectos y equipos
         tipo: actividad
         items:
           - codigo: PA.1.1
-            enunciado: La VSE mantiene control de más de un proyecto en paralelo, identificando responsables, prioridades y estado de cada uno.
-            producto_esperado: Registro de cartera de proyectos y asignación de equipos.
+            enunciado: La VSE mantiene control de m?s de un proyecto en paralelo, identificando responsables, prioridades y estado de cada uno.
+            producto_esperado: Registro de cartera de proyectos y asignaci?n de equipos.
             roles: [GP]
           - codigo: PA.1.2
-            enunciado: Los equipos de trabajo tienen definidos sus roles y la coordinación necesaria entre proyectos.
-            producto_esperado: Definición de equipos y responsabilidades.
+            enunciado: Los equipos de trabajo tienen definidos sus roles y la coordinaci?n necesaria entre proyectos.
+            producto_esperado: Definici?n de equipos y responsabilidades.
             roles: [GP, LT]
       - codigo: PA.2
-        nombre: Reutilización y mejora continua
+        nombre: Reutilizaci?n y mejora continua
         tipo: actividad
         items:
           - codigo: PA.2.1
-            enunciado: La organización identifica componentes de software o documentos reutilizables y define condiciones para su uso en nuevos proyectos.
-            producto_esperado: Catálogo o registro de componentes reutilizables.
+            enunciado: La organizaci?n identifica componentes de software o documentos reutilizables y define condiciones para su uso en nuevos proyectos.
+            producto_esperado: Cat?logo o registro de componentes reutilizables.
             roles: [LT, PR]
           - codigo: PA.2.2
-            enunciado: Se miden y evalúan periódicamente los proyectos para detectar desviaciones y oportunidades de mejora.
-            producto_esperado: Registros de medición y evaluación de proyectos.
+            enunciado: Se miden y eval?an peri?dicamente los proyectos para detectar desviaciones y oportunidades de mejora.
+            producto_esperado: Registros de medici?n y evaluaci?n de proyectos.
             roles: [GP]
           - codigo: PA.2.3
-            enunciado: Se evalúan los procesos de la organización y se definen acciones para mejorarlos de forma continua.
-            producto_esperado: Registro de evaluación y mejora de procesos.
+            enunciado: Se eval?an los procesos de la organizaci?n y se definen acciones para mejorarlos de forma continua.
+            producto_esperado: Registro de evaluaci?n y mejora de procesos.
             roles: [GP, LT]
       - codigo: PA.3
         nombre: Sostenibilidad y servicio al cliente
@@ -77,6 +79,6 @@ apartados:
             producto_esperado: Plan de crecimiento o sostenibilidad.
             roles: [GP, CL]
           - codigo: PA.3.2
-            enunciado: Se brinda apoyo al cliente en actividades posteriores a la entrega, como instalación de nuevas versiones o retiro de software, cuando aplica.
+            enunciado: Se brinda apoyo al cliente en actividades posteriores a la entrega, como instalaci?n de nuevas versiones o retiro de software, cuando aplica.
             producto_esperado: Registro de soporte posterior a la entrega.
             roles: [GP, PR, CL]
