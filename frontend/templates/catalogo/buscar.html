@@ -1,0 +1,37 @@
+﻿{% extends "base.html" %}
+{% block titulo %}Buscar normas{% endblock %}
+{% block contenido %}
+<h1 class="h3 mb-3">Buscar normas</h1>
+<form class="row g-2 mb-4" role="search" action="{% url 'catalogo:buscar' %}" method="get">
+  <div class="col-sm-9 col-md-6">
+    <label class="form-label" for="q">Palabra clave</label>
+    <input id="q" name="q" class="form-control" type="search" value="{{ q }}" placeholder="Código, título o introducción" autofocus>
+  </div>
+  <div class="col-auto align-self-end">
+    <button class="btn btn-primary" type="submit">Buscar</button>
+  </div>
+</form>
+
+{% if q %}
+  <p class="text-muted">Resultados para "<strong>{{ q }}</strong>": {{ normas|length }}</p>
+  {% if normas %}
+    <div class="list-group">
+      {% for norma in normas %}
+        <a class="list-group-item list-group-item-action" href="{% url 'catalogo:ficha' norma.codigo %}">
+          <div class="d-flex w-100 justify-content-between gap-2">
+            <h2 class="h6 mb-1">{{ norma.codigo }} - {{ norma.titulo }}</h2>
+            {% if norma.tipo %}<span class="badge text-bg-secondary align-self-start">{{ norma.tipo.nombre }}</span>{% endif %}
+          </div>
+          <p class="mb-1 small text-muted">{{ norma.introduccion|default:norma.proposito|default:"Sin introducción disponible."|truncatechars:220 }}</p>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert alert-info" role="status">
+      No se encontraron normas que coincidan con "{{ q }}". Prueba con otro código, título o palabra de la introducción.
+    </div>
+  {% endif %}
+{% else %}
+  <p class="text-muted">Escribe una palabra clave para buscar en el código, título o introducción de las normas.</p>
+{% endif %}
+{% endblock %}

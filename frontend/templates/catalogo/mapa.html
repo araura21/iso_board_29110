@@ -1,0 +1,74 @@
+﻿{% extends "base.html" %}
+{% block titulo %}Mapa de la familia{% endblock %}
+{% block contenido %}
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+  <div>
+    <h1 class="h3 mb-1">Mapa de la familia ISO/IEC 29110</h1>
+    <p class="text-muted mb-0">Navega por los grupos de documentos y abre la ficha de cada parte.</p>
+  </div>
+  <a class="btn btn-outline-primary btn-sm" href="{% url 'catalogo:biblioteca' %}">Volver a la biblioteca</a>
+</div>
+
+{% if not familia %}
+  <div class="alert alert-warning">No hay una familia registrada todavía.</div>
+{% else %}
+  <p class="small text-muted">Mapa navegable: cada tarjeta es un enlace a la ficha de la norma. También se puede recorrer con teclado (Tab y Enter).</p>
+
+  <div class="mapa-familia" role="navigation" aria-label="Mapa gráfico de la familia ISO/IEC 29110">
+    <div class="row justify-content-center mb-3">
+      <div class="col-md-8 col-lg-6">
+        <div class="border rounded p-3 bg-light text-center">
+          <div class="fw-bold">{{ familia.nombre }}</div>
+          <div class="small text-muted">Familia de normas para entidades muy pequeñas (VSE)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3">
+      {% for grupo in grupos %}
+        <section class="col-12 col-md-6 col-xl-3" aria-labelledby="mapa-{{ grupo.tipo.clave }}">
+          <div class="border rounded p-3 h-100 bg-body-tertiary">
+            <h2 id="mapa-{{ grupo.tipo.clave }}" class="h6 text-center mb-3">{{ grupo.tipo.nombre }}</h2>
+            <div class="d-grid gap-2">
+              {% for norma in grupo.normas %}
+                <a class="mapa-nodo" href="{% url 'catalogo:ficha' norma.codigo %}" aria-label="Abrir ficha {{ norma.codigo }} {{ norma.titulo }}">
+                  <span class="mapa-codigo">{{ norma.codigo }}</span>
+                  <span class="mapa-titulo">{{ norma.titulo }}</span>
+                </a>
+              {% endfor %}
+            </div>
+          </div>
+        </section>
+      {% endfor %}
+    </div>
+
+    {% if sin_tipo %}
+      <section class="mt-4" aria-labelledby="mapa-sin-tipo">
+        <h2 id="mapa-sin-tipo" class="h6">Otras partes</h2>
+        <div class="row g-2">
+          {% for norma in sin_tipo %}
+            <div class="col-md-4 col-lg-3">
+              <a class="mapa-nodo" href="{% url 'catalogo:ficha' norma.codigo %}">
+                <span class="mapa-codigo">{{ norma.codigo }}</span>
+                <span class="mapa-titulo">{{ norma.titulo }}</span>
+              </a>
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+  </div>
+
+  <details class="mt-4">
+    <summary>Descripción textual del mapa (accesibilidad)</summary>
+    <p class="mt-2 mb-1">La familia {{ familia.nombre }} se organiza en los siguientes grupos:</p>
+    <ul>
+      {% for grupo in grupos %}
+        <li><strong>{{ grupo.tipo.nombre }}:</strong>
+          {% for norma in grupo.normas %}{{ norma.codigo }} ({{ norma.titulo }}){% if not forloop.last %}; {% endif %}{% endfor %}.
+        </li>
+      {% endfor %}
+    </ul>
+  </details>
+{% endif %}
+{% endblock %}
