@@ -1,0 +1,71 @@
+﻿# Guía de ingeniería de sistemas, Perfil de Entrada (HU-23, responsable I3 / Alexander Villacres).
+# Redacción propia basada en fuentes oficiales ISO/IEC. No copia texto de la norma.
+familia: ISO/IEC 29110
+norma:
+  codigo: 29110-5-6-1
+  titulo: Guía de ingeniería de sistemas, Entrada
+  edicion: "2015"
+  tipo: guias
+  audiencia: VSE que inician proyectos de ingeniería de sistemas no críticos, incluyendo productos que combinan hardware y software.
+  perfiles: [Entrada]
+  proposito: Entregar una guía de gestión e ingeniería para que una VSE aplique el Perfil de Entrada en proyectos de desarrollo de sistemas.
+  introduccion: >
+    La parte 5-6-1 de ISO/IEC 29110 es una guía para el Perfil de Entrada en
+    ingeniería de sistemas. Está orientada a entidades muy pequeñas que realizan
+    proyectos de desarrollo de sistemas no críticos y necesitan una referencia simple
+    para organizar el trabajo. La guía se basa en procesos de gestión de proyecto y de
+    definición y realización del sistema, y está pensada para organizaciones que
+    comienzan a formalizar estas prácticas.
+  contenido_principal: >
+    La descripción oficial de ISO indica que esta guía apoya a la VSE para acordar un
+    conjunto de requisitos del proyecto y productos esperados con el adquirente,
+    aplicar una gestión disciplinada que dé visibilidad al proyecto y permita acciones
+    correctivas, y seguir un proceso sistemático de definición y realización del
+    sistema. Es aplicable a productos que integran componentes de hardware y software.
+  fuentes:
+    - "ISO/IEC. (2015). ISO/IEC TR 29110-5-6-1:2015 Systems and software engineering — Lifecycle profiles for Very Small Entities (VSEs) — Part 5-6-1: Systems engineering — Management and engineering guide: Generic profile group: Entry profile. https://www.iso.org/standard/66342.html"
+    - "ISO/IEC. (en desarrollo). ISO/IEC 29110-5-6-1 System engineering guidelines for the generic entry profile (página oficial). https://www.iso.org/standard/86341.html"
+    - "Guía de actividad práctica ISO/IEC 29110, ESPE, tabla 6."
+  normas_vinculadas:
+    - 29110-4-6
+    - 29110-5-6-2
+  enlace_oficial: "https://www.iso.org/standard/66342.html"
+  tipo_acceso: "pago"
+  enlace_verificado_el: 2026-12-06
+apartados:
+  - codigo: SE
+    nombre: Ingeniería de sistemas (Entrada)
+    tipo: proceso
+    apartados:
+      - codigo: SE.1
+        nombre: Gestión del proyecto de sistema
+        tipo: actividad
+        items:
+          - codigo: SE.1.1
+            enunciado: Se acuerdan con el adquirente los requisitos del proyecto y los productos esperados del sistema.
+            producto_esperado: Requisitos del proyecto y lista de productos acordados.
+            roles: [GP, CL]
+          - codigo: SE.1.2
+            enunciado: El plan del proyecto define tareas, responsabilidades y seguimiento básico del avance.
+            producto_esperado: Plan del proyecto.
+            roles: [GP]
+          - codigo: SE.1.3
+            enunciado: El avance se revisa para detectar desviaciones y registrar acciones correctivas cuando sea necesario.
+            producto_esperado: Registro de avance y acciones correctivas.
+            roles: [GP, ET]
+      - codigo: SE.2
+        nombre: Definición y realización del sistema
+        tipo: actividad
+        items:
+          - codigo: SE.2.1
+            enunciado: Se define la solución del sistema considerando los componentes de hardware y software involucrados.
+            producto_esperado: Descripción o diseño del sistema.
+            roles: [LT, DIS]
+          - codigo: SE.2.2
+            enunciado: Los componentes del sistema se implementan o integran según la definición acordada.
+            producto_esperado: Componentes integrados del sistema.
+            roles: [PR, ET]
+          - codigo: SE.2.3
+            enunciado: El sistema se verifica frente a los requisitos acordados antes de su entrega al adquirente.
+            producto_esperado: Registro de verificación y entrega.
+            roles: [PR, CL]

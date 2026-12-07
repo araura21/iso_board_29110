@@ -1,0 +1,74 @@
+﻿# Guía de desarrollo ágil (HU-23, responsable I3 / Alexander Villacres).
+# Redacción propia basada en fuentes oficiales ISO/IEC. No copia texto de la norma.
+familia: ISO/IEC 29110
+norma:
+  codigo: 29110-5-4
+  titulo: Guía de desarrollo ágil
+  edicion: "2025"
+  tipo: guias
+  audiencia: VSE que desarrollan software de forma ágil y quieren reforzar su forma de trabajo con prácticas del Perfil Básico de ISO/IEC 29110.
+  perfiles: [Básico]
+  proposito: Orientar a VSE para integrar prácticas ágiles con la guía del Perfil Básico de ISO/IEC 29110 durante el desarrollo de software.
+  introduccion: >
+    La parte 5-4 de ISO/IEC 29110 ofrece orientación para entidades muy pequeñas que
+    trabajan con enfoques ágiles y desean fortalecer su entorno de desarrollo con
+    prácticas de la serie ISO/IEC 29110. Se relaciona con el Perfil Básico y ayuda a
+    conectar eventos y prácticas ágiles con la gestión e implementación de software.
+    Su uso está pensado para VSE que no desarrollan productos críticos para el negocio
+    ni para la seguridad.
+  contenido_principal: >
+    La guía aborda la aplicación de prácticas ágiles dentro del contexto de la serie
+    29110, vinculando actividades de planificación, seguimiento, implementación y
+    verificación con la forma de trabajo iterativa e incremental. Sirve como referencia
+    para adaptar la disciplina de la norma a equipos pequeños que entregan software
+    por incrementos.
+  fuentes:
+    - "ISO/IEC. (2025). ISO/IEC 29110-5-4:2025 Systems and software engineering — Life cycle profiles for very small entities (VSEs) — Part 5-4: Agile software development guidelines. https://www.iso.org/standard/82668.html"
+    - "ISO/IEC. (2025). ISO/IEC 29110-5-4:2025, Online Browsing Platform (resumen/alcance). https://www.iso.org/obp/ui/en#iso:std:iso-iec:29110:-5-4:ed-1:v1:en"
+    - "Guía de actividad práctica ISO/IEC 29110, ESPE, tabla 6."
+  normas_vinculadas:
+    - 29110-5-1-2
+  enlace_oficial: "https://www.iso.org/standard/82668.html"
+  tipo_acceso: "pago"
+  enlace_verificado_el: 2026-12-06
+apartados:
+  - codigo: AG
+    nombre: Adopción ágil en una VSE
+    tipo: proceso
+    apartados:
+      - codigo: AG.1
+        nombre: Contexto y alcance ágil
+        tipo: actividad
+        items:
+          - codigo: AG.1.1
+            enunciado: La VSE confirmó que el trabajo de desarrollo de software no corresponde a productos críticos para el negocio ni para la seguridad.
+            producto_esperado: Registro de alcance y tipo de producto.
+            roles: [GP, CL]
+          - codigo: AG.1.2
+            enunciado: El equipo definió el enfoque ágil que utilizará y cómo se relaciona con las prácticas del Perfil Básico.
+            producto_esperado: Descripción del enfoque de trabajo ágil.
+            roles: [GP, LT]
+      - codigo: AG.2
+        nombre: Planificación iterativa
+        tipo: actividad
+        items:
+          - codigo: AG.2.1
+            enunciado: El trabajo se organiza en iteraciones o incrementos con objetivos y entregables verificables.
+            producto_esperado: Plan o backlog de iteración.
+            roles: [GP, ET]
+          - codigo: AG.2.2
+            enunciado: Las prioridades del trabajo se revisan con el cliente o responsable del producto.
+            producto_esperado: Registro de priorización.
+            roles: [GP, CL]
+      - codigo: AG.3
+        nombre: Seguimiento y mejora
+        tipo: actividad
+        items:
+          - codigo: AG.3.1
+            enunciado: El equipo revisa periódicamente el avance y los impedimentos de la iteración.
+            producto_esperado: Registro de seguimiento de iteración.
+            roles: [GP, ET]
+          - codigo: AG.3.2
+            enunciado: Los cambios solicitados se registran y se incorporan al trabajo planificado según su prioridad.
+            producto_esperado: Solicitudes de cambio o ajustes de backlog.
+            roles: [GP, CL, ET]
