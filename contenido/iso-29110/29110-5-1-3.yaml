@@ -1,0 +1,104 @@
+# Guía del Perfil Intermedio (HU-23, responsable I2 / Matías Lugmaña).
+# Redacción propia a partir del resumen público del catálogo oficial IEC/ISO y la guía de actividad. No copia texto de la norma.
+# Estado: borrador completo. Informe técnico de pago: contrastar contra el texto completo si se dispone de copia institucional (RN-06).
+familia: ISO/IEC 29110
+norma:
+  codigo: 29110-5-1-3
+  titulo: Guía del Perfil Intermedio
+  edicion: "2017"
+  tipo: guias
+  tipo_nombre: Guías
+  tipo_orden: 4
+  audiencia: VSE que ya dominan el Perfil Básico (29110-5-1-2) y desarrollan más de un proyecto de software no crítico en paralelo con más de un equipo de trabajo.
+  perfiles: [Intermedio]
+  proposito: Orientar la gestión multiproyecto, la gestión del negocio, la implementación de software y la adquisición de productos o servicios en VSE con varios proyectos y equipos.
+  introduccion: >
+    La parte 5-1-3 es un informe técnico que amplía la guía del Perfil Básico
+    (29110-5-1-2) para entidades muy pequeñas que ejecutan más de un proyecto de
+    software no crítico en paralelo y coordinan más de un equipo de trabajo.
+    Basándose en los requisitos definidos en ISO/IEC 29110-4-1, incorpora nuevos
+    procesos, roles, tareas y productos de trabajo en cuatro áreas: gestión del
+    negocio, gestión del proyecto, implementación de software y adquisición. Está
+    pensada para usarse con cualquier ciclo de vida o metodología y permite a la
+    VSE medir sus proyectos de forma continua, mejorar sus procesos y, cuando
+    ofrece servicios posteriores a la entrega, complementarse con la parte 5-3.
+  contenido_principal: >
+    Ampliación de la guía del Perfil Básico hacia entornos multiproyecto; proceso
+    de Gestión del Negocio para coordinar la cartera de proyectos, recursos y
+    objetivos de la VSE; procesos reforzados de Gestión del Proyecto e
+    Implementación de Software con medición continua y mejora de procesos; proceso
+    de Adquisición para contratar componentes o servicios de terceros; y relación
+    con ISO/IEC TR 29110-5-3 para servicios posteriores a la entrega.
+  fuentes:
+    - "ISO/IEC. (2017). ISO/IEC TR 29110-5-1-3:2017 Systems and software engineering — Lifecycle profiles for Very Small Entities (VSEs) — Part 5-1-3: Software engineering — Management and engineering guide: Generic profile group — Intermediate profile. https://webstore.iec.ch/en/publication/60040"
+    - "Resumen público y precio del catálogo oficial IEC Webstore (edición 1, 2017; CHF 204), consultados el 2026-12-07."
+    - "Guía de actividad práctica ISO/IEC 29110, ESPE, tabla 6."
+  normas_vinculadas: [29110-4-1, 29110-5-1-2, 29110-5-1-4, 29110-5-3]
+  enlace_oficial: "https://webstore.iec.ch/en/publication/60040"
+  tipo_acceso: pago
+  enlace_verificado_el: 2026-12-07
+apartados:
+  - codigo: PI.GN
+    nombre: Gestión del Negocio
+    tipo: proceso
+    apartados:
+      - codigo: PI.GN.1
+        nombre: Cartera de proyectos y asignación de recursos
+        tipo: actividad
+        items:
+          - codigo: PI.GN.1.1
+            enunciado: La organización mantiene un plan de negocio o cartera que prioriza y coordina todos los proyectos de software en ejecución paralela.
+            producto_esperado: Plan de cartera de proyectos y prioridades
+            roles: [GP]
+          - codigo: PI.GN.1.2
+            enunciado: Los recursos humanos y técnicos están asignados de forma controlada entre los distintos equipos de trabajo sin conflictos críticos.
+            producto_esperado: Matriz de asignación de equipos y recursos
+            roles: [GP, LT]
+  - codigo: PI.GP
+    nombre: Gestión del Proyecto (Multiproyecto)
+    tipo: proceso
+    apartados:
+      - codigo: PI.GP.1
+        nombre: Medición, seguimiento y mejora de procesos
+        tipo: actividad
+        items:
+          - codigo: PI.GP.1.1
+            enunciado: Se recopilan indicadores de desempeño (tiempo, esfuerzo, defectos y avance) en cada proyecto para evaluar desviaciones.
+            producto_esperado: Registro de métricas e indicadores de proyectos
+            roles: [GP]
+          - codigo: PI.GP.1.2
+            enunciado: Las lecciones aprendidas de los proyectos se analizan para actualizar y mejorar los procesos estándar de la organización.
+            producto_esperado: Registro de lecciones aprendidas y acciones de mejora de procesos
+            roles: [GP, LT]
+  - codigo: PI.IS
+    nombre: Implementación de Software (Intermedio)
+    tipo: proceso
+    apartados:
+      - codigo: PI.IS.1
+        nombre: Consistencia entre equipos y productos
+        tipo: actividad
+        items:
+          - codigo: PI.IS.1.1
+            enunciado: Los equipos aplican prácticas homogéneas de verificación, validación y gestión de configuración en todos los proyectos activos.
+            producto_esperado: Guía interna de configuración y verificación aplicada
+            roles: [LT, PR]
+          - codigo: PI.IS.1.2
+            enunciado: Se gestionan dependencias y entregas integradas cuando varios equipos colaboran sobre productos relacionados.
+            producto_esperado: Plan de integración y control de dependencias entre equipos
+            roles: [LT, ET]
+  - codigo: PI.AD
+    nombre: Adquisición
+    tipo: proceso
+    apartados:
+      - codigo: PI.AD.1
+        nombre: Selección y control de proveedores o componentes externos
+        tipo: actividad
+        items:
+          - codigo: PI.AD.1.1
+            enunciado: Cuando se contratan servicios o adquieren componentes de terceros, se documentan los requisitos de compra y criterios de selección del proveedor.
+            producto_esperado: Especificación de adquisición y evaluación de proveedores
+            roles: [GP, LT]
+          - codigo: PI.AD.1.2
+            enunciado: Los productos o servicios recibidos de proveedores se verifican frente a lo acordado antes de integrarlos al proyecto.
+            producto_esperado: Registro de verificación y aceptación de entregables adquiridos
+            roles: [GP, PR]

@@ -1,0 +1,96 @@
+# Guía del Perfil de Entrada (HU-23, responsable I2 / Matías Lugmaña).
+# Redacción propia a partir del resumen público del catálogo oficial IEC/ISO y la guía de actividad. No copia texto de la norma.
+# Estado: borrador completo. La edición vigente 2025 (reemplaza al TR 2012) figura con CHF 0 en el catálogo oficial IEC Webstore.
+familia: ISO/IEC 29110
+norma:
+  codigo: 29110-5-1-1
+  titulo: Guía del Perfil de Entrada
+  edicion: "2025 (reemplaza a 2012)"
+  tipo: guias
+  tipo_nombre: Guías
+  tipo_orden: 4
+  audiencia: VSE recién creadas (por ejemplo, con menos de tres años de operación) y equipos que ejecutan proyectos pequeños de software no crítico (por ejemplo, menores a seis personas-mes).
+  perfiles: [Entrada]
+  proposito: Orientar la aplicación inicial de procesos ligeros de gestión del proyecto e implementación de software para VSE que comienzan a estructurar su forma de trabajo.
+  introduccion: >
+    La parte 5-1-1 ofrece la guía de gestión e ingeniería correspondiente al Perfil
+    de Entrada del grupo genérico de software especificado en ISO/IEC 29110-4-1.
+    Está diseñada como punto de partida para entidades muy pequeñas que inician su
+    operación (como emprendimientos con menos de tres años) o que desarrollan
+    proyectos de corta duración y esfuerzo reducido (menos de seis personas-mes)
+    en software no crítico para la seguridad. Reduce el conjunto de prácticas de
+    Gestión del Proyecto e Implementación de Software a lo esencial para entregar
+    un producto acordado sin sobrecargar al equipo, preparando el camino hacia el
+    Perfil Básico. La edición de 2025 elevó el antiguo informe técnico de 2012 a
+    norma internacional y se encuentra disponible sin costo (CHF 0).
+  contenido_principal: >
+    Guía práctica de los procesos de Gestión del Proyecto (GP) e Implementación de
+    Software (IS) simplificados para el Perfil de Entrada; definición de roles
+    esenciales, tareas mínimas y productos de trabajo ligeros para acuerdos con el
+    cliente, requisitos, construcción, pruebas y entrega de software no crítico;
+    y criterios de transición progresiva hacia el Perfil Básico (29110-5-1-2).
+  fuentes:
+    - "ISO/IEC. (2025). ISO/IEC 29110-5-1-1:2025 Systems and software engineering — Life cycle profiles for very small entities (VSEs) — Part 5-1-1: Software engineering guidelines for the generic Entry profile. https://webstore.iec.ch/en/publication/105847 (reemplaza a ISO/IEC TR 29110-5-1-1:2012: https://webstore.iec.ch/en/publication/11346)"
+    - "Resumen público y disponibilidad gratuita del catálogo oficial IEC Webstore (CHF 0.-), consultados el 2026-12-07."
+    - "Guía de actividad práctica ISO/IEC 29110, ESPE, tabla 6."
+  normas_vinculadas: [29110-1-1, 29110-4-1, 29110-5-1-2]
+  enlace_oficial: "https://webstore.iec.ch/en/publication/105847"
+  tipo_acceso: gratuito
+  enlace_verificado_el: 2026-12-07
+apartados:
+  - codigo: PE.GP
+    nombre: Gestión del Proyecto (Perfil de Entrada)
+    tipo: proceso
+    apartados:
+      - codigo: PE.GP.1
+        nombre: Alcance y planificación inicial
+        tipo: actividad
+        items:
+          - codigo: PE.GP.1.1
+            enunciado: Se verificó que el proyecto corresponde a software no crítico y a un esfuerzo pequeño o de una VSE en etapa inicial adecuado al Perfil de Entrada.
+            producto_esperado: Registro de contexto y justificación del Perfil de Entrada
+            roles: [GP]
+          - codigo: PE.GP.1.2
+            enunciado: Existe un Enunciado del trabajo acordado con el cliente y un plan básico con tareas, fechas y entregables principales.
+            producto_esperado: Enunciado del trabajo; Plan básico del proyecto
+            roles: [GP, CL]
+      - codigo: PE.GP.2
+        nombre: Seguimiento y cierre ligero
+        tipo: actividad
+        items:
+          - codigo: PE.GP.2.1
+            enunciado: El avance del proyecto se revisa de forma periódica frente al plan y se registran los cambios acordados con el cliente.
+            producto_esperado: Registro de estado de avance y cambios acordados
+            roles: [GP, CL]
+          - codigo: PE.GP.2.2
+            enunciado: Al finalizar el proyecto se formaliza la entrega y aceptación del software con el cliente.
+            producto_esperado: Registro o acta de aceptación del producto
+            roles: [GP, CL]
+  - codigo: PE.IS
+    nombre: Implementación de Software (Perfil de Entrada)
+    tipo: proceso
+    apartados:
+      - codigo: PE.IS.1
+        nombre: Requisitos y construcción
+        tipo: actividad
+        items:
+          - codigo: PE.IS.1.1
+            enunciado: Los requisitos del software fueron documentados y confirmados con el cliente antes de construir la solución.
+            producto_esperado: Lista o especificación básica de requisitos aprobada
+            roles: [AN, CL]
+          - codigo: PE.IS.1.2
+            enunciado: Los componentes de software desarrollados están bajo control de versiones y se construyeron conforme a los requisitos acordados.
+            producto_esperado: Código fuente versionado en repositorio
+            roles: [PR]
+      - codigo: PE.IS.2
+        nombre: Pruebas y entrega del producto
+        tipo: actividad
+        items:
+          - codigo: PE.IS.2.1
+            enunciado: Se ejecutaron pruebas básicas sobre el software y se corrigieron los defectos encontrados antes de la entrega.
+            producto_esperado: Registro de pruebas y defectos resueltos
+            roles: [PR, ET]
+          - codigo: PE.IS.2.2
+            enunciado: Se entregó el software configurado junto con las instrucciones mínimas para instalarlo y usarlo.
+            producto_esperado: Paquete de entrega y guía breve de uso
+            roles: [LT, GP]
