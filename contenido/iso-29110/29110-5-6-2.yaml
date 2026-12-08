@@ -1,10 +1,12 @@
-# Guía de ingeniería de sistemas, Perfil Básico (HU-23, responsable I4).
-# Estado: borrador con los datos de la tabla 6 de la guía de actividad.
-# Pendiente antes de importar (ver docs/04-contenido/familia-29110.md):
-#   - procesos y actividades tomados del texto de la norma;
-#   - al menos cinco ítems con redacción propia y cita (RN-06);
-#   - introducción, audiencia y contenido principal con redacción propia y cita;
-#   - confirmar en ISO Publicly Available Standards si es gratuita, enlace y fecha de verificación.
+# Guía de ingeniería de sistemas del Perfil Básico (HU-23, responsable I4).
+# Estado: lista completa de las tareas de la norma (10 actividades y 70 tareas), con paráfrasis propia.
+# Fuente de los datos: resumen estructurado del PDF de ISO/IEC TR 29110-5-6-2:2014 elaborado por el equipo
+# (el PDF no se guarda ni se redistribuye en el repositorio). Los códigos son los de la norma (PM.1.1, SR.2.3...).
+# Aviso: en la ficha de ISO se vio que una edición nueva (norma internacional) está "en proceso de publicación"
+# y reemplazará a este informe técnico (captura del 2026-12-08). Se carga la edición 2014, que es la vigente
+# hoy y la que pide la guía de actividad. Cuando se publique la nueva, hay que revisar esta ficha.
+# Acceso: plataforma de lectura en línea del INEN (Servicio Ecuatoriano de Normalización, organismo nacional);
+# gratuito, con registro de usuario y motivo de consulta. El enlace lleva a la plataforma, no al documento.
 familia: ISO/IEC 29110
 norma:
   codigo: 29110-5-6-2
@@ -13,15 +15,470 @@ norma:
   tipo: guias
   tipo_nombre: Guías
   tipo_orden: 4
-  audiencia: ""
+  audiencia: >
+    VSE (empresas, organizaciones, departamentos o proyectos de hasta 25 personas) y sus
+    adquirentes que desarrollan sistemas que no son críticos, es decir, productos con varios
+    elementos relacionados (hardware, hardware con software, software, personas, procedimientos)
+    y sin experiencia en planificar procesos de ingeniería de sistemas con ISO/IEC 15288. Si la VSE
+    desarrolla software independiente o software que forma parte de un sistema mayor, conviene la
+    guía 5-1-2.
   perfiles: [Básico]
-  proposito: Productos que combinan hardware y software.
-  introduccion: ""
-  contenido_principal: ""
+  proposito: >
+    Orientar la aplicación del Perfil Básico de ingeniería de sistemas mediante los procesos de
+    Gestión del Proyecto y Definición y Realización del Sistema.
+  introduccion: >
+    La parte 5-6-2 es un informe técnico de ISO/IEC, primera edición, publicado en agosto de 2014.
+    Es la guía de gestión e ingeniería del Perfil Básico para ingeniería de sistemas, que describe
+    la parte 4-6. Ayuda a una entidad muy pequeña a acordar los requisitos con el adquirente, dar
+    visibilidad y control al proyecto y ejecutar el desarrollo del sistema para entregar productos
+    de calidad. No obliga a un ciclo de vida: sirve con enfoques en cascada, iterativos,
+    incrementales, evolutivos o ágiles. Hay una edición nueva en proceso de publicación que
+    reemplazará a esta; hasta entonces, la edición 2014 es la que está en vigor.
+  contenido_principal: >
+    Gestión del Proyecto tiene cuatro actividades (planificación, ejecución del plan, evaluación y
+    control, cierre) y 32 tareas, con ocho objetivos. Definición y Realización del Sistema tiene seis
+    actividades (inicio, ingeniería de requisitos, diseño arquitectónico, construcción, integración,
+    verificación y validación, y entrega del producto) y 38 tareas, con siete objetivos. La guía define
+    nueve roles (adquirente, diseñador, desarrollador, ingeniero IVV, gestor del proyecto, parte
+    interesada, proveedor, ingeniero de sistemas y equipo de trabajo) y 32 productos de trabajo.
   fuentes:
+    - "ISO/IEC. (2014). ISO/IEC TR 29110-5-6-2:2014 Systems and software engineering — Lifecycle profiles for Very Small Entities (VSEs) — Part 5-6-2: Systems engineering — Management and engineering guide: Generic profile group: Basic profile. Documento consultado en la plataforma de lectura del INEN (https://inen.isolutions.iso.org/obp/ui/#home) el 2026-12-08; resumen estructurado elaborado por el equipo."
     - "Guía de actividad práctica ISO/IEC 29110, ESPE, tabla 6."
-  normas_vinculadas: []
-  enlace_oficial: ""
-  tipo_acceso: ""
-  enlace_verificado_el: null
-apartados: []
+  normas_vinculadas:
+    - 29110-1-1
+    - 29110-2-1
+    - 29110-3-1
+    - 29110-5-1-2
+    - 29110-5-6-1
+  enlace_oficial: "https://inen.isolutions.iso.org/obp/ui/#home"
+  tipo_acceso: gratuito
+  enlace_verificado_el: 2026-12-08
+apartados:
+- codigo: PM
+  nombre: Gestión del Proyecto
+  tipo: proceso
+  apartados:
+  - codigo: PM.1
+    nombre: Planificación del proyecto
+    tipo: actividad
+    items:
+    - codigo: PM.1.1
+      enunciado: El equipo revisó la declaración de trabajo (SOW) recibida para verificar su contenido
+        antes de planificar.
+      producto_esperado: Declaración de trabajo (SOW) [revisado]
+      roles: [PJM, SYS]
+    - codigo: PM.1.2
+      enunciado: El gestor definió junto con el adquirente las instrucciones de entrega correspondientes
+        a cada entregable del SOW.
+      producto_esperado: Plan del proyecto (instrucciones de entrega)
+      roles: [PJM, ACQ]
+    - codigo: PM.1.3
+      enunciado: El equipo definió y actualizó de forma iterativa la estructura de desglose del sistema
+        (SBS) y sus límites a partir del documento de diseño.
+      producto_esperado: Plan del proyecto (estructura de desglose del sistema)
+      roles: [PJM, DES]
+    - codigo: PM.1.4
+      enunciado: El equipo seleccionó el ciclo de vida del producto y estableció los hitos del proyecto
+        conforme a la declaración de trabajo.
+      producto_esperado: Plan del proyecto (hitos)
+      roles: [PJM, WT]
+    - codigo: PM.1.5
+      enunciado: El equipo identificó y documentó las tareas de SR, verificación, validación, revisión
+        y entrega necesarias para generar los entregables y elementos del sistema, en paralelo con el
+        SEMP.
+      producto_esperado: Plan del proyecto (tareas)
+      roles: [PJM, SYS]
+    - codigo: PM.1.6
+      enunciado: El gestor estimó y fijó la duración requerida para ejecutar cada tarea planificada.
+      producto_esperado: Plan del proyecto (duración estimada)
+      roles: [PJM]
+    - codigo: PM.1.7
+      enunciado: El gestor identificó y documentó los recursos humanos, materiales, equipos, herramientas,
+        normas y capacitación necesaria, indicando las fechas en que se requerirán.
+      producto_esperado: Plan del proyecto (recursos)
+      roles: [PJM]
+    - codigo: PM.1.8
+      enunciado: El gestor conformó el equipo de trabajo y asignó roles y responsabilidades en función
+        de los recursos disponibles.
+      producto_esperado: Plan del proyecto (conformación del equipo de trabajo)
+      roles: [PJM]
+    - codigo: PM.1.9
+      enunciado: El gestor elaboró el cronograma asignando fechas estimadas de inicio y fin, secuencias,
+        dependencias e hitos del proyecto.
+      producto_esperado: Plan del proyecto (cronograma de tareas, hitos)
+      roles: [PJM]
+    - codigo: PM.1.10
+      enunciado: El gestor calculó y dejó documentados el esfuerzo y el costo estimados del proyecto.
+      producto_esperado: Plan del proyecto (esfuerzo y costo estimados)
+      roles: [PJM]
+    - codigo: PM.1.11
+      enunciado: El gestor definió y documentó el enfoque de gestión de riesgos junto con los riesgos
+        que podrían afectar el proyecto.
+      producto_esperado: Plan del proyecto (enfoque de gestión de riesgos)
+      roles: [PJM]
+    - codigo: PM.1.12
+      enunciado: El gestor definió y documentó el enfoque de gestión de disposición del sistema al término
+        de su vida útil.
+      producto_esperado: Plan del proyecto (enfoque de gestión de disposición)
+      roles: [PJM]
+    - codigo: PM.1.13
+      enunciado: El gestor documentó la estrategia de gestión de la configuración, identificando elementos
+        de configuración, estados, tareas y responsables.
+      producto_esperado: Plan del proyecto (estrategia de gestión de la configuración)
+      roles: [PJM]
+    - codigo: PM.1.14
+      enunciado: El gestor incorporó al plan la descripción del sistema, alcance, objetivos, entregables
+        y referencia al SOW.
+      producto_esperado: Plan del proyecto (descripción del sistema, alcance, objetivos, entregables,
+        referencia al SOW)
+      roles: [PJM]
+    - codigo: PM.1.15
+      enunciado: El gestor integró todos los componentes planificados previamente para generar el documento
+        del plan del proyecto.
+      producto_esperado: Plan del proyecto (integrado con todos sus componentes)
+      roles: [PJM]
+    - codigo: PM.1.16
+      enunciado: El equipo verificó la viabilidad y consistencia del plan del proyecto, corrigió observaciones
+        hasta la aprobación del gestor y documentó el resultado.
+      producto_esperado: Informe de verificación (informe de verificación del plan), Plan del proyecto
+        [verificado]
+      roles: [PJM, WT]
+    - codigo: PM.1.17
+      enunciado: El gestor presentó el plan verificado al adquirente y otras partes interesadas para su
+        revisión y aceptación formal frente al SOW.
+      producto_esperado: Acta de reunión, Plan del proyecto [aceptado]
+      roles: [PJM, ACQ, STK]
+    - codigo: PM.1.18
+      enunciado: El gestor estableció el repositorio del proyecto aplicando la estrategia de gestión de
+        la configuración definida.
+      producto_esperado: Repositorio del proyecto
+      roles: [PJM]
+    - codigo: PM.1.19
+      enunciado: El equipo asignó las tareas a los integrantes conforme a sus roles y al plan del proyecto
+        aceptado.
+      producto_esperado: Plan del proyecto [aceptado] (tareas [asignado])
+      roles: [PJM, WT]
+  - codigo: PM.2
+    nombre: Ejecución del plan del proyecto
+    tipo: actividad
+    items:
+    - codigo: PM.2.1
+      enunciado: El equipo monitoreó la ejecución del plan y registró los datos reales de avance en el
+        registro de estado de avance.
+      producto_esperado: Registro de estado de avance
+      roles: [PJM, WT]
+    - codigo: PM.2.2
+      enunciado: El equipo analizó y evaluó las solicitudes de cambio en costo, cronograma e impacto técnico,
+        actualizando el plan o negociando si afectaban acuerdos.
+      producto_esperado: Solicitud de cambio [evaluado]
+      roles: [ACQ, PJM, STK]
+    - codigo: PM.2.3
+      enunciado: El equipo celebró reuniones de revisión interna para detectar problemas, revisar riesgos,
+        registrar acuerdos, darles seguimiento y (si aplica) aprobar órdenes de compra.
+      producto_esperado: Acta de reunión [actualizado], Orden de compra [aprobado]
+      roles: [PJM, WT]
+    - codigo: PM.2.4
+      enunciado: El equipo realizó reuniones de revisión con el adquirente y partes interesadas, negoció
+        cambios, registró acuerdos y actualizó el plan según lo pactado.
+      producto_esperado: Acta de reunión [actualizado], Solicitud de cambio [acordado], Plan del proyecto
+        [actualizado]
+      roles: [PJM, ACQ, STK, WT]
+    - codigo: PM.2.5
+      enunciado: El equipo gestionó la configuración de todos los artefactos, generó el producto planificado
+        e inició y evaluó solicitudes de cambio sobre líneas base ante desviaciones mayores.
+      producto_esperado: Producto, Solicitud de cambio [presentado]
+      roles: [PJM, WT]
+    - codigo: PM.2.6
+      enunciado: El gestor actualizó el repositorio con cada nueva configuración del sistema y ejecutó
+        copias de respaldo y pruebas de recuperación.
+      producto_esperado: Repositorio del proyecto [actualizado], Respaldo del repositorio
+      roles: [PJM]
+    - codigo: PM.2.7
+      enunciado: El gestor ejecutó la recuperación del repositorio a partir de la copia de respaldo cuando
+        fue necesario.
+      producto_esperado: Repositorio del proyecto [recuperado]
+      roles: [PJM]
+  - codigo: PM.3
+    nombre: Evaluación y control del proyecto
+    tipo: actividad
+    items:
+    - codigo: PM.3.1
+      enunciado: El equipo evaluó el progreso comparando tareas, resultados, recursos, costos, tiempos
+        y riesgos reales contra lo planificado.
+      producto_esperado: Registro de estado de avance [evaluado]
+      roles: [PJM, WT]
+    - codigo: PM.3.2
+      enunciado: El equipo definió y ejecutó acciones correctivas frente a desviaciones, problemas o riesgos,
+        registrándolas y dándoles seguimiento hasta su cierre.
+      producto_esperado: Registro de correcciones (justificación de las acciones correctivas [initial])
+      roles: [PJM, WT]
+    - codigo: PM.3.3
+      enunciado: El equipo elaboró o actualizó el documento de justificación con necesidades, hipótesis,
+        estudios de compromiso (trade-offs), decisiones y trazabilidad hacia los informes de verificación
+        y validación.
+      producto_esperado: Documento de justificación (justificación de elecciones y decisiones, estudios
+        de compromiso de la arquitectura [initial])
+      roles: [PJM, WT]
+  - codigo: PM.4
+    nombre: Cierre del proyecto
+    tipo: actividad
+    items:
+    - codigo: PM.4.1
+      enunciado: El gestor formalizó el cierre del proyecto entregando el producto conforme a las instrucciones
+        de entrega y obteniendo la firma del registro de aceptación del producto por el adquirente.
+      producto_esperado: Registro de aceptación del producto, Producto [aceptado]
+      roles: [PJM, ACQ]
+    - codigo: PM.4.2
+      enunciado: El equipo actualizó y fijó la línea base del repositorio del proyecto tras la aceptación
+        del producto.
+      producto_esperado: Repositorio del proyecto [en línea base]
+      roles: [PJM, WT]
+    - codigo: PM.4.3
+      enunciado: El equipo ejecutó el enfoque de gestión de disposición previsto en el plan para la etapa
+        final del sistema.
+      producto_esperado: Sistema dispuesto
+      roles: [PJM, WT]
+- codigo: SR
+  nombre: Definición y Realización del Sistema
+  tipo: proceso
+  apartados:
+  - codigo: SR.1
+    nombre: Inicio de la definición y realización del sistema
+    tipo: actividad
+    items:
+    - codigo: SR.1.1
+      enunciado: El equipo revisó en conjunto el plan del proyecto vigente para alcanzar un entendimiento
+        común y comprometerse con su ejecución.
+      producto_esperado: Plan del proyecto [revisado]
+      roles: [PJM, WT]
+    - codigo: SR.1.2
+      enunciado: El ingeniero de sistemas, en cooperación con el gestor, definió las actividades técnicas
+        y generó el Plan de Gestión de Ingeniería de Sistemas (SEMP).
+      producto_esperado: Plan de gestión de ingeniería de sistemas (SEMP)
+      roles: [PJM, SYS]
+    - codigo: SR.1.3
+      enunciado: El equipo definió el modelo de datos del proyecto especificando las entidades a gestionar,
+        sus propiedades y sus relaciones.
+      producto_esperado: Modelo de datos
+      roles: [PJM, WT]
+    - codigo: SR.1.4
+      enunciado: El equipo instaló o actualizó el entorno de implementación de herramientas para el desarrollo
+        del sistema.
+      producto_esperado: Entorno de implementación
+      roles: [PJM, WT]
+  - codigo: SR.2
+    nombre: Ingeniería de requisitos del sistema
+    tipo: actividad
+    items:
+    - codigo: SR.2.1
+      enunciado: El ingeniero de sistemas, junto con el adquirente y partes interesadas, analizó el contexto
+        de uso, definió escenarios y el concepto de operaciones, y documentó la especificación de requisitos
+        de las partes interesadas.
+      producto_esperado: Especificación de requisitos de las partes interesadas [iniciado]
+      roles: [SYS, ACQ, STK]
+    - codigo: SR.2.2
+      enunciado: El equipo verificó la especificación de requisitos de las partes interesadas con el gestor
+        y obtuvo el acuerdo del equipo de trabajo.
+      producto_esperado: Especificación de requisitos de las partes interesadas [verificado], Informe
+        de verificación (Especificación de requisitos de las partes interesadas [publicado])
+      roles: [PJM, WT]
+    - codigo: SR.2.3
+      enunciado: El equipo validó la especificación de requisitos de las partes interesadas con el adquirente
+        y demás partes interesadas hasta obtener su aprobación.
+      producto_esperado: Informe de validación (Especificación de requisitos de las partes interesadas
+        [publicado]), Especificación de requisitos de las partes interesadas [validado]
+      roles: [PJM, SYS, ACQ, STK]
+    - codigo: SR.2.4
+      enunciado: El ingeniero de sistemas y el diseñador definieron los límites del sistema, sus funciones
+        externas, restricciones y requisitos de interfaz bajo criterios SMART en la especificación de
+        requisitos del sistema.
+      producto_esperado: Especificación de requisitos del sistema [iniciado]
+      roles: [SYS, DES]
+    - codigo: SR.2.5
+      enunciado: El diseñador y el ingeniero de sistemas asignaron requisitos a los elementos del sistema,
+        definieron requisitos derivados e interfaces internas/externas y elaboraron sus especificaciones.
+      producto_esperado: Especificación de requisitos de los elementos del sistema - Especificación de
+        interfaces del sistema [iniciado]
+      roles: [DES, SYS]
+    - codigo: SR.2.6
+      enunciado: El equipo verificó que las especificaciones del sistema y sus elementos cumplieran los
+        criterios SMART, corrigió observaciones hasta la aprobación del gestor e inició solicitudes de
+        cambio si aplicó.
+      producto_esperado: Informe de verificación (Especificación de requisitos del sistema), Especificación
+        de requisitos del sistema [verificado], Especificación de requisitos de los elementos del sistema
+        [validado], Solicitud de cambio (si aplica)
+      roles: [PJM, WT]
+    - codigo: SR.2.7
+      enunciado: El adquirente, las partes interesadas y el ingeniero de sistemas validaron que la especificación
+        del sistema satisficiera los requisitos de las partes interesadas, registrando el resultado.
+      producto_esperado: Informe de validación (Especificación de requisitos del sistema [publicado]),
+        Especificación de requisitos del sistema [validado]
+      roles: [ACQ, STK, SYS]
+    - codigo: SR.2.8
+      enunciado: El ingeniero de sistemas y el diseñador establecieron o actualizaron la matriz de trazabilidad
+        entre requisitos de partes interesadas, sistema, elementos e interfaces.
+      producto_esperado: Matriz de trazabilidad [actualizado]
+      roles: [SYS, DES]
+    - codigo: SR.2.9
+      enunciado: El ingeniero de sistemas y el ingeniero IVV definieron o actualizaron el plan y los procedimientos
+        IVV con trazabilidad hacia los requisitos especificados.
+      producto_esperado: Plan IVV [publicado], Procedimientos IVV [publicado]
+      roles: [SYS, IVV]
+  - codigo: SR.3
+    nombre: Diseño arquitectónico del sistema
+    tipo: actividad
+    items:
+    - codigo: SR.3.1
+      enunciado: El diseñador elaboró o actualizó el diseño funcional del sistema definiendo funciones
+        internas, interfaces, decisiones de hacer/comprar/reutilizar y (si aplica) órdenes de compra iniciales.
+      producto_esperado: Documento de diseño del sistema (arquitectura funcional del sistema), Purchase
+        order [iniciado]
+      roles: [DES]
+    - codigo: SR.3.2
+      enunciado: El ingeniero de sistemas y el diseñador realizaron análisis de compromiso (trade-offs)
+        entre arquitecturas funcionales alternativas y documentaron la justificación con trazabilidad.
+      producto_esperado: Documento de justificación (estudios de compromiso de la arquitectura funcional)
+      roles: [SYS, DES]
+    - codigo: SR.3.3
+      enunciado: El diseñador elaboró o actualizó la arquitectura física asignando funciones a elementos
+        físicos, definiendo interfaces, evaluando atributos de calidad y generando órdenes de compra si
+        se requería adquirir artefactos.
+      producto_esperado: Documento de diseño del sistema (arquitectura física del sistema), Purchase order
+        [iniciado]
+      roles: [DES]
+    - codigo: SR.3.4
+      enunciado: El ingeniero de sistemas y el diseñador evaluaron alternativas de arquitectura física
+        mediante estudios de compromiso (trade-offs), actualizando el documento de justificación y la
+        matriz de trazabilidad.
+      producto_esperado: Documento de justificación (estudios de compromiso de la arquitectura física),
+        Matriz de trazabilidad [actualizado]
+      roles: [SYS, DES]
+    - codigo: SR.3.5
+      enunciado: El equipo verificó la corrección, factibilidad y trazabilidad del diseño del sistema
+        hasta la aprobación del diseñador, registrando resultados e iniciando solicitudes de cambio si
+        aplicó.
+      producto_esperado: Informe de verificación (Documento de diseño del sistema), Documento de diseño
+        del sistema [validado], Matriz de trazabilidad [actualizado], Solicitud de cambio (si aplica)
+      roles: [SYS, DES, DEV]
+    - codigo: SR.3.6
+      enunciado: El diseñador y el ingeniero de sistemas definieron o actualizaron el plan y los procedimientos
+        IVV de integración con base en el diseño y los requisitos de elementos, actualizando la trazabilidad.
+      producto_esperado: Plan IVV, Procedimientos IVV, Matriz de trazabilidad [actualizado]
+      roles: [DES, SYS]
+    - codigo: SR.3.7
+      enunciado: (Opcional) El ingeniero de sistemas redactó o actualizó la versión preliminar del manual
+        de usuario del sistema.
+      producto_esperado: Manual de usuario del sistema [preliminar]
+      roles: [SYS]
+    - codigo: SR.3.8
+      enunciado: (Opcional) El ingeniero de sistemas demostró el uso del sistema y verificó/validó la
+        coherencia del manual de usuario hasta obtener la aprobación del adquirente y partes interesadas.
+      producto_esperado: Informe de verificación (Manual de usuario del sistema), Informe de validación
+        (Manual de usuario del sistema), Manual de usuario del sistema [verificado]
+      roles: [SYS, ACQ, STK]
+  - codigo: SR.4
+    nombre: Construcción del sistema
+    tipo: actividad
+    items:
+    - codigo: SR.4.1
+      enunciado: El desarrollador construyó, adquirió o reutilizó los elementos de software del sistema
+        (pudiendo aplicar ISO/IEC TR 29110-5-1-2) conforme a sus especificaciones.
+      producto_esperado: Elementos de software del sistema comprados, construidos o reutilizados, datos
+        de los elementos de software
+      roles: [DEV]
+    - codigo: SR.4.2
+      enunciado: El desarrollador fabricó, adquirió o reutilizó los elementos de hardware del sistema
+        según el diseño y etapas de fabricación, integrando en ellos los elementos de software cuando
+        correspondía.
+      producto_esperado: Elementos del sistema (HW, HW+SW) comprados, construidos o reutilizados, datos
+        de los elementos del sistema (HW, HW+SW)
+      roles: [DEV]
+    - codigo: SR.4.3
+      enunciado: El equipo ejecutó la verificación de aceptación de entrada sobre los elementos del sistema
+        (e integración SW-HW si aplicaba) frente al diseño, especificaciones y procedimientos de verificación.
+      producto_esperado: Elementos del sistema (HW, HW+SW) comprados, construidos o reutilizados [verificado
+        o rechazado]
+      roles: [DEV, DES, SYS]
+    - codigo: SR.4.4
+      enunciado: El desarrollador corrigió los defectos detectados en los elementos rechazados hasta superar
+        exitosamente la verificación y lograr su aceptación.
+      producto_esperado: Elementos del sistema (HW, HW+SW) comprados, construidos o reutilizados [aceptado]
+      roles: [DEV]
+  - codigo: SR.5
+    nombre: Integración, verificación y validación del sistema
+    tipo: actividad
+    items:
+    - codigo: SR.5.1
+      enunciado: El equipo verificó la coherencia entre la especificación de requisitos del sistema, el
+        diseño y el plan y procedimientos IVV, registrando los resultados.
+      producto_esperado: Informe de verificación (Plan IVV, Procedimientos IVV), Plan IVV [verificado],
+        Procedimientos IVV [verificado]
+      roles: [DES, SYS, DEV, IVV]
+    - codigo: SR.5.2
+      enunciado: El ingeniero IVV, el diseñador y el proveedor integraron los elementos del sistema, verificaron
+        las interfaces según el plan y procedimientos de integración y documentaron el resultado.
+      producto_esperado: Informe de integración, Sistema [integrado]
+      roles: [IVV, DES, SUP]
+    - codigo: SR.5.3
+      enunciado: El ingeniero IVV y el ingeniero de sistemas verificaron el sistema integrado frente a
+        los requisitos del sistema, prepararon su aceptación y registraron el informe de verificación.
+      producto_esperado: Sistema [verificado], Informe de verificación
+      roles: [IVV, SYS]
+    - codigo: SR.5.4
+      enunciado: El ingeniero IVV, el ingeniero de sistemas y el adquirente validaron el sistema frente
+        a los requisitos de las partes interesadas y formalizaron su aprobación.
+      producto_esperado: Sistema [validado], Informe de validación, Registro de aceptación del producto
+        (Sistema [aprobado])
+      roles: [IVV, SYS, ACQ]
+    - codigo: SR.5.5
+      enunciado: El equipo de trabajo corrigió los defectos detectados y volvió a probar el sistema para
+        descartar fallos introducidos por las modificaciones.
+      producto_esperado: Sistema [corregido], Informe de verificación [sin defectos], Informe de validación
+        [sin defectos]
+      roles: [WT]
+    - codigo: SR.5.6
+      enunciado: (Opcional) El ingeniero de sistemas y el diseñador redactaron o actualizaron la guía
+        de operación del sistema.
+      producto_esperado: Guía de operación del sistema [preliminar]
+      roles: [SYS, DES]
+    - codigo: SR.5.7
+      enunciado: (Opcional) El ingeniero de sistemas verificó la coherencia de la guía de operación con
+        el sistema y obtuvo la aprobación del adquirente y partes interesadas, fijando su línea base.
+      producto_esperado: Informe de verificación (Guía de operación del sistema), Guía de operación del
+        sistema [verificado, en línea base]
+      roles: [SYS, ACQ, STK]
+  - codigo: SR.6
+    nombre: Entrega del producto
+    tipo: actividad
+    items:
+    - codigo: SR.6.1
+      enunciado: El gestor y el equipo revisaron el producto y los elementos del sistema frente a las
+        instrucciones de entrega del plan del proyecto.
+      producto_esperado: Registro de aceptación del producto (Producto)
+      roles: [PJM, WT]
+    - codigo: SR.6.2
+      enunciado: El ingeniero de sistemas y el diseñador elaboraron o actualizaron el documento de mantenimiento
+        del sistema a partir de su configuración.
+      producto_esperado: Documento de mantenimiento del sistema [iniciado]
+      roles: [SYS, DES]
+    - codigo: SR.6.3
+      enunciado: El ingeniero de sistemas y el diseñador identificaron las necesidades de capacitación
+        y elaboraron el plan de estudios y materiales de formación para usuarios y personal de mantenimiento.
+      producto_esperado: Especificaciones de capacitación del sistema [iniciado]
+      roles: [SYS, DES]
+    - codigo: SR.6.4
+      enunciado: El equipo verificó y validó el documento de mantenimiento y las especificaciones de capacitación
+        frente a los requisitos hasta obtener la aprobación del gestor, adquirente y partes interesadas.
+      producto_esperado: Registro de aceptación del producto (Producto [aprobado, publicado]), Documento
+        de mantenimiento del sistema [validado], Especificaciones de capacitación del sistema [validado]
+      roles: [PJM, SYS, DES, STK, ACQ]
+    - codigo: SR.6.5
+      enunciado: El gestor ejecutó la entrega del producto junto con el apoyo a la capacitación (formación
+        de formadores y clases piloto) y la transición desde sistemas previos cuando aplicaba.
+      producto_esperado: Producto [entregado]
+      roles: [PJM, ACQ]
+    - codigo: SR.6.6
+      enunciado: El gestor condujo la transición del producto hacia fabricación y soporte en servicio
+        o posventa, publicando el registro de aceptación.
+      producto_esperado: Registro de aceptación del producto [publicado]
+      roles: [PJM]

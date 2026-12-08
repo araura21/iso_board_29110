@@ -11,13 +11,13 @@ Datos de la tabla 6 de la guía. Las ediciones provienen de ISO/IEC (2024a, 2024
 | 29110-3-2 | Esquema de certificación de conformidad | 2018 + Amd 1:2025 | Requisitos para certificar; la enmienda elimina la recertificación trienal obligatoria. | De pago: CHF 135 (Amd 1:2025: CHF 18) | Evaluación y certificación |
 | 29110-4-1 | Especificaciones de perfiles de software | 2018 | Requisitos normativos (qué hacer) de los perfiles genéricos. | De pago: CHF 100 | Perfiles |
 | 29110-5-1-1 | Guía del Perfil de Entrada | 2025 (reemplaza a 2012) | Cómo aplicar el perfil inicial en proyectos pequeños o emprendimientos. | Gratuito: CHF 0 (edición 2025) | Guías |
-| 29110-5-1-2 | Guía del Perfil Básico | 2011 | Procesos GP e IS para una VSE con un proyecto a la vez. | Verificar | Guías |
+| 29110-5-1-2 | Guía del Perfil Básico | 2025 (reemplaza al TR de 2011) | Procesos GP e IS para una VSE con un proyecto a la vez. | Gratuito con registro (INEN) | Guías |
 | 29110-5-1-3 | Guía del Perfil Intermedio | 2017 | Gestión de varios proyectos en la organización. | De pago: CHF 204 | Guías |
 | 29110-5-1-4 | Guía de ingeniería de software, perfil avanzado | 2018; reemplazo 2026 en publicación | Gestión e ingeniería para VSE con perfil avanzado. | De pago: CHF 227 (edición 2018); reemplazo en publicación, sin precio | Guías |
 | 29110-5-3 | Guía de entrega de servicios | 2018; reemplazo 2026 en publicación | Orientación para gestionar la prestación de servicios de una VSE. | De pago: CHF 159 (edición 2018); reemplazo en publicación, sin precio | Guías |
 | 29110-5-4 | I3 | [x] borrador con fuentes ISO | 2026-12-06 (ISO 82668) | pago (catálogo ISO/IEC) | [x] borrador (6 ítems, verificar contra norma) |
 | 29110-5-6-1 | Guía de ingeniería de sistemas, perfil de entrada | 2015; reemplazo 2026 en publicación | Gestión e ingeniería de sistemas para el perfil de entrada. | Gratuito: CHF 0 (edición 2015); reemplazo en publicación, sin precio | Guías |
-| 29110-5-6-2 | Guía de ingeniería de sistemas, Básico | 2014 | Productos que combinan hardware y software. | Verificar | Guías |
+| 29110-5-6-2 | Guía de ingeniería de sistemas, Básico | 2014 | Productos que combinan hardware y software. | Gratuito con registro (INEN) | Guías |
 
 La guía presenta 5-6-1 y 5-6-2 en una sola fila. Aquí se separan porque cada parte necesita ficha y lista propias.
 
@@ -36,13 +36,13 @@ La introducción de cada ficha se redacta a partir de fuentes oficiales, con par
 | 29110-3-2 | I2 | [x] borrador con resumen oficial IEC/ISO | 2026-12-07 (IEC 63070; Amd 1: 109498) | De pago: CHF 135 (Amd 1: CHF 18) | [x] borrador (6 ítems, verificar contra norma) |
 | 29110-4-1 | I2 | [x] borrador con resumen oficial IEC/ISO | 2026-12-07 (IEC 63001) | De pago: CHF 100 | [x] borrador (6 ítems, verificar contra norma) |
 | 29110-5-1-1 | I2 | [x] borrador con resumen oficial IEC/ISO | 2026-12-07 (IEC 105847; reemplaza 11346) | Gratuito: CHF 0 (edición 2025) | [x] borrador (8 ítems, contrastar con documento completo) |
-| 29110-5-1-2 | I4 | [ ] | | | [ ] completa (13 ítems mínimos cargados) |
+| 29110-5-1-2 | I4 | [x] ficha completa con fuentes | 2026-12-08 (plataforma de lectura del INEN) | Gratuito con registro y motivo de consulta (INEN) | [x] completa (72 tareas, 10 actividades) |
 | 29110-5-1-3 | I2 | [x] borrador con resumen oficial IEC/ISO | 2026-12-07 (IEC 60040) | De pago: CHF 204 | [x] borrador (8 ítems, verificar contra norma) |
 | 29110-5-1-4 | I3 | [x] borrador con fuentes ISO | 2026-12-06 (ISO 86299; reemplaza 72898) | De pago: CHF 227 en la edición 2018 | [x] borrador (7 ítems, verificar contra norma) |
 | 29110-5-3 | I3 | [x] borrador con fuentes ISO | 2026-12-06 (ISO 86302; reemplaza 69049) | De pago: CHF 159 en la edición 2018 | [x] borrador (6 ítems, verificar contra norma) |
 | 29110-5-4 | I3 | [x] borrador con fuentes ISO | 2026-12-06 (ISO 82668) | pago (catálogo ISO/IEC) | [x] borrador (6 ítems, verificar contra norma) |
 | 29110-5-6-1 | I3 | [x] borrador con fuentes ISO | 2026-12-06 (ISO 86341; reemplaza 66342) | Gratuito: CHF 0 en la edición 2015 | [x] borrador (6 ítems, verificar contra norma) |
-| 29110-5-6-2 | I4 | [ ] | | | [ ] |
+| 29110-5-6-2 | I4 | [x] ficha completa con fuentes (edición nueva en publicación) | 2026-12-08 (plataforma de lectura del INEN) | Gratuito con registro y motivo de consulta (INEN) | [x] completa (70 tareas, 10 actividades) |
 
 ## Enlaces que aparecen en la guía
 

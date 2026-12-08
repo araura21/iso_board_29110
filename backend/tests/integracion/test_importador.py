@@ -161,4 +161,4 @@ def test_comando_importa_el_contenido_real_del_repositorio():
     call_command("importar_contenido")  # idempotente
     carpeta = settings.BASE_DIR.parent / "contenido"
     assert Norma.objects.count() == len(list(carpeta.rglob("*.yaml")))
-    assert Item.objects.filter(codigo="GP.1.1").count() == 1
+    assert Item.objects.filter(codigo="PM.01.01", apartado__norma__codigo="29110-5-1-2").count() == 1
