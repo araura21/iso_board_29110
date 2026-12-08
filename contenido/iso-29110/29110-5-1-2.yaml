@@ -1,128 +1,479 @@
-# Guía del Perfil Básico (HU-23, responsable I4).
-# Estado: borrador. Contiene los 13 ítems mínimos de la tabla 7 de la guía de actividad.
-# Pendiente antes de importar (ver docs/04-contenido/familia-29110.md):
-#   - nombres de las actividades GP.1 a IS.6, tomados del texto de la norma;
-#   - introducción, audiencia y contenido principal con redacción propia y cita;
-#   - ítems para todas las tareas de la norma (RN-06), con paráfrasis propia;
-#   - enlace oficial verificado, tipo de acceso y fecha de verificación.
+# Guía del Perfil Básico de ingeniería de software (HU-23, responsable I4).
+# Estado: lista completa de las tareas de la norma (10 actividades y 72 tareas), con paráfrasis propia.
+# Fuente de los datos: resumen estructurado del PDF de ISO/IEC 29110-5-1-2:2025 elaborado por el equipo
+# (el PDF no se guarda ni se redistribuye en el repositorio). Los códigos son los de la norma (PM.01.01, SI.02.05...).
+# La guía de actividad (tabla 7) usa los códigos GP.x e IS.x: su equivalencia con estas tareas está en
+# docs/04-contenido/listas-verificacion.md.
+# Acceso: plataforma de lectura en línea del INEN (Servicio Ecuatoriano de Normalización, organismo nacional);
+# gratuito, con registro de usuario y motivo de consulta. El enlace lleva a la plataforma, no al documento.
+# Decisión: se carga la edición 2025 porque reemplaza al informe técnico de 2011 que cita la guía de actividad.
 familia: ISO/IEC 29110
 norma:
   codigo: 29110-5-1-2
   titulo: Guía del Perfil Básico
-  edicion: "2011"
+  edicion: "2025 (reemplaza al TR de 2011)"
   tipo: guias
   tipo_nombre: Guías
   tipo_orden: 4
-  audiencia: ""
+  audiencia: >
+    VSE (empresas, organizaciones públicas o sin fines de lucro, departamentos o proyectos de
+    hasta 25 personas) y sus clientes. Está pensada para quienes desarrollan un solo producto de
+    software con un único equipo, sin que el software sea crítico para la seguridad, y no tienen
+    experiencia para adaptar por sí mismos las normas ISO/IEC/IEEE 12207 o 15288.
   perfiles: [Básico]
-  proposito: Procesos GP e IS para una VSE con un proyecto a la vez.
-  introduccion: ""
-  contenido_principal: ""
+  proposito: >
+    Orientar la aplicación del Perfil Básico de software mediante los procesos de Gestión del
+    Proyecto e Implementación de Software.
+  introduccion: >
+    La parte 5-1-2 es la guía de gestión e ingeniería del Perfil Básico de software. La edición
+    de 2025 es una norma internacional (primera edición, febrero de 2025) y reemplaza al informe
+    técnico ISO/IEC TR 29110-5-1-2:2011, que fue sometido a revisión técnica. Explica cómo aplicar el
+    perfil especificado en la parte 4-1 para que una entidad muy pequeña entregue al cliente lo
+    acordado de forma sistemática, tenga visibilidad del proyecto y pueda corregir problemas y
+    desviaciones. No impone un ciclo de vida: admite enfoques ágiles, iterativos, incrementales,
+    evolutivos o guiados por pruebas. Se organiza en dos procesos, Gestión del Proyecto (PM) e
+    Implementación de Software (SI), cada uno con siete objetivos, y suma anexos informativos sobre
+    soporte de software, pruebas adicionales, accesibilidad y seguridad.
+  contenido_principal: >
+    Gestión del Proyecto tiene cuatro actividades (planificación, ejecución del plan, evaluación y
+    control, cierre) y 29 tareas. Implementación de Software tiene seis actividades (inicio, análisis
+    de requisitos, diseño arquitectónico y detallado, construcción, integración y pruebas, ensamblado
+    del producto) y 43 tareas. La guía define siete roles del perfil (analista, cliente, diseñador,
+    programador, gestor del proyecto, líder técnico y equipo de trabajo) y 23 productos de trabajo,
+    con sus entradas y salidas por tarea. Los anexos A a D agregan soporte de software, pruebas,
+    accesibilidad y seguridad como material informativo.
   fuentes:
-    - "Guía de actividad práctica ISO/IEC 29110, ESPE, tablas 6 y 7."
-    - "Laporte, C. Y. (2016), citado en la guía de actividad como origen de la tabla 7."
-  normas_vinculadas: []
-  enlace_oficial: ""
-  tipo_acceso: ""
-  enlace_verificado_el: null
+    - "ISO/IEC. (2025). ISO/IEC 29110-5-1-2:2025 Systems and software engineering — Life cycle profiles for very small entities (VSEs) — Part 5-1-2: Software engineering guidelines for the generic Basic profile. Documento consultado en la plataforma de lectura del INEN (https://inen.isolutions.iso.org/obp/ui/#home) el 2026-12-08; resumen estructurado elaborado por el equipo."
+    - "ISO/IEC. (2011). ISO/IEC TR 29110-5-1-2:2011 Software engineering — Lifecycle profiles for Very Small Entities (VSEs) — Part 5-1-2: Management and engineering guide: Generic profile group: Basic profile. Edición reemplazada; vista previa pública consultada el 2026-12-07."
+    - "Guía de actividad práctica ISO/IEC 29110, ESPE, tablas 6 y 7 (la tabla 6 cita la edición 2011)."
+  normas_vinculadas:
+    - 29110-1-1
+    - 29110-1-2
+    - 29110-2-1
+    - 29110-4-1
+    - 29110-5-4
+    - 29110-5-6-1
+    - 29110-5-6-2
+  enlace_oficial: "https://inen.isolutions.iso.org/obp/ui/#home"
+  tipo_acceso: gratuito
+  enlace_verificado_el: 2026-12-08
 apartados:
-  - codigo: GP
-    nombre: Gestión del Proyecto
-    tipo: proceso
-    apartados:
-      - codigo: GP.1
-        nombre: ""
-        tipo: actividad
-        items:
-          - codigo: GP.1.1
-            enunciado: Se revisó el Enunciado del trabajo y se definieron con el cliente las instrucciones de entrega.
-            producto_esperado: Enunciado del trabajo [revisado]; Plan del proyecto
-            roles: [GP, LT, CL]
-          - codigo: GP.1.2
-            enunciado: Existe un Plan del proyecto con tareas, estimaciones, calendario, recursos, riesgos y estrategia de control de versiones.
-            producto_esperado: Plan del proyecto aprobado
-            roles: [GP]
-      - codigo: GP.2
-        nombre: ""
-        tipo: actividad
-        items:
-          - codigo: GP.2.1
-            enunciado: Se registran reportes de avance y actas de reunión con el cliente y el equipo.
-            producto_esperado: Reportes de avance; actas
-            roles: [GP, ET]
-          - codigo: GP.2.2
-            enunciado: El repositorio del proyecto tiene respaldo periódico.
-            producto_esperado: Respaldo del repositorio
-            roles: [GP, LT]
-      - codigo: GP.3
-        nombre: ""
-        tipo: actividad
-        items:
-          - codigo: GP.3.1
-            enunciado: Se compara el avance real con el plan y se definen acciones correctivas.
-            producto_esperado: Acciones correctivas
-            roles: [GP]
-          - codigo: GP.3.2
-            enunciado: Las solicitudes de cambio se evalúan y se registra su estado (propuesta, evaluada, aceptada).
-            producto_esperado: Solicitudes de cambio
-            roles: [GP, CL]
-      - codigo: GP.4
-        nombre: ""
-        tipo: actividad
-        items:
-          - codigo: GP.4.1
-            enunciado: El cliente firma el acta de aceptación al cierre del proyecto.
-            producto_esperado: Acta de aceptación
-            roles: [GP, CL]
-  - codigo: IS
-    nombre: Implementación de Software
-    tipo: proceso
-    apartados:
-      - codigo: IS.1
-        nombre: ""
-        tipo: actividad
-        items:
-          - codigo: IS.1.1
-            enunciado: El equipo revisó el Plan del proyecto al iniciar la implementación.
-            producto_esperado: Acta de reunión
-            roles: [LT, ET]
-      - codigo: IS.2
-        nombre: ""
-        tipo: actividad
-        items:
-          - codigo: IS.2.1
-            enunciado: La Especificación de requisitos está verificada y validada por el cliente.
-            producto_esperado: Especificación [validada]; Resultado de validación
-            roles: [AN, CL]
-      - codigo: IS.3
-        nombre: ""
-        tipo: actividad
-        items:
-          - codigo: IS.3.1
-            enunciado: Existe un diseño de arquitectura y diseño detallado trazable a los requisitos.
-            producto_esperado: Diseño de software; matriz de trazabilidad
-            roles: [DIS, LT]
-      - codigo: IS.4
-        nombre: ""
-        tipo: actividad
-        items:
-          - codigo: IS.4.1
-            enunciado: Los componentes se construyeron con pruebas unitarias.
-            producto_esperado: Componentes; resultados de pruebas
-            roles: [PR]
-      - codigo: IS.5
-        nombre: ""
-        tipo: actividad
-        items:
-          - codigo: IS.5.1
-            enunciado: Se ejecutaron pruebas de integración y se documentaron sus resultados.
-            producto_esperado: Casos y procedimientos de prueba; informe de pruebas
-            roles: [PR, ET]
-      - codigo: IS.6
-        nombre: ""
-        tipo: actividad
-        items:
-          - codigo: IS.6.1
-            enunciado: Se entregó la configuración de software con guía de usuario y documento de mantenimiento.
-            producto_esperado: Configuración de software; guías
-            roles: [LT, GP]
+- codigo: PM
+  nombre: Gestión del Proyecto
+  tipo: proceso
+  apartados:
+  - codigo: PM.01
+    nombre: Planificación del proyecto
+    tipo: actividad
+    items:
+    - codigo: PM.01.01
+      enunciado: El equipo revisó el acuerdo contractual para definir el ciclo de desarrollo aplicable
+        al proyecto.
+      producto_esperado: Plan del proyecto [iniciado] (ciclo de desarrollo)
+      roles: [PJM, TL]
+    - codigo: PM.01.02
+      enunciado: El gestor acordó y definió junto con el cliente las instrucciones de entrega de los productos.
+      producto_esperado: Plan del proyecto [iniciado] (instrucciones de entrega)
+      roles: [PJM, CUS]
+    - codigo: PM.01.03
+      enunciado: El equipo identificó todas las tareas necesarias para generar los entregables pactados
+        con el cliente.
+      producto_esperado: Plan del proyecto [iniciado] (tareas)
+      roles: [PJM, TL]
+    - codigo: PM.01.04
+      enunciado: El equipo calculó y fijó la duración estimada para ejecutar cada una de las tareas identificadas.
+      producto_esperado: Plan del proyecto [iniciado] (duración estimada)
+      roles: [PJM, TL]
+    - codigo: PM.01.05
+      enunciado: El equipo determinó y registró en el plan los recursos humanos, materiales, herramientas
+        y normas requeridos.
+      producto_esperado: Plan del proyecto [iniciado] (recursos)
+      roles: [PJM, TL]
+    - codigo: PM.01.06
+      enunciado: El equipo definió la conformación del grupo de trabajo y asignó roles y responsabilidades
+        según los recursos disponibles.
+      producto_esperado: Plan del proyecto [iniciado] (conformación del equipo de trabajo)
+      roles: [PJM, TL]
+    - codigo: PM.01.07
+      enunciado: El equipo elaboró el cronograma asignando fechas estimadas de inicio y fin, secuencias
+        y dependencias a cada tarea.
+      producto_esperado: Plan del proyecto [iniciado] (cronograma de tareas)
+      roles: [PJM, TL]
+    - codigo: PM.01.08
+      enunciado: El gestor calculó y dejó documentados el esfuerzo y el costo estimados para el proyecto.
+      producto_esperado: Plan del proyecto [iniciado] (esfuerzo y costo estimados)
+      roles: [PJM]
+    - codigo: PM.01.09
+      enunciado: El equipo identificó y documentó los riesgos que podrían impactar los objetivos del proyecto.
+      producto_esperado: Plan del proyecto [iniciado] (riesgos identificados)
+      roles: [PJM, TL]
+    - codigo: PM.01.10
+      enunciado: El equipo estableció y documentó en el plan la estrategia de control de versiones y las
+        líneas base del proyecto.
+      producto_esperado: Plan del proyecto [iniciado] (estrategia de control de versiones)
+      roles: [PJM, TL]
+    - codigo: PM.01.11
+      enunciado: El gestor integró todos los elementos planificados previamente para conformar el documento
+        del plan del proyecto.
+      producto_esperado: Plan del proyecto [iniciado] (tareas, duración estimada, recursos, conformación
+        del equipo de trabajo, cronograma de tareas, esfuerzo y costo estimados, riesgos identificados,
+        estrategia de control de versiones, instrucciones de entrega)
+      roles: [PJM]
+    - codigo: PM.01.12
+      enunciado: El equipo incorporó al plan del proyecto la descripción del producto, el alcance, los
+        objetivos y los entregables del acuerdo.
+      producto_esperado: Plan del proyecto [iniciado] (descripción del producto, alcance, objetivos, entregables)
+      roles: [PJM, TL]
+    - codigo: PM.01.13
+      enunciado: El equipo validó la coherencia y factibilidad del plan, corrigió observaciones hasta
+        la aprobación del gestor y registró el resultado.
+      producto_esperado: Plan del proyecto [validado], Registro de validación [aprobado]
+      roles: [PJM, TL]
+    - codigo: PM.01.14
+      enunciado: El gestor presentó el plan al cliente y obtuvo su revisión, firma y aprobación formal
+        frente al acuerdo.
+      producto_esperado: Plan del proyecto [aprobado], Acta de reunión [publicado]
+      roles: [PJM, CUS]
+    - codigo: PM.01.15
+      enunciado: El equipo configuró y puso en marcha el repositorio del proyecto aplicando la estrategia
+        de control de versiones definida.
+      producto_esperado: Repositorio del proyecto [establecido]
+      roles: [PJM, TL]
+    - codigo: PM.01.16
+      enunciado: El gestor incorporó el acuerdo y el plan aprobados en el repositorio como líneas base
+        del proyecto.
+      producto_esperado: Repositorio del proyecto [actualizado]
+      roles: [PJM]
+  - codigo: PM.02
+    nombre: Ejecución del plan del proyecto
+    tipo: actividad
+    items:
+    - codigo: PM.02.01
+      enunciado: El equipo monitoreó la ejecución del plan y registró los datos reales de avance, recursos,
+        costos, tiempos y defectos.
+      producto_esperado: Registro de estado de avance [publicado]
+      roles: [PJM, TL, WT]
+    - codigo: PM.02.02
+      enunciado: (Tarea condicional) El equipo analizó y evaluó las solicitudes de cambio para determinar
+        su impacto técnico, de costo y de cronograma.
+      producto_esperado: Solicitud de cambio [evaluado]
+      roles: [PJM, TL]
+    - codigo: PM.02.03
+      enunciado: (Tarea condicional) El gestor gestionó la aprobación o rechazo de la solicitud de cambio
+        ante el cliente y actualizó el plan si fue aprobada.
+      producto_esperado: Solicitud de cambio [aprobado o rechazado]
+      roles: [PJM, CUS]
+    - codigo: PM.02.04
+      enunciado: El equipo realizó reuniones de revisión interna para detectar problemas, revisar riesgos,
+        registrar acuerdos e iniciar acciones correctivas (seguimiento condicional hasta su cierre).
+      producto_esperado: Acta de reunión [publicado], Registro de correcciones [iniciado]
+      roles: [PJM, TL, WT]
+    - codigo: PM.02.05
+      enunciado: El equipo sostuvo reuniones de revisión con el cliente, registró acuerdos, inició solicitudes
+        de cambio si aplicó y actualizó el plan según lo negociado.
+      producto_esperado: Acta de reunión [publicado], Solicitud de cambio [aprobado], Plan del proyecto
+        [actualizado]
+      roles: [PJM, CUS, TL, WT]
+    - codigo: PM.02.06
+      enunciado: El líder técnico resguardó los artefactos de gestión del proyecto en el repositorio y
+        estableció su respaldo.
+      producto_esperado: Respaldo del repositorio [establecido]
+      roles: [TL]
+    - codigo: PM.02.07
+      enunciado: El equipo verificó que la copia de respaldo del repositorio permitiera recuperar correctamente
+        los productos respaldados.
+      producto_esperado: Repositorio del proyecto [recuperado]
+      roles: [PJM, TL]
+  - codigo: PM.03
+    nombre: Evaluación y control del proyecto
+    tipo: actividad
+    items:
+    - codigo: PM.03.01
+      enunciado: El equipo evaluó el avance comparando tareas, resultados, recursos, costos, tiempos y
+        riesgos reales frente a lo planificado.
+      producto_esperado: Registro de estado de avance [evaluado]
+      roles: [PJM, TL, WT]
+    - codigo: PM.03.02
+      enunciado: El equipo definió y documentó acciones correctivas ante desviaciones, problemas o riesgos,
+        y les dio seguimiento (condicional) hasta su cierre.
+      producto_esperado: Registro de correcciones [iniciado]
+      roles: [PJM, TL, WT]
+    - codigo: PM.03.03
+      enunciado: El equipo identificó cambios necesarios en los requisitos o en el plan (documentación
+        y seguimiento condicional en solicitud de cambio) ante desviaciones mayores o riesgos.
+      producto_esperado: Solicitud de cambio [iniciado]
+      roles: [PJM, TL, WT]
+    - codigo: PM.03.04
+      enunciado: (Tarea condicional) El gestor obtuvo la aprobación del cliente respecto a los cambios
+        propuestos en los requisitos o en el plan del proyecto.
+      producto_esperado: Solicitud de cambio [aprobado], Acta de reunión [aprobado]
+      roles: [CUS, PJM]
+  - codigo: PM.04
+    nombre: Cierre del proyecto
+    tipo: actividad
+    items:
+    - codigo: PM.04.01
+      enunciado: El gestor entregó el producto de software conforme a las instrucciones de entrega y recabó
+        la firma del cliente en el registro de aceptación.
+      producto_esperado: Registro de aceptación [aprobado], Producto de software [entregado]
+      roles: [PJM, CUS]
+    - codigo: PM.04.02
+      enunciado: El gestor almacenó el registro de aceptación aprobado dentro del repositorio del proyecto.
+      producto_esperado: Repositorio del proyecto [actualizado]
+      roles: [PJM]
+- codigo: SI
+  nombre: Implementación de Software
+  tipo: proceso
+  apartados:
+  - codigo: SI.01
+    nombre: Inicio de la implementación del software
+    tipo: actividad
+    items:
+    - codigo: SI.01.01
+      enunciado: El equipo revisó en conjunto el plan del proyecto vigente para lograr un entendimiento
+        común y comprometerse con su cumplimiento.
+      producto_esperado: Plan del proyecto [aprobado]
+      roles: [PJM, TL, WT]
+    - codigo: SI.01.02
+      enunciado: El equipo instaló y dejó operativo el entorno de herramientas necesario para el desarrollo
+        e implementación.
+      producto_esperado: Entorno de implementación [establecido]
+      roles: [TL, WT]
+  - codigo: SI.02
+    nombre: Análisis de requisitos del software
+    tipo: actividad
+    items:
+    - codigo: SI.02.01
+      enunciado: El líder técnico asignó las tareas de análisis de requisitos a los integrantes del equipo
+        según sus roles y el plan aprobado.
+      producto_esperado: Plan del proyecto [aprobado] (tareas)
+      roles: [TL, WT]
+    - codigo: SI.02.02
+      enunciado: El analista, junto con el cliente, analizó el alcance y factibilidad del acuerdo, consultó
+        fuentes de información y documentó la especificación de requisitos.
+      producto_esperado: Especificación de requisitos [iniciado]
+      roles: [AN, CUS]
+    - codigo: SI.02.03
+      enunciado: El analista documentó la trazabilidad entre los requisitos del acuerdo y los incluidos
+        en la especificación de requisitos.
+      producto_esperado: Registro de trazabilidad [iniciado]
+      roles: [AN]
+    - codigo: SI.02.04
+      enunciado: El equipo verificó la corrección, verificabilidad, completitud y coherencia de la especificación
+        de requisitos hasta su aprobación por el analista (iniciando solicitud de cambio condicional si
+        hay cambios significativos).
+      producto_esperado: Especificación de requisitos [aprobado], Registro de verificación [publicado],
+        Solicitud de cambio [iniciado]
+      roles: [AN, TL]
+    - codigo: SI.02.05
+      enunciado: El analista validó la especificación de requisitos con el cliente hasta obtener su aprobación
+        y registró los resultados (iniciando solicitud de cambio condicional si aplica).
+      producto_esperado: Especificación de requisitos [aprobado], Registro de validación [publicado],
+        Solicitud de cambio [iniciado]
+      roles: [CUS, AN]
+    - codigo: SI.02.06
+      enunciado: (Tarea condicional) El analista redactó la versión preliminar de la documentación de
+        usuario del software cuando figuraba en las instrucciones de entrega.
+      producto_esperado: Documentación de usuario del software [iniciado]
+      roles: [AN]
+    - codigo: SI.02.07
+      enunciado: (Tarea condicional) El equipo verificó la coherencia de la documentación de usuario con
+        los requisitos hasta su aprobación por el analista, registrando la verificación (y solicitud de
+        cambio si aplica).
+      producto_esperado: Documentación de usuario del software [verificado], Registro de verificación
+        [publicado], Solicitud de cambio [iniciado]
+      roles: [AN, TL]
+    - codigo: SI.02.08
+      enunciado: El líder técnico incorporó la especificación de requisitos, el registro de trazabilidad
+        y (si aplica) la documentación de usuario preliminar a la línea base de especificación.
+      producto_esperado: Producto de software (Especificación de requisitos [aprobado], Documentación
+        de usuario del software [preliminar, verificado], Registro de trazabilidad [iniciado])
+      roles: [TL]
+  - codigo: SI.03
+    nombre: Diseño arquitectónico y detallado del software
+    tipo: actividad
+    items:
+    - codigo: SI.03.01
+      enunciado: El líder técnico asignó las tareas de diseño al analista y al diseñador conforme al plan
+        del proyecto.
+      producto_esperado: Plan del proyecto [aprobado] (tareas)
+      roles: [TL, AN, DES]
+    - codigo: SI.03.02
+      enunciado: El analista y el diseñador revisaron la especificación de requisitos en línea base para
+        comprobar que fuera completa, correcta y sin ambigüedades.
+      producto_esperado: Especificación de requisitos [en línea base], Registro de trazabilidad [iniciado]
+      roles: [AN, DES]
+    - codigo: SI.03.03
+      enunciado: El diseñador, apoyado por el analista, elaboró el diseño arquitectónico y detallado especificando
+        componentes e interfaces internas y externas.
+      producto_esperado: Diseño del software [iniciado]
+      roles: [DES, AN]
+    - codigo: SI.03.04
+      enunciado: El analista actualizó el registro de trazabilidad vinculando los requisitos con los elementos
+        del diseño del software.
+      producto_esperado: Registro de trazabilidad [actualizado]
+      roles: [AN]
+    - codigo: SI.03.05
+      enunciado: El diseñador y el analista verificaron la corrección, factibilidad y trazabilidad del
+        diseño hasta su aprobación por el diseñador (iniciando solicitud de cambio condicional si aplica).
+      producto_esperado: Diseño del software [aprobado], Registro de verificación [publicado], Registro
+        de trazabilidad [actualizado], Solicitud de cambio [iniciado]
+      roles: [DES, AN]
+    - codigo: SI.03.06
+      enunciado: El diseñador desarrolló los casos y procedimientos de prueba para las pruebas de integración
+        a partir de los requisitos y el diseño.
+      producto_esperado: Casos y procedimientos de prueba [iniciado]
+      roles: [DES]
+    - codigo: SI.03.07
+      enunciado: El diseñador actualizó el registro de trazabilidad incorporando los casos y procedimientos
+        de prueba.
+      producto_esperado: Registro de trazabilidad [actualizado]
+      roles: [DES]
+    - codigo: SI.03.08
+      enunciado: El diseñador y el analista verificaron la coherencia entre requisitos, diseño y casos/procedimientos
+        de prueba hasta la aprobación del analista, registrando los resultados.
+      producto_esperado: Casos y procedimientos de prueba [aprobado], Registro de verificación [publicado],
+        Registro de trazabilidad [actualizado]
+      roles: [DES, AN]
+    - codigo: SI.03.09
+      enunciado: El líder técnico almacenó el diseño aprobado, los casos y procedimientos de prueba y
+        el registro de trazabilidad en el repositorio del proyecto.
+      producto_esperado: Repositorio del proyecto [actualizado] (Diseño del software [aprobado], Casos
+        y procedimientos de prueba [verificado], Registro de trazabilidad [actualizado])
+      roles: [TL]
+  - codigo: SI.04
+    nombre: Construcción del software
+    tipo: actividad
+    items:
+    - codigo: SI.04.01
+      enunciado: El líder técnico asignó las tareas de construcción al programador de acuerdo con el plan
+        del proyecto.
+      producto_esperado: Plan del proyecto [aprobado] (tareas)
+      roles: [TL, PR]
+    - codigo: SI.04.02
+      enunciado: El programador y el diseñador revisaron el diseño del software para confirmar que fuera
+        completo y claro antes de codificar.
+      producto_esperado: Diseño del software [aprobado]
+      roles: [PR, DES]
+    - codigo: SI.04.03
+      enunciado: El programador codificó y generó los componentes de software basándose en el diseño detallado.
+      producto_esperado: Componentes de software [iniciado]
+      roles: [PR]
+    - codigo: SI.04.04
+      enunciado: El programador elaboró los casos de prueba unitaria para verificar que los componentes
+        implementaran el diseño detallado.
+      producto_esperado: Casos y procedimientos de prueba [iniciado] (casos de prueba unitaria)
+      roles: [PR]
+    - codigo: SI.04.05
+      enunciado: El programador ejecutó los casos de prueba unitaria sobre los componentes y corrigió
+        los defectos detectados.
+      producto_esperado: Componentes de software [verificado]
+      roles: [PR]
+    - codigo: SI.04.06
+      enunciado: El programador actualizó el registro de trazabilidad añadiendo los componentes, los casos
+        de prueba unitaria y sus resultados.
+      producto_esperado: Registro de trazabilidad [actualizado]
+      roles: [PR]
+    - codigo: SI.04.07
+      enunciado: El líder técnico incorporó los componentes verificados y el registro de trazabilidad
+        a la línea base del producto en el repositorio.
+      producto_esperado: Repositorio del proyecto [actualizado], Producto de software (Componentes de
+        software [en línea base], Registro de trazabilidad [actualizado])
+      roles: [TL]
+  - codigo: SI.05
+    nombre: Integración y pruebas del software
+    tipo: actividad
+    items:
+    - codigo: SI.05.01
+      enunciado: El líder técnico asignó las tareas de integración y pruebas al programador conforme al
+        plan del proyecto.
+      producto_esperado: Plan del proyecto [aprobado] (tareas)
+      roles: [TL, PR]
+    - codigo: SI.05.02
+      enunciado: El programador revisó los casos y procedimientos de prueba, preparó o actualizó el entorno
+        de pruebas y ajustó las pruebas de integración si fue necesario.
+      producto_esperado: Casos y procedimientos de prueba [verificado] (pruebas de integración)
+      roles: [PR]
+    - codigo: SI.05.03
+      enunciado: El programador y el diseñador integraron los componentes verificados para conformar el
+        software.
+      producto_esperado: Software [implementado]
+      roles: [PR, DES]
+    - codigo: SI.05.04
+      enunciado: El programador y el cliente ejecutaron las pruebas de integración sobre el software y
+        registraron los resultados en el informe de pruebas.
+      producto_esperado: Software [verificado], Informe de pruebas [iniciado]
+      roles: [PR, CUS]
+    - codigo: SI.05.05
+      enunciado: El programador corrigió los defectos detectados y repitió las pruebas hasta resolverlos,
+        publicando el informe de pruebas.
+      producto_esperado: Software [verificado], Informe de pruebas [publicado]
+      roles: [PR]
+    - codigo: SI.05.06
+      enunciado: El programador actualizó el registro de trazabilidad con los casos de prueba de integración
+        y sus resultados.
+      producto_esperado: Registro de trazabilidad [actualizado]
+      roles: [PR]
+    - codigo: SI.05.07
+      enunciado: (Tarea condicional) El programador redactó o actualizó la guía de operación del producto
+        cuando figuraba en las instrucciones de entrega.
+      producto_esperado: Guía de operación del producto [iniciado]
+      roles: [PR]
+    - codigo: SI.05.08
+      enunciado: El programador y el diseñador verificaron la coherencia y usabilidad de la guía de operación
+        hasta obtener la aprobación del diseñador, registrando la verificación.
+      producto_esperado: Guía de operación del producto [verificado], Registro de verificación [publicado]
+      roles: [PR, DES]
+    - codigo: SI.05.09
+      enunciado: (Tarea condicional) El analista desarrolló la documentación de usuario del software cuando
+        estaba incluida en las instrucciones de entrega.
+      producto_esperado: Documentación de usuario del software [iniciado]
+      roles: [AN]
+    - codigo: SI.05.10
+      enunciado: (Tarea condicional) El analista verificó la coherencia de la documentación de usuario
+        con el software hasta lograr la aprobación del cliente, registrando la verificación.
+      producto_esperado: Documentación de usuario del software [verificado], Registro de verificación
+        [publicado]
+      roles: [AN, CUS]
+    - codigo: SI.05.11
+      enunciado: El líder técnico incorporó a la línea base y al repositorio el software, los casos y
+        procedimientos de prueba, el informe de pruebas, la trazabilidad y las guías de operación y usuario.
+      producto_esperado: Repositorio del proyecto [actualizado], Productos de trabajo del software (Casos
+        y procedimientos de prueba [verificado], Software [verificado], Registro de trazabilidad [actualizado],
+        Informe de pruebas [publicado], Guía de operación del producto [verificado], Documentación de
+        usuario del software [verificado])
+      roles: [TL]
+  - codigo: SI.06
+    nombre: Ensamblado del producto de software
+    tipo: actividad
+    items:
+    - codigo: SI.06.01
+      enunciado: El líder técnico asignó las tareas de ensamblado del producto al equipo conforme al plan
+        del proyecto.
+      producto_esperado: Plan del proyecto [aprobado] (tareas)
+      roles: [TL, WT]
+    - codigo: SI.06.02
+      enunciado: El diseñador elaboró la documentación de mantenimiento a partir del producto de software
+        en línea base.
+      producto_esperado: Documentación de mantenimiento [iniciado]
+      roles: [DES]
+    - codigo: SI.06.03
+      enunciado: El diseñador y el líder técnico verificaron la coherencia y usabilidad de la documentación
+        de mantenimiento hasta la aprobación del líder técnico, registrando el resultado.
+      producto_esperado: Documentación de mantenimiento [verificado], Registros de verificación [publicado]
+      roles: [DES, TL]
+    - codigo: SI.06.04
+      enunciado: El líder técnico añadió la documentación de mantenimiento verificada a la línea base
+        del producto de software.
+      producto_esperado: Producto de software [verificado] (Documentación de mantenimiento)
+      roles: [TL]
+    - codigo: SI.06.05
+      enunciado: El líder técnico identificó la versión final de todos los productos de trabajo para la
+        línea base del producto y actualizó el repositorio.
+      producto_esperado: Producto de software [en línea base], Repositorio del proyecto [actualizado]
+      roles: [TL]
+    - codigo: SI.06.06
+      enunciado: El líder técnico ensambló todos los productos de trabajo según las instrucciones de entrega
+        y los entregó internamente al gestor del proyecto.
+      producto_esperado: Producto de software [en línea base]
+      roles: [TL, PJM]

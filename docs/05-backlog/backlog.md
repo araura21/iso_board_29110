@@ -29,7 +29,7 @@ Definición de terminado: código en `main` mediante pull request revisado por o
 |---|---|---|---|---|---|---|---|
 | HU-08 | Importar el contenido de las normas desde YAML | Cumple las [reglas del importador](../03-base-de-datos/carga-contenido.md) | 5 | I1 | 1 | 28 nov | Terminada (PR #4) |
 | HU-09 | Consultar la ficha completa de una norma | Todos los campos de M2 y fuentes; espacio para el enlace a la lista | 3 | I3 | 2 | 29 nov | Terminada (PR #2; el enlace a la lista se conectó en PR #4) |
-| HU-23 | Investigar y redactar las 14 fichas y listas | [Tabla de carga](../04-contenido/familia-29110.md) completa | 8 | Todos | 1 y 2 | 3 dic | En progreso: 12 de 14 partes en `main` (I1: 1-1, 1-2, 2-1, 3-1; I2: 3-2, 4-1, 5-1-1, 5-1-3; I3: 5-1-4, 5-3, 5-4, 5-6-1). Faltan completar 5-1-2 y 5-6-2 (I4): sin enlace oficial verificado y 5-6-2 sin ítems; borradores por verificar contra la norma |
+| HU-23 | Investigar y redactar las 14 fichas y listas | [Tabla de carga](../04-contenido/familia-29110.md) completa | 8 | Todos | 1 y 2 | 3 dic | En revisión: 12 de 14 partes en `main` (I1: 1-1, 1-2, 2-1, 3-1; I2: 3-2, 4-1, 5-1-1, 5-1-3; I3: 5-1-4, 5-3, 5-4, 5-6-1). 5-1-2 (72 tareas, edición 2025) y 5-6-2 (70 tareas, edición 2014) de I4 completas en la rama de I4, con acceso gratuito por el INEN; pasa a Terminada al integrar ese pull request |
 | HU-10 | Descargar o consultar el documento oficial | RF-04 | 2 | I3 | 2 | 1 dic | Terminada (PR #2) |
 
 Reparto de HU-23. Las introducciones se entregan el 1 de diciembre y las listas el 3. I4 tiene menos partes porque la lista de 5-1-2 debe incluir todas las tareas de la norma.

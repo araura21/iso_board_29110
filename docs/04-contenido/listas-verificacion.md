@@ -24,6 +24,28 @@ Cada ítem tiene un código único: el apartado (GP.1) seguido del número de í
 
 Roles: GP gestor del proyecto, LT líder técnico, CL cliente, AN analista, DIS diseñador, PR programador, ET equipo de trabajo.
 
+### Equivalencia con la lista completa de 29110-5-1-2
+
+La lista cargada en el sistema usa los códigos de la edición 2025 de la norma (PM.01.01, SI.02.05...) y contiene sus 72 tareas, de modo que los 13 ítems mínimos de la guía quedan cubiertos así. Los roles de la norma son PJM (GP), TL (LT), CUS (CL), AN, DES (DIS), PR y WT (ET).
+
+| Ítem mínimo de la guía | Tareas de la norma que lo cubren |
+|---|---|
+| GP.1.1 | PM.01.01, PM.01.02 |
+| GP.1.2 | PM.01.03 a PM.01.11, PM.01.14 |
+| GP.2.1 | PM.02.01, PM.02.04, PM.02.05 |
+| GP.2.2 | PM.02.06, PM.02.07 |
+| GP.3.1 | PM.03.01, PM.03.02 |
+| GP.3.2 | PM.02.02, PM.02.03 |
+| GP.4.1 | PM.04.01 |
+| IS.1.1 | SI.01.01 |
+| IS.2.1 | SI.02.04, SI.02.05 |
+| IS.3.1 | SI.03.03 a SI.03.05 |
+| IS.4.1 | SI.04.05 |
+| IS.5.1 | SI.05.04, SI.05.05 |
+| IS.6.1 | SI.05.07 a SI.05.10, SI.06.02 a SI.06.04, SI.06.06 |
+
+29110-5-6-2 usa los códigos de su edición 2014 (PM.1.1, SR.2.3...) con 70 tareas.
+
 ## Cómo construir las demás listas
 
 | Tipo de parte | Origen de los ítems |
