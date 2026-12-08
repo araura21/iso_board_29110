@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block titulo %}Nueva evaluación{% endblock %}
+{% block contenido %}
+<nav aria-label="Ruta"><ol class="breadcrumb">
+  <li class="breadcrumb-item"><a href="{% url 'evaluaciones:tablero' %}">Tablero</a></li>
+  <li class="breadcrumb-item active" aria-current="page">Nueva evaluación</li>
+</ol></nav>
+
+<h1 class="h3">Iniciar nueva evaluación</h1>
+<p class="text-body-secondary">Seleccione la organización y la norma a evaluar. Podrá registrar múltiples evaluaciones en distintas fechas para comparar el avance en el historial.</p>
+
+<form method="post" class="col-lg-6">
+  {% csrf_token %}
+  {% if form.non_field_errors %}
+    <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+  {% endif %}
+  {% for campo in form %}
+    <div class="mb-3">
+      <label class="form-label" for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+      {{ campo }}
+      {% if campo.errors %}
+        <div class="text-danger small mt-1">{{ campo.errors }}</div>
+      {% endif %}
+    </div>
+  {% endfor %}
+  <div class="d-flex gap-2">
+    <button type="submit" class="btn btn-primary">Iniciar evaluación</button>
+    <a class="btn btn-outline-secondary" href="{% url 'evaluaciones:tablero' %}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

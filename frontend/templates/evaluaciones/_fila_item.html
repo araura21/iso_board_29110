@@ -1,0 +1,90 @@
+<tr id="item-{{ entrada.item.pk }}">
+  <th scope="row" class="text-nowrap">{{ entrada.item.codigo }}</th>
+  <td>
+    <div>{{ entrada.item.enunciado }}</div>
+    {% if entrada.item.producto_esperado %}
+      <div class="small text-body-secondary mt-1"><strong>Producto esperado:</strong> {{ entrada.item.producto_esperado }}</div>
+    {% endif %}
+    {% if entrada.item.rol_responsable %}
+      <div class="small text-body-secondary"><strong>Roles:</strong> {{ entrada.item.rol_responsable }}</div>
+    {% endif %}
+  </td>
+  <td class="text-nowrap">
+    {% if puede_editar %}
+      <form
+        method="post"
+        action="{% url 'evaluaciones:marcar_item' norma.pk entrada.item.pk %}"
+        hx-post="{% url 'evaluaciones:marcar_item' norma.pk entrada.item.pk %}"
+        hx-target="#item-{{ entrada.item.pk }}"
+        hx-swap="outerHTML"
+      >
+        {% csrf_token %}
+        {% if evaluacion %}
+          <input type="hidden" name="evaluacion" value="{{ evaluacion.pk }}">
+        {% elif organizacion_activa %}
+          <input type="hidden" name="organizacion" value="{{ organizacion_activa.pk }}">
+        {% endif %}
+        <div class="btn-group btn-group-sm" role="group" aria-label="Evaluar ítem {{ entrada.item.codigo }}">
+          {% for opcion in valores %}
+            <button
+              type="submit"
+              name="valor"
+              value="{{ opcion.value }}"
+              title="{{ opcion.etiqueta }}"
+              aria-pressed="{% if entrada.valor == opcion.value %}true{% else %}false{% endif %}"
+              class="btn {% if entrada.valor == opcion.value %}{% if opcion.value == 'C' %}btn-success{% elif opcion.value == 'P' %}btn-warning{% elif opcion.value == 'NC' %}btn-danger{% else %}btn-secondary{% endif %}{% else %}{% if opcion.value == 'C' %}btn-outline-success{% elif opcion.value == 'P' %}btn-outline-warning text-dark{% elif opcion.value == 'NC' %}btn-outline-danger{% else %}btn-outline-secondary{% endif %}{% endif %}"
+            >
+              {{ opcion.value }}
+            </button>
+          {% endfor %}
+          {% if entrada.valor %}
+            <button
+              type="submit"
+              name="valor"
+              value=""
+              title="Quitar respuesta"
+              aria-label="Quitar respuesta de {{ entrada.item.codigo }}"
+              class="btn btn-outline-dark"
+            >&times;</button>
+          {% endif %}
+        </div>
+      </form>
+      <div class="small text-body-secondary mt-1">{{ entrada.valor_etiqueta }}</div>
+    {% elif evaluacion %}
+      {% if entrada.valor == 'C' %}
+        <span class="badge text-bg-success">{{ entrada.valor_etiqueta }}</span>
+      {% elif entrada.valor == 'P' %}
+        <span class="badge text-bg-warning">{{ entrada.valor_etiqueta }}</span>
+      {% elif entrada.valor == 'NC' %}
+        <span class="badge text-bg-danger">{{ entrada.valor_etiqueta }}</span>
+      {% elif entrada.valor == 'NA' %}
+        <span class="badge text-bg-secondary">{{ entrada.valor_etiqueta }}</span>
+      {% else %}
+        <span class="badge text-bg-light text-dark border">Sin respuesta</span>
+      {% endif %}
+    {% else %}
+      <span class="small text-body-secondary">—</span>
+    {% endif %}
+  </td>
+  <td class="text-nowrap">
+    {% if evaluacion %}
+      <a class="btn btn-sm btn-outline-secondary" href="{% url 'evaluaciones:item_evidencias' evaluacion.pk entrada.item.pk %}">
+        Evidencias ({{ entrada.evidencias|length }})
+      </a>
+      {% if entrada.valor == 'C' and not entrada.evidencias %}
+        <div class="small text-warning-emphasis mt-1">Falta evidencia</div>
+      {% endif %}
+      {% if entrada.respuesta and entrada.respuesta.responsable %}
+        <div class="small text-body-secondary mt-1">{{ entrada.respuesta.responsable }}</div>
+      {% endif %}
+    {% elif puede_editar and organizacion_activa %}
+      <form method="post" action="{% url 'evaluaciones:abrir_item_evidencias' norma.pk entrada.item.pk %}" class="d-inline">
+        {% csrf_token %}
+        <input type="hidden" name="organizacion" value="{{ organizacion_activa.pk }}">
+        <button type="submit" class="btn btn-sm btn-outline-secondary">Evidencias (0)</button>
+      </form>
+    {% else %}
+      <span class="small text-body-secondary">—</span>
+    {% endif %}
+  </td>
+</tr>

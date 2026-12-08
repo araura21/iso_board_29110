@@ -1,0 +1,73 @@
+# Especificaciones de perfiles de software (HU-23, responsable I2 / Matías Lugmaña).
+# Redacción propia a partir del resumen público del catálogo oficial IEC/ISO y la guía de actividad. No copia texto de la norma.
+# Estado: borrador de redacción propia. La norma es de pago; los ítems EP.x se derivan del resumen público y deben contrastarse con una copia institucional si existe (RN-06).
+familia: ISO/IEC 29110
+norma:
+  codigo: 29110-4-1
+  titulo: Especificaciones de perfiles de software
+  edicion: "2018"
+  tipo: perfiles
+  tipo_nombre: Perfiles
+  tipo_orden: 2
+  audiencia: Productores de guías y herramientas, evaluadores, organismos certificadores y VSE que necesitan conocer los requisitos normativos de los perfiles genéricos de software.
+  perfiles: [Entrada, Básico, Intermedio, Avanzado]
+  proposito: Definir los requisitos normativos («qué hacer») del grupo de perfiles genéricos de ingeniería de software para VSE, trazados a un subconjunto de ISO/IEC/IEEE 12207.
+  introduccion: >
+    La parte 4-1 contiene la especificación normativa del grupo de perfiles
+    genéricos de ingeniería de software para entidades muy pequeñas (VSE de hasta
+    25 personas), aunque no impide que organizaciones más grandes la utilicen. A
+    diferencia de las guías de la parte 5 —que explican cómo implementar cada
+    práctica—, la parte 4-1 establece qué requisitos deben cumplirse en los
+    procesos de gestión del proyecto e implementación de software y documenta su
+    correspondencia normativa e informativa con el subconjunto seleccionado de
+    ISO/IEC/IEEE 12207. La edición de 2018 (segunda edición) reemplazó a la de
+    2011 y constituye la base de referencia que respalda las guías de la parte 5-1
+    y la certificación de la parte 3-2.
+  contenido_principal: >
+    Especificación normativa de los perfiles genéricos de ingeniería de software;
+    definición de los procesos, objetivos, tareas y productos de trabajo exigidos
+    para el Perfil Básico y la ruta del grupo genérico; vínculos normativos e
+    informativos hacia los elementos seleccionados de ISO/IEC/IEEE 12207; y
+    criterios de aplicabilidad para la creación, suministro y uso de sistemas de
+    software en una VSE.
+  fuentes:
+    - "ISO/IEC. (2018). ISO/IEC 29110-4-1:2018 Systems and software engineering — Lifecycle profiles for Very Small Entities (VSEs) — Part 4-1: Software engineering — Profile specifications: Generic profile group. https://webstore.iec.ch/en/publication/63001"
+    - "Resumen público y precio del catálogo oficial IEC Webstore (edición 2, 2018; CHF 100), consultados el 2026-12-07."
+    - "Guía de actividad práctica ISO/IEC 29110, ESPE, tabla 6."
+  normas_vinculadas: [29110-2-1, 29110-3-2, 29110-5-1-1, 29110-5-1-2, 29110-5-1-3, 29110-5-1-4]
+  enlace_oficial: "https://webstore.iec.ch/en/publication/63001"
+  tipo_acceso: pago
+  enlace_verificado_el: 2026-12-07
+apartados:
+  - codigo: EP.1
+    nombre: Adopción de la especificación de perfil
+    tipo: seccion
+    items:
+      - codigo: EP.1.1
+        enunciado: La organización identificó qué perfil del grupo genérico de ISO/IEC 29110-4-1 aplica a sus proyectos de desarrollo o mantenimiento de software.
+        producto_esperado: Registro de selección de perfil normativo
+        roles: [GP, LT]
+      - codigo: EP.1.2
+        enunciado: El equipo documentó los objetivos y requisitos normativos de Gestión del Proyecto (GP) e Implementación de Software (IS) que debe satisfacer el perfil elegido.
+        producto_esperado: Matriz de requisitos normativos aplicables del perfil
+        roles: [GP, AN]
+      - codigo: EP.1.3
+        enunciado: Se verificó que los productos de trabajo obligatorios definidos en la especificación están previstos en el plan del proyecto.
+        producto_esperado: Lista de productos de trabajo obligatorios en el plan
+        roles: [GP, LT]
+  - codigo: EP.2
+    nombre: Trazabilidad con normas base y guías de implementación
+    tipo: seccion
+    items:
+      - codigo: EP.2.1
+        enunciado: La organización relaciona las prácticas de su guía de implementación (parte 5-1-x) con los requisitos normativos correspondientes de la parte 4-1.
+        producto_esperado: Tabla de correspondencia entre guía aplicada y requisitos de 4-1
+        roles: [LT, AN]
+      - codigo: EP.2.2
+        enunciado: Cuando el proyecto incorpora actividades adicionales a la especificación del perfil, se dejó registrada su compatibilidad con el subconjunto de ISO/IEC/IEEE 12207.
+        producto_esperado: Registro de adaptación o extensión de procesos
+        roles: [GP, LT]
+      - codigo: EP.2.3
+        enunciado: Se revisa el cumplimiento de todos los elementos normativos exigidos antes de declarar conformidad frente a un cliente o evaluador.
+        producto_esperado: Acta o registro de revisión de conformidad normativa
+        roles: [GP, CL]

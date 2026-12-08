@@ -1,0 +1,74 @@
+# Esquema de certificación de conformidad (HU-23, responsable I2 / Matías Lugmaña).
+# Redacción propia a partir del resumen público del catálogo oficial IEC/ISO y la guía de actividad. No copia texto de la norma.
+# Estado: borrador completo. Documento de pago: contrastar contra el texto completo si se dispone de copia institucional (RN-06).
+familia: ISO/IEC 29110
+norma:
+  codigo: 29110-3-2
+  titulo: Esquema de certificación de conformidad
+  edicion: "2018 + Amd 1:2025"
+  tipo: evaluacion-certificacion
+  tipo_nombre: Evaluación y certificación
+  tipo_orden: 3
+  audiencia: Organismos de acreditación, organismos certificadores de tercera parte, VSE que buscan certificarse y clientes que desean verificar la certificación de sus proveedores.
+  perfiles: [Entrada, Básico, Intermedio, Avanzado]
+  proposito: Establecer las reglas y requisitos del esquema de certificación de procesos de ingeniería de sistemas, ingeniería de software y entrega de servicios conforme a las especificaciones de perfil ISO/IEC 29110-4-m.
+  introduccion: >
+    La parte 3-2 fija el marco para que un organismo certificador independiente
+    audite y certifique que una VSE implementa sus procesos de ingeniería de
+    software, ingeniería de sistemas o entrega de servicios según una especificación
+    de perfil de la familia ISO/IEC 29110 (por ejemplo, la parte 4-1). Sirve
+    principalmente como referencia para acreditar o evaluar la competencia de los
+    organismos de certificación y brinda confianza a los clientes sobre cómo se
+    otorgó el certificado. Aclara que esta certificación evalúa los procesos
+    implementados y no constituye una certificación de producto ni de sistema de
+    gestión. En 2025 se publicó la Enmienda 1 (Amd 1:2025), que elimina el
+    requisito obligatorio de recertificación cada tres años.
+  contenido_principal: >
+    Reglas del esquema de evaluación de la conformidad de tercera parte (alineado
+    con ISO/IEC 17000); criterios para organismos de certificación que auditan
+    procesos de VSE frente a ISO/IEC 29110-4-m; alcance de la certificación de
+    procesos frente a la de producto o madurez organizacional; emisión del
+    certificado de conformidad; y modificación de la Enmienda 1:2025 que suprime
+    la recertificación trienal obligatoria.
+  fuentes:
+    - "ISO/IEC. (2018). ISO/IEC 29110-3-2:2018 Systems and software engineering — Lifecycle profiles for Very Small Entities (VSEs) — Part 3-2: Conformity certification scheme. https://webstore.iec.ch/en/publication/63070 (catálogo ISO citado en la guía: https://www.iso.org/standard/62732.html)"
+    - "ISO/IEC. (2025). ISO/IEC 29110-3-2:2018/AMD1:2025 Amendment 1: Removal of requirement for 3-year recertification. https://webstore.iec.ch/en/publication/109498"
+    - "Resumen público y precios del catálogo oficial IEC Webstore (CHF 135 edición 2018; CHF 18 Enmienda 1:2025), consultados el 2026-12-07."
+    - "Guía de actividad práctica ISO/IEC 29110, ESPE, tabla 6 y ejemplos de ítems de verificación."
+  normas_vinculadas: [29110-3-1, 29110-4-1, 29110-5-1-2]
+  enlace_oficial: "https://webstore.iec.ch/en/publication/63070"
+  tipo_acceso: pago
+  enlace_verificado_el: 2026-12-07
+apartados:
+  - codigo: CC.1
+    nombre: Preparación para la auditoría de certificación
+    tipo: seccion
+    items:
+      - codigo: CC.1.1
+        enunciado: La organización dispone de la documentación y las evidencias de proceso requeridas para una auditoría de certificación conforme al perfil objetivo.
+        producto_esperado: Carpeta de evidencias de procesos alineada con ISO/IEC 29110-4-m
+        roles: [GP, LT]
+      - codigo: CC.1.2
+        enunciado: Se seleccionó un organismo certificador de tercera parte acreditado o reconocido para auditar perfiles ISO/IEC 29110.
+        producto_esperado: Registro de evaluación y selección del organismo certificador
+        roles: [GP]
+      - codigo: CC.1.3
+        enunciado: Se definió el alcance exacto de la certificación (procesos, perfil de ciclo de vida y proyectos incluidos), distinguiéndola de una certificación de producto.
+        producto_esperado: Documento de alcance de certificación acordado
+        roles: [GP, LT]
+  - codigo: CC.2
+    nombre: Auditoría y mantenimiento de la conformidad
+    tipo: seccion
+    items:
+      - codigo: CC.2.1
+        enunciado: La organización verificó previamente sus procesos frente a la especificación de perfil aplicable (por ejemplo, ISO/IEC 29110-4-1) y cerró las no conformidades críticas.
+        producto_esperado: Informe de auditoría interna o preevaluación y plan de cierre
+        roles: [GP, ET]
+      - codigo: CC.2.2
+        enunciado: El alcance, la vigencia y las condiciones del certificado emitido por el organismo certificador están documentados y comunicados a los clientes interesados.
+        producto_esperado: Certificado de conformidad y registro de comunicación
+        roles: [GP, CL]
+      - codigo: CC.2.3
+        enunciado: La organización estableció un plan de seguimiento continuo de sus procesos acorde con el esquema vigente actualizado por la Enmienda 1:2025.
+        producto_esperado: Plan de mantenimiento y vigilancia de procesos
+        roles: [GP, LT]

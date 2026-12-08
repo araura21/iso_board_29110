@@ -29,7 +29,7 @@ Definición de terminado: código en `main` mediante pull request revisado por o
 |---|---|---|---|---|---|---|---|
 | HU-08 | Importar el contenido de las normas desde YAML | Cumple las [reglas del importador](../03-base-de-datos/carga-contenido.md) | 5 | I1 | 1 | 28 nov | En revisión |
 | HU-09 | Consultar la ficha completa de una norma | Todos los campos de M2 y fuentes; espacio para el enlace a la lista | 3 | I3 | 2 | 29 nov | En revisión (PR) |
-| HU-23 | Investigar y redactar las 14 fichas y listas | [Tabla de carga](../04-contenido/familia-29110.md) completa | 8 | Todos | 1 y 2 | 3 dic | En progreso: borradores de I1 (1-1, 1-2, 2-1, 3-1) e I3 |
+| HU-23 | Investigar y redactar las 14 fichas y listas | [Tabla de carga](../04-contenido/familia-29110.md) completa | 8 | Todos | 1 y 2 | 3 dic | En progreso: borradores de I1 (1-1, 1-2, 2-1, 3-1), I2 (3-2, 4-1, 5-1-1, 5-1-3) e I3 (5-1-4, 5-3, 5-4, 5-6-1); faltan completar 5-1-2 y 5-6-2 de I4 |
 | HU-10 | Descargar o consultar el documento oficial | RF-04 | 2 | I3 | 2 | 1 dic | En revisión (PR) |
 
 Reparto de HU-23. Las introducciones se entregan el 1 de diciembre y las listas el 3. I4 tiene menos partes porque la lista de 5-1-2 debe incluir todas las tareas de la norma.
@@ -47,8 +47,8 @@ Reparto de HU-23. Las introducciones se entregan el 1 de diciembre y las listas 
 |---|---|---|---|---|---|---|---|
 | HU-11 | Registrar una organización o proyecto | RF-05 | 2 | I1 | 1 | 28 nov | En revisión |
 | HU-12 | Ver la lista de una norma por proceso, actividad y tarea | RF-06 | 3 | I1 | 2 | 29 nov | En revisión |
-| HU-13 | Marcar cada ítem desde la ficha | RF-07 y RNF-01 | 5 | I2 | 2 | 1 dic | Pendiente |
-| HU-14 | Adjuntar evidencias, observación, responsable y fecha | RF-08 | 5 | I2 | 2 | 3 dic | Pendiente |
+| HU-13 | Marcar cada ítem desde la ficha | RF-07 y RNF-01 | 5 | I2 | 2 | 1 dic | En revisión (rama I2) |
+| HU-14 | Adjuntar evidencias, observación, responsable y fecha | RF-08 | 5 | I2 | 2 | 3 dic | En revisión (rama I2) |
 
 ## M5. Tablero
 
@@ -56,7 +56,7 @@ Reparto de HU-23. Las introducciones se entregan el 1 de diciembre y las listas 
 |---|---|---|---|---|---|---|---|
 | HU-15 | Calcular el porcentaje por norma, proceso y organización | RN-01, pruebas unitarias | 3 | I4 | 1 | 28 nov | En revisión |
 | HU-16 | Asignar el estado de aplicación | RN-02, pruebas unitarias | 2 | I4 | 1 | 28 nov | En revisión |
-| HU-17 | Ver tablero con indicadores y gráficos | RF-11; integrado con respuestas reales | 5 | I4 | 2 | 2 dic | En revisión; falta integrar con HU-13 |
+| HU-17 | Ver tablero con indicadores y gráficos | RF-11; integrado con respuestas reales | 5 | I4 | 2 | 2 dic | En revisión; integrado con HU-13 |
 | HU-18 | Listar brechas y registrar acciones de mejora | RF-12 | 3 | I1 | 2 | 3 dic | En revisión |
 | HU-19 | Comparar evaluaciones en el tiempo | RF-14 | 3 | I4 | 3 | 5 dic | En revisión |
 
@@ -65,7 +65,7 @@ Reparto de HU-23. Las introducciones se entregan el 1 de diciembre y las listas 
 | ID | Historia | Criterios de aceptación | Pts | Resp. | Sprint | Fecha límite | Estado |
 |---|---|---|---|---|---|---|---|
 | HU-20 | Exportar el estado a PDF y hoja de cálculo | Incluye fecha y responsable | 5 | I4 | 3 | 5 dic | En revisión |
-| HU-21 | Administrar familias, normas, apartados e ítems | Se registra una familia nueva sin tocar código | 5 | I2 | 3 | 5 dic | Pendiente |
+| HU-21 | Administrar familias, normas, apartados e ítems | Se registra una familia nueva sin tocar código | 5 | I2 | 3 | 5 dic | En revisión (rama I2) |
 | HU-22 | Administrar usuarios y roles | Solo el administrador | 2 | I1 | 3 | 4 dic | En revisión |
 
 ## Cierre
