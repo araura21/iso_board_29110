@@ -17,17 +17,23 @@
       </button>
       <div class="collapse navbar-collapse" id="navPrincipal">
         {% if user.is_authenticated %}
+          {% with vista=request.resolver_match.url_name app=request.resolver_match.app_name %}
           <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-            <li class="nav-item"><a class="nav-link{% if request.resolver_match.app_name == 'catalogo' and request.resolver_match.url_name == 'biblioteca' %} active{% endif %}" href="{% url 'catalogo:biblioteca' %}">Biblioteca</a></li>
-            <li class="nav-item"><a class="nav-link{% if request.resolver_match.url_name == 'guia' %} active{% endif %}" href="{% url 'catalogo:guia' %}">Guía</a></li>
-            <li class="nav-item"><a class="nav-link{% if request.resolver_match.url_name == 'mapa' %} active{% endif %}" href="{% url 'catalogo:mapa' %}">Mapa</a></li>
-            <li class="nav-item"><a class="nav-link{% if request.resolver_match.app_name == 'evaluaciones' %} active{% endif %}" href="{% url 'evaluaciones:tablero' %}">Tablero</a></li>
+            <li class="nav-item"><a class="nav-link{% if app == 'catalogo' and vista == 'biblioteca' %} active{% endif %}" href="{% url 'catalogo:biblioteca' %}">Biblioteca</a></li>
+            <li class="nav-item"><a class="nav-link{% if vista == 'guia' %} active{% endif %}" href="{% url 'catalogo:guia' %}">Guía</a></li>
+            <li class="nav-item"><a class="nav-link{% if vista == 'mapa' %} active{% endif %}" href="{% url 'catalogo:mapa' %}">Mapa</a></li>
+            <li class="nav-item"><a class="nav-link{% if vista == 'listas' or vista == 'lista_verificacion' %} active{% endif %}" href="{% url 'evaluaciones:listas' %}">Listas de verificación</a></li>
+            <li class="nav-item"><a class="nav-link{% if app == 'evaluaciones' and vista != 'listas' and vista != 'lista_verificacion' %} active{% endif %}" href="{% url 'evaluaciones:tablero' %}">Tablero</a></li>
           </ul>
+          {% endwith %}
           <form class="d-flex me-lg-3 my-2 my-lg-0" role="search" action="{% url 'catalogo:buscar' %}" method="get">
             <label class="visually-hidden" for="busqueda-global">Buscar norma</label>
             <input id="busqueda-global" class="form-control form-control-sm me-2" type="search" name="q" placeholder="Buscar norma" value="{{ request.GET.q|default:'' }}">
             <button class="btn btn-outline-light btn-sm" type="submit">Buscar</button>
           </form>
+          {% if user.is_staff %}
+            <a class="btn btn-outline-warning btn-sm me-3" href="{% url 'admin:index' %}">Administración</a>
+          {% endif %}
           <span class="navbar-text me-3 small">{{ user.nombre_visible }} ({{ user.get_rol_display }})</span>
           <form method="post" action="{% url 'cuentas:logout' %}" class="d-inline">
             {% csrf_token %}
@@ -38,6 +44,9 @@
     </div>
   </nav>
   <main id="contenido" class="container py-4">
+    {% for mensaje in messages %}
+      <div class="alert alert-{% if mensaje.level_tag == 'error' %}danger{% else %}{{ mensaje.level_tag }}{% endif %}" role="status">{{ mensaje }}</div>
+    {% endfor %}
     {% block contenido %}{% endblock %}
   </main>
   <footer class="border-top py-3 mt-4">

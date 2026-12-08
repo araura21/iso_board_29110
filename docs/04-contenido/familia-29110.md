@@ -5,9 +5,9 @@ Datos de la tabla 6 de la guía. Las ediciones provienen de ISO/IEC (2024a, 2024
 | Parte | Título resumido | Edición | Propósito y audiencia | Acceso | Grupo |
 |---|---|---|---|---|---|
 | 29110-1-1 | Visión general | 2024 | Conceptos, características de una VSE y taxonomía de perfiles; para todos los interesados. | Gratuito | Visión general |
-| 29110-1-2 | Vocabulario | 2024 | Términos comunes de la serie; para VSE, clientes, evaluadores y productores de normas. | Catálogo ISO | Visión general |
-| 29110-2-1 | Marco y taxonomía de perfiles | 2015 | Reglas para definir perfiles; para productores de normas. | Catálogo ISO | Perfiles |
-| 29110-3-1 | Guía de evaluación | 2020 | Cómo evaluar procesos de una VSE; para evaluadores y VSE. | Verificar | Evaluación y certificación |
+| 29110-1-2 | Vocabulario | 2024 | Términos comunes de la serie; para VSE, clientes, evaluadores y productores de normas. | Gratuito: CHF 0 | Visión general |
+| 29110-2-1 | Marco y taxonomía de perfiles | 2015 + Amd 1:2022 (Amd 2 en desarrollo) | Reglas para definir perfiles; para productores de normas. | De pago: CHF 159 (enmienda 1: CHF 18) | Perfiles |
+| 29110-3-1 | Guía de evaluación | 2020 (TR, edición 2) | Cómo evaluar procesos de una VSE; para evaluadores y VSE. | De pago: CHF 227 | Evaluación y certificación |
 | 29110-3-2 | Esquema de certificación de conformidad | 2018 + Amd 1:2025 | Requisitos para certificar; la enmienda elimina la recertificación trienal obligatoria. | Catálogo ISO | Evaluación y certificación |
 | 29110-4-1 | Especificaciones de perfiles de software | 2018 | Requisitos normativos (qué hacer) de los perfiles genéricos. | Catálogo ISO | Perfiles |
 | 29110-5-1-1 | Guía del Perfil de Entrada | 2012 | Cómo aplicar el perfil inicial en proyectos pequeños o emprendimientos. | Verificar | Guías |
@@ -29,10 +29,10 @@ La introducción de cada ficha se redacta a partir de fuentes oficiales, con par
 
 | Parte | Responsable | Introducción y fuentes | Enlace verificado (fecha) | Tipo de acceso | Lista (mín. 5) |
 |---|---|---|---|---|---|
-| 29110-1-1 | | [ ] | | | [ ] |
-| 29110-1-2 | | [ ] | | | [ ] |
-| 29110-2-1 | | [ ] | | | [ ] |
-| 29110-3-1 | | [ ] | | | [ ] |
+| 29110-1-1 | I1 | [x] borrador con resumen oficial ISO | 2026-12-07 (ISO 85337) | Gratuito: CHF 0 | [x] borrador (5 ítems, contrastar con el documento completo) |
+| 29110-1-2 | I1 | [x] borrador con resumen oficial ISO | 2026-12-07 (ISO 85338) | Gratuito: CHF 0 | [x] borrador (5 ítems, contrastar con el documento completo) |
+| 29110-2-1 | I1 | [x] borrador con resumen oficial ISO | 2026-12-07 (ISO 62712; Amd 1: 82492) | De pago: CHF 159 | [x] borrador (5 ítems, verificar contra norma) |
+| 29110-3-1 | I1 | [x] borrador con resumen oficial ISO | 2026-12-07 (ISO 71951) | De pago: CHF 227 | [x] borrador (6 ítems, verificar contra norma) |
 | 29110-3-2 | | [ ] | | | [ ] |
 | 29110-4-1 | | [ ] | | | [ ] |
 | 29110-5-1-1 | | [ ] | | | [ ] |
@@ -50,7 +50,10 @@ Todavía deben verificarse antes de la entrega.
 
 | Parte | Enlace |
 |---|---|
-| 29110-1-1:2024 | https://www.iso.org/standard/85337.html |
+| 29110-1-1:2024 | https://www.iso.org/standard/85337.html (verificado 2026-12-07) |
+| 29110-1-2:2024 | https://www.iso.org/standard/85338.html (verificado 2026-12-07) |
+| 29110-2-1:2015 | https://www.iso.org/standard/62712.html; Amd 1:2022 https://www.iso.org/standard/82492.html; DAmd 2 https://www.iso.org/standard/94717.html (verificados 2026-12-07) |
+| 29110-3-1:2020 | https://www.iso.org/standard/71951.html (verificado 2026-12-07) |
 | 29110-3-2 Amd 1:2025 | https://www.iso.org/standard/62732.html |
 | 29110-5-4:2025 | https://www.iso.org/standard/82668.html |
 

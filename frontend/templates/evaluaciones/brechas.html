@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block titulo %}Brechas {{ evaluacion.norma.codigo }} · {{ evaluacion.organizacion.nombre }}{% endblock %}
+{% block contenido %}
+<nav aria-label="Ruta"><ol class="breadcrumb">
+  <li class="breadcrumb-item"><a href="{% url 'evaluaciones:tablero' %}">Tablero</a></li>
+  <li class="breadcrumb-item"><a href="{% url 'evaluaciones:tablero_organizacion' evaluacion.organizacion.pk %}">{{ evaluacion.organizacion.nombre }}</a></li>
+  <li class="breadcrumb-item"><a href="{% url 'evaluaciones:detalle_evaluacion' evaluacion.pk %}">{{ evaluacion.norma.codigo }}</a></li>
+  <li class="breadcrumb-item active" aria-current="page">Brechas</li>
+</ol></nav>
+<h1 class="h3">Brechas y acciones de mejora</h1>
+<p class="text-body-secondary">
+  {{ evaluacion.norma.codigo }} · evaluación del {{ evaluacion.fecha|date:"d/m/Y" }}.
+  Una brecha es un ítem marcado como No cumple o Cumple parcialmente.
+  {% if evaluacion.cerrada %}La evaluación está cerrada: las acciones no se pueden editar.{% endif %}
+</p>
+{% if brechas %}
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <caption>{{ brechas|length }} brecha{{ brechas|length|pluralize:"s" }} de la evaluación.</caption>
+      <thead><tr>
+        <th scope="col">Ítem</th><th scope="col">Enunciado</th><th scope="col">Valor</th>
+        <th scope="col" class="w-50">Acción de mejora</th>
+      </tr></thead>
+      <tbody>
+        {% for brecha in brechas %}
+          <tr id="brecha-{{ brecha.pk }}">
+            <th scope="row" class="text-nowrap">{{ brecha.item.codigo }}</th>
+            <td>{{ brecha.item.enunciado }}</td>
+            <td><span class="badge {% if brecha.valor == 'NC' %}text-bg-danger{% else %}text-bg-warning{% endif %}">{{ brecha.get_valor_display }}</span></td>
+            <td>
+              {% if puede_editar %}
+                <form method="post">
+                  {% csrf_token %}
+                  <input type="hidden" name="respuesta" value="{{ brecha.pk }}">
+                  <label class="visually-hidden" for="accion-{{ brecha.pk }}">Acción de mejora para {{ brecha.item.codigo }}</label>
+                  <textarea class="form-control mb-2" id="accion-{{ brecha.pk }}" name="accion_mejora" rows="2">{{ brecha.accion_mejora }}</textarea>
+                  <button type="submit" class="btn btn-sm btn-primary">Guardar</button>
+                </form>
+              {% else %}
+                {{ brecha.accion_mejora|default:"Sin registrar"|linebreaksbr }}
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <p>Esta evaluación no tiene brechas.</p>
+{% endif %}
+{% endblock %}

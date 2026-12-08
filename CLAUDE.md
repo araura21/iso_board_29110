@@ -30,7 +30,7 @@ Python 3.12, Django 5.2 LTS, SQLite, plantillas Django con Bootstrap 5 y HTMX, C
 
 Los vacíos de la guía ya resueltos están en `docs/06-decisiones/pendientes.md`.
 
-Al crear el proyecto (HU-01), añadir aquí los comandos reales de instalación, ejecución, importación de contenido y pruebas.
+Comandos (desde `backend/`, con el entorno de `README.md`): `python manage.py runserver`, `python manage.py importar_contenido` y `python -m pytest`.
 
 ## Reglas de arquitectura
 

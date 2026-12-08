@@ -22,7 +22,7 @@
     {% else %}
       <span class="btn btn-secondary disabled" aria-disabled="true">Enlace oficial no disponible</span>
     {% endif %}
-    <a class="btn btn-outline-secondary" href="{% url 'evaluaciones:tablero' %}" title="La lista de verificación se gestiona desde evaluaciones (M4/M5)">Ver lista de verificación</a>
+    <a class="btn btn-outline-secondary" href="{% url 'evaluaciones:lista_verificacion' norma.pk %}">Ver lista de verificación</a>
   </div>
 </div>
 

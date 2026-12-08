@@ -1,0 +1,69 @@
+# Guía de evaluación de procesos (HU-23, responsable I1 / Zaith Manangón).
+# Redacción propia a partir del resumen oficial del catálogo ISO. No copia texto de la norma.
+# Estado: borrador. Informe técnico de pago: los ítems se derivan del resumen público y deben
+# contrastarse con el documento (copia institucional, si existe) antes de darlos por definitivos (RN-06).
+familia: ISO/IEC 29110
+norma:
+  codigo: 29110-3-1
+  titulo: Guía de evaluación de procesos
+  edicion: "2020"
+  tipo: evaluacion-certificacion
+  tipo_nombre: Evaluación y certificación
+  tipo_orden: 3
+  audiencia: Evaluadores y VSE que quieren conocer el grado de conformidad de sus procesos; también clientes que piden evaluar a un proveedor.
+  perfiles: [Entrada, Básico, Intermedio, Avanzado]
+  proposito: Orientar la evaluación de los procesos de una VSE frente al perfil que aplica.
+  introduccion: >
+    La parte 3-1 es un informe técnico que orienta cómo evaluar los procesos de una
+    VSE para saber si cumplen el propósito del perfil que aplica (por ejemplo, el
+    Básico). Sirve para todos los perfiles y es compatible con ISO/IEC 33002, la
+    norma general de evaluación de procesos. Contempla dos usos: que la propia
+    organización evalúe la conformidad de sus procesos con un perfil, o que un
+    cliente pida a un tercero evaluar los procesos de su proveedor de software o
+    sistemas. La edición vigente es la segunda, de 2020, que reemplazó a la de 2015.
+  contenido_principal: >
+    Pautas para planificar y realizar la evaluación de procesos de una VSE frente
+    a un perfil; relación con el marco de evaluación de ISO/IEC 33002; y uso de los
+    resultados tanto para la autoevaluación como para la evaluación de un proveedor
+    solicitada por un cliente.
+  fuentes:
+    - "ISO/IEC. (2020). ISO/IEC TR 29110-3-1:2020 Systems and software engineering — Lifecycle profiles for Very Small Entities (VSEs) — Part 3-1: Process assessment guidelines. https://www.iso.org/standard/71951.html"
+    - "Resumen oficial y datos de la página del catálogo ISO (edición 2, abril de 2020; CHF 227), consultados el 2026-12-07."
+    - "Guía de actividad práctica ISO/IEC 29110, ESPE, tabla 6."
+  normas_vinculadas: [29110-5-1-2, 29110-3-2]
+  enlace_oficial: "https://www.iso.org/standard/71951.html"
+  tipo_acceso: pago
+  enlace_verificado_el: 2026-12-07
+apartados:
+  - codigo: EV.1
+    nombre: Preparación de la evaluación
+    tipo: seccion
+    items:
+      - codigo: EV.1.1
+        enunciado: Se definió el propósito de la evaluación, ya sea autoevaluación de conformidad o evaluación del proveedor solicitada por un cliente.
+        producto_esperado: Plan de evaluación con propósito y alcance
+        roles: [GP, CL]
+      - codigo: EV.1.2
+        enunciado: Se identificó el perfil (por ejemplo, Básico) contra el que se evaluarán los procesos.
+        producto_esperado: Perfil de referencia registrado en el plan de evaluación
+        roles: [GP]
+      - codigo: EV.1.3
+        enunciado: Cuando la evaluación la realiza un tercero, quedó acordado con el cliente quién evalúa y con qué alcance.
+        producto_esperado: Acuerdo de evaluación con el cliente
+        roles: [GP, CL]
+  - codigo: EV.2
+    nombre: Ejecución y uso de resultados
+    tipo: seccion
+    items:
+      - codigo: EV.2.1
+        enunciado: La evaluación se apoya en evidencias objetivas de los procesos realmente implementados.
+        producto_esperado: Evidencias revisadas por proceso
+        roles: [GP, ET]
+      - codigo: EV.2.2
+        enunciado: Los resultados se registran por proceso e indican las brechas frente al perfil.
+        producto_esperado: Informe de evaluación con brechas
+        roles: [GP]
+      - codigo: EV.2.3
+        enunciado: A partir de las brechas se definieron acciones de mejora con responsable y fecha.
+        producto_esperado: Plan de acciones de mejora
+        roles: [GP, LT]

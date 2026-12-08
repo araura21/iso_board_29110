@@ -27,9 +27,9 @@ Definición de terminado: código en `main` mediante pull request revisado por o
 
 | ID | Historia | Criterios de aceptación | Pts | Resp. | Sprint | Fecha límite | Estado |
 |---|---|---|---|---|---|---|---|
-| HU-08 | Importar el contenido de las normas desde YAML | Cumple las [reglas del importador](../03-base-de-datos/carga-contenido.md) | 5 | I1 | 1 | 28 nov | Pendiente |
+| HU-08 | Importar el contenido de las normas desde YAML | Cumple las [reglas del importador](../03-base-de-datos/carga-contenido.md) | 5 | I1 | 1 | 28 nov | En revisión |
 | HU-09 | Consultar la ficha completa de una norma | Todos los campos de M2 y fuentes; espacio para el enlace a la lista | 3 | I3 | 2 | 29 nov | En revisión (PR) |
-| HU-23 | Investigar y redactar las 14 fichas y listas | [Tabla de carga](../04-contenido/familia-29110.md) completa | 8 | Todos | 1 y 2 | 3 dic | Pendiente |
+| HU-23 | Investigar y redactar las 14 fichas y listas | [Tabla de carga](../04-contenido/familia-29110.md) completa | 8 | Todos | 1 y 2 | 3 dic | En progreso: borradores de I1 (1-1, 1-2, 2-1, 3-1) e I3 |
 | HU-10 | Descargar o consultar el documento oficial | RF-04 | 2 | I3 | 2 | 1 dic | En revisión (PR) |
 
 Reparto de HU-23. Las introducciones se entregan el 1 de diciembre y las listas el 3. I4 tiene menos partes porque la lista de 5-1-2 debe incluir todas las tareas de la norma.
@@ -45,8 +45,8 @@ Reparto de HU-23. Las introducciones se entregan el 1 de diciembre y las listas 
 
 | ID | Historia | Criterios de aceptación | Pts | Resp. | Sprint | Fecha límite | Estado |
 |---|---|---|---|---|---|---|---|
-| HU-11 | Registrar una organización o proyecto | RF-05 | 2 | I1 | 1 | 28 nov | Pendiente |
-| HU-12 | Ver la lista de una norma por proceso, actividad y tarea | RF-06 | 3 | I1 | 2 | 29 nov | Pendiente |
+| HU-11 | Registrar una organización o proyecto | RF-05 | 2 | I1 | 1 | 28 nov | En revisión |
+| HU-12 | Ver la lista de una norma por proceso, actividad y tarea | RF-06 | 3 | I1 | 2 | 29 nov | En revisión |
 | HU-13 | Marcar cada ítem desde la ficha | RF-07 y RNF-01 | 5 | I2 | 2 | 1 dic | Pendiente |
 | HU-14 | Adjuntar evidencias, observación, responsable y fecha | RF-08 | 5 | I2 | 2 | 3 dic | Pendiente |
 
@@ -57,7 +57,7 @@ Reparto de HU-23. Las introducciones se entregan el 1 de diciembre y las listas 
 | HU-15 | Calcular el porcentaje por norma, proceso y organización | RN-01, pruebas unitarias | 3 | I4 | 1 | 28 nov | En revisión |
 | HU-16 | Asignar el estado de aplicación | RN-02, pruebas unitarias | 2 | I4 | 1 | 28 nov | En revisión |
 | HU-17 | Ver tablero con indicadores y gráficos | RF-11; integrado con respuestas reales | 5 | I4 | 2 | 2 dic | En revisión; falta integrar con HU-13 |
-| HU-18 | Listar brechas y registrar acciones de mejora | RF-12 | 3 | I1 | 2 | 3 dic | Pendiente |
+| HU-18 | Listar brechas y registrar acciones de mejora | RF-12 | 3 | I1 | 2 | 3 dic | En revisión |
 | HU-19 | Comparar evaluaciones en el tiempo | RF-14 | 3 | I4 | 3 | 5 dic | En revisión |
 
 ## M6 y M7. Reportes y administración
@@ -66,16 +66,16 @@ Reparto de HU-23. Las introducciones se entregan el 1 de diciembre y las listas 
 |---|---|---|---|---|---|---|---|
 | HU-20 | Exportar el estado a PDF y hoja de cálculo | Incluye fecha y responsable | 5 | I4 | 3 | 5 dic | En revisión |
 | HU-21 | Administrar familias, normas, apartados e ítems | Se registra una familia nueva sin tocar código | 5 | I2 | 3 | 5 dic | Pendiente |
-| HU-22 | Administrar usuarios y roles | Solo el administrador | 2 | I1 | 3 | 4 dic | Pendiente |
+| HU-22 | Administrar usuarios y roles | Solo el administrador | 2 | I1 | 3 | 4 dic | En revisión |
 
 ## Cierre
 
 | ID | Tarea | Criterios de aceptación | Pts | Resp. | Sprint | Fecha límite | Estado |
 |---|---|---|---|---|---|---|---|
 | HU-24 | Verificar rendimiento y accesibilidad | RNF-04 y RNF-07 | 3 | I3 | 3 | 6 dic | Pendiente |
-| HU-25 | Manuales de usuario y técnico y [documento de mantenimiento](../09-entrega/documento-mantenimiento.md) (I2 revisa la parte técnica); instalación en otro equipo | RNF-06, IS.6.1 | 3 | I1 | 3 | 7 dic | Pendiente |
+| HU-25 | Manuales de usuario y técnico y [documento de mantenimiento](../09-entrega/documento-mantenimiento.md) (I2 revisa la parte técnica); instalación en otro equipo | RNF-06, IS.6.1 | 3 | I1 | 3 | 7 dic | En revisión: [manual de usuario](../09-entrega/manual-usuario.md), [manual técnico](../09-entrega/manual-tecnico.md) y mantenimiento; falta la URL de HU-28 y probar en otro equipo |
 | HU-26 | Evaluar una organización de ejemplo y generar su reporte | Entregable 6 | 2 | I4 | 3 | 6 dic | Pendiente |
-| HU-27 | Informe técnico APA 7 | Entregable 3 | 5 | I1 | 3 | 7 dic | Pendiente |
+| HU-27 | Informe técnico APA 7 | Entregable 3 | 5 | I1 | 3 | 7 dic | En revisión ([informe](../09-entrega/informe-tecnico/)) |
 | HU-28 | Desplegar en una URL con almacenamiento persistente y crear el usuario de prueba para el docente | Entregable 2 | 3 | I2 | 3 | 6 dic | Pendiente |
 | HU-29 | Carpeta de evidencias y presentación de 10 minutos | Entregables 4 y 7 | 3 | Todos | 3 | 8 dic | Pendiente |
 

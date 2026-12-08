@@ -1,0 +1,31 @@
+{# Recursivo: un apartado con sus ítems y sus hijos. aria-level refleja la profundidad (proceso, actividad, tarea...). #}
+{% for nodo in nodos %}
+  <section class="{% if nivel > 2 %}ms-3 ps-3 border-start{% endif %} mb-3">
+    <p class="{% if nivel == 2 %}h5{% else %}h6{% endif %} mt-3" role="heading" aria-level="{{ nivel }}">
+      {{ nodo.apartado.codigo }} {{ nodo.apartado.nombre }}
+      <span class="badge text-bg-light fw-normal">{{ nodo.apartado.get_tipo_display }}</span>
+    </p>
+    {% if nodo.items %}
+      <div class="table-responsive">
+        <table class="table table-sm align-middle">
+          <caption class="visually-hidden">Ítems de {{ nodo.apartado.codigo }}</caption>
+          <thead><tr>
+            <th scope="col">Código</th><th scope="col">Ítem</th>
+            <th scope="col">Producto esperado</th><th scope="col">Roles</th>
+          </tr></thead>
+          <tbody>
+            {% for item in nodo.items %}
+              <tr>
+                <th scope="row" class="text-nowrap">{{ item.codigo }}</th>
+                <td>{{ item.enunciado }}</td>
+                <td>{{ item.producto_esperado }}</td>
+                <td>{{ item.rol_responsable }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+    {% if nodo.hijos %}{% include "evaluaciones/_nodos_lista.html" with nodos=nodo.hijos nivel=nivel|add:1 %}{% endif %}
+  </section>
+{% endfor %}

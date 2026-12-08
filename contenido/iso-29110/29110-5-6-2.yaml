@@ -11,6 +11,8 @@ norma:
   titulo: Guía de ingeniería de sistemas, Básico
   edicion: "2014"
   tipo: guias
+  tipo_nombre: Guías
+  tipo_orden: 4
   audiencia: ""
   perfiles: [Básico]
   proposito: Productos que combinan hardware y software.

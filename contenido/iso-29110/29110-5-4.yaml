@@ -7,6 +7,8 @@ norma:
   titulo: Guía de desarrollo ágil
   edicion: "2025"
   tipo: guias
+  tipo_nombre: Guías
+  tipo_orden: 4
   audiencia: VSE que desarrollan software de forma ágil y quieren reforzar su forma de trabajo con prácticas del Perfil Básico de ISO/IEC 29110.
   perfiles: [Básico]
   proposito: Orientar a VSE para integrar prácticas ágiles con la guía del Perfil Básico de ISO/IEC 29110 durante el desarrollo de software.

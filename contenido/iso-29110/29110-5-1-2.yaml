@@ -11,6 +11,8 @@ norma:
   titulo: Guía del Perfil Básico
   edicion: "2011"
   tipo: guias
+  tipo_nombre: Guías
+  tipo_orden: 4
   audiencia: ""
   perfiles: [Básico]
   proposito: Procesos GP e IS para una VSE con un proyecto a la vez.

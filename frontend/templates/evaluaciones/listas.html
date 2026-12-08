@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Listas de verificación{% endblock %}
+{% block contenido %}
+<h1 class="h3 mb-3">Listas de verificación</h1>
+{% if normas %}
+  <ul class="list-group">
+    {% for norma in normas %}
+      <li class="list-group-item">
+        <a href="{% url 'evaluaciones:lista_verificacion' norma.pk %}"><strong>{{ norma.codigo }}</strong> {{ norma.titulo }}</a>
+        <span class="text-body-secondary small">· {{ norma.familia }}</span>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>Aún no hay normas cargadas. Importe el contenido con <code>python manage.py importar_contenido</code>.</p>
+{% endif %}
+{% endblock %}

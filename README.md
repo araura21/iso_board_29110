@@ -39,7 +39,18 @@ Desde la carpeta `backend/`:
 python manage.py runserver
 ```
 
-Abrir http://127.0.0.1:8000/. Los usuarios y su rol (administrador, evaluador o consultor) se crean desde `/admin/`.
+Abrir http://127.0.0.1:8000/. Los usuarios y su rol (administrador, evaluador o consultor) se crean desde `/admin/` (enlace "Administración" del menú). Solo entra el rol administrador: el acceso al panel lo da el rol, no la casilla `is_staff` de Django. Si el sistema se queda sin administradores, `python manage.py createsuperuser` crea uno nuevo.
+
+## Importación de contenido
+
+Desde la carpeta `backend/`, después de `migrate`:
+
+```bash
+python manage.py importar_contenido            # todos los YAML de contenido/
+python manage.py importar_contenido ruta.yaml  # uno o varios archivos o carpetas
+```
+
+Se puede ejecutar las veces que haga falta: actualiza por código, no duplica y no borra evaluaciones. Si un archivo tiene errores (códigos repetidos, campos obligatorios vacíos, enlaces que no son http o https), no importa nada y lista los errores.
 
 ## Pruebas
 

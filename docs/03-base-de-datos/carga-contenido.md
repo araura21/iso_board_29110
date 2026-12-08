@@ -13,6 +13,8 @@ norma:
   titulo: Guía del Perfil Básico
   edicion: "2011"
   tipo: guias
+  tipo_nombre: Guías    # opcional: nombre y orden del grupo en la biblioteca,
+  tipo_orden: 4          # solo se usan al crear el grupo
   audiencia: ""
   perfiles: [Básico]
   proposito: Procesos GP e IS para una VSE con un proyecto a la vez.
@@ -44,6 +46,7 @@ apartados:
 - Rechaza códigos repetidos y campos obligatorios vacíos.
 - No borra respuestas ni evaluaciones existentes.
 - Solo actualiza los registros presentes en los YAML; las familias creadas desde administración no se tocan.
+- Si una norma vinculada todavía no tiene YAML, avisa sin rechazar la importación; el vínculo se crea al reimportar cuando esa norma exista.
 
 ## Fuente oficial
 
