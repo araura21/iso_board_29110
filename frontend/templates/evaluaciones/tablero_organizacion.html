@@ -13,10 +13,15 @@
     <h1 class="h3 mb-1">{{ org.nombre }}</h1>
     <p class="text-body-secondary mb-0">{{ org.numero_personas }} personas · Perfil objetivo: {{ org.perfil_objetivo }}</p>
   </div>
-  {# RN-04: los tres roles pueden exportar; el servidor lo verifica de nuevo. #}
-  <div class="btn-group" role="group" aria-label="Exportar reporte">
-    <a class="btn btn-outline-primary" href="{% url 'reportes:exportar' org.pk 'pdf' %}">Exportar PDF</a>
-    <a class="btn btn-outline-primary" href="{% url 'reportes:exportar' org.pk 'xlsx' %}">Exportar hoja de cálculo</a>
+  <div class="d-flex flex-wrap gap-2">
+    {% if puede_evaluar %}
+      <a class="btn btn-primary" href="{% url 'evaluaciones:crear_evaluacion' %}?organizacion={{ org.pk }}">Nueva evaluación</a>
+    {% endif %}
+    {# RN-04: los tres roles pueden exportar; el servidor lo verifica de nuevo. #}
+    <div class="btn-group" role="group" aria-label="Exportar reporte">
+      <a class="btn btn-outline-primary" href="{% url 'reportes:exportar' org.pk 'pdf' %}">Exportar PDF</a>
+      <a class="btn btn-outline-primary" href="{% url 'reportes:exportar' org.pk 'xlsx' %}">Exportar hoja de cálculo</a>
+    </div>
   </div>
 </div>
 

@@ -10,17 +10,14 @@
         <table class="table table-sm align-middle">
           <caption class="visually-hidden">Ítems de {{ nodo.apartado.codigo }}</caption>
           <thead><tr>
-            <th scope="col">Código</th><th scope="col">Ítem</th>
-            <th scope="col">Producto esperado</th><th scope="col">Roles</th>
+            <th scope="col">Código</th>
+            <th scope="col">Ítem</th>
+            <th scope="col">Cumplimiento</th>
+            <th scope="col">Evidencias y detalle</th>
           </tr></thead>
           <tbody>
-            {% for item in nodo.items %}
-              <tr>
-                <th scope="row" class="text-nowrap">{{ item.codigo }}</th>
-                <td>{{ item.enunciado }}</td>
-                <td>{{ item.producto_esperado }}</td>
-                <td>{{ item.rol_responsable }}</td>
-              </tr>
+            {% for entrada in nodo.items %}
+              {% include "evaluaciones/_fila_item.html" %}
             {% endfor %}
           </tbody>
         </table>

@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+{% load indicadores %}
+{% block titulo %}Evidencias {{ item.codigo }} · {{ evaluacion.norma.codigo }}{% endblock %}
+{% block contenido %}
+<nav aria-label="Ruta"><ol class="breadcrumb">
+  <li class="breadcrumb-item"><a href="{% url 'evaluaciones:tablero' %}">Tablero</a></li>
+  <li class="breadcrumb-item"><a href="{% url 'evaluaciones:tablero_organizacion' evaluacion.organizacion.pk %}">{{ evaluacion.organizacion.nombre }}</a></li>
+  <li class="breadcrumb-item"><a href="{% url 'evaluaciones:lista_verificacion' evaluacion.norma.pk %}?evaluacion={{ evaluacion.pk }}#item-{{ item.pk }}">Lista {{ evaluacion.norma.codigo }}</a></li>
+  <li class="breadcrumb-item active" aria-current="page">{{ item.codigo }}</li>
+</ol></nav>
+
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+  <div>
+    <p class="text-body-secondary mb-1">{{ evaluacion.norma.codigo }} · {{ evaluacion.organizacion.nombre }} · {{ evaluacion.fecha|date:"d/m/Y" }}</p>
+    <h1 class="h3 mb-1">{{ item.codigo }} — Evidencias y detalles</h1>
+  </div>
+  <div class="d-flex align-items-center gap-2">
+    <span class="fw-semibold">{{ indicador.porcentaje_texto }}</span>
+    {% insignia_estado indicador.estado %}
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'evaluaciones:lista_verificacion' evaluacion.norma.pk %}?evaluacion={{ evaluacion.pk }}#item-{{ item.pk }}">
+      Volver a la lista
+    </a>
+  </div>
+</div>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <p class="mb-2">{{ item.enunciado }}</p>
+    <div class="small text-body-secondary d-flex flex-wrap gap-3">
+      {% if item.producto_esperado %}<span><strong>Producto esperado:</strong> {{ item.producto_esperado }}</span>{% endif %}
+      {% if item.rol_responsable %}<span><strong>Roles:</strong> {{ item.rol_responsable }}</span>{% endif %}
+      <span>
+        <strong>Valor actual:</strong>
+        {% if respuesta and respuesta.valor %}
+          <span class="badge {% if respuesta.valor == 'C' %}text-bg-success{% elif respuesta.valor == 'P' %}text-bg-warning{% elif respuesta.valor == 'NC' %}text-bg-danger{% else %}text-bg-secondary{% endif %}">
+            {{ respuesta.get_valor_display }}
+          </span>
+        {% else %}
+          <span class="badge text-bg-light text-dark border">Sin respuesta</span>
+        {% endif %}
+      </span>
+    </div>
+    {% if evaluacion.cerrada %}
+      <p class="small text-warning-emphasis mt-2 mb-0">Esta evaluación está cerrada: la información se muestra en modo solo lectura.</p>
+    {% endif %}
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-6">
+    <section class="card h-100" aria-labelledby="sec-detalle-respuesta">
+      <div class="card-body">
+        <h2 id="sec-detalle-respuesta" class="h5 mb-3">Observación, responsable y fecha</h2>
+        {% if puede_editar %}
+          <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="accion" value="detalle">
+            {% for campo in detalle_form %}
+              <div class="mb-3">
+                <label class="form-label" for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+                {{ campo }}
+                {% if campo.errors %}
+                  <div class="text-danger small mt-1">{{ campo.errors }}</div>
+                {% endif %}
+              </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary btn-sm">Guardar detalles</button>
+          </form>
+        {% else %}
+          <dl class="mb-0">
+            <dt>Observación</dt>
+            <dd>{{ respuesta.observacion|default:"Sin registrar"|linebreaksbr }}</dd>
+            <dt>Responsable</dt>
+            <dd>{{ respuesta.responsable|default:"Sin registrar" }}</dd>
+            <dt>Fecha</dt>
+            <dd>{% if respuesta and respuesta.fecha %}{{ respuesta.fecha|date:"d/m/Y" }}{% else %}Sin registrar{% endif %}</dd>
+          </dl>
+        {% endif %}
+      </div>
+    </section>
+  </div>
+
+  <div class="col-lg-6">
+    <section class="card mb-4" aria-labelledby="sec-evidencias-lista">
+      <div class="card-body">
+        <h2 id="sec-evidencias-lista" class="h5 mb-3">Evidencias adjuntas ({{ evidencias|length }})</h2>
+        {% if evidencias %}
+          <ul class="list-group list-group-flush">
+            {% for ev in evidencias %}
+              <li class="list-group-item px-0 d-flex justify-content-between align-items-start gap-2">
+                <div>
+                  {% if ev.tipo == "enlace" %}
+                    <span class="badge text-bg-info me-1">Enlace</span>
+                    <a href="{{ ev.ruta }}" target="_blank" rel="noopener noreferrer">{{ ev.descripcion|default:ev.ruta }}</a>
+                    <div class="small text-body-secondary text-break">{{ ev.ruta }}</div>
+                  {% else %}
+                    <span class="badge text-bg-secondary me-1">Archivo</span>
+                    <a href="{% url 'evaluaciones:descargar_evidencia' ev.pk %}">{{ ev.descripcion|default:ev.ruta }}</a>
+                  {% endif %}
+                </div>
+                {% if puede_editar %}
+                  <form method="post" action="{% url 'evaluaciones:eliminar_evidencia' ev.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-outline-danger" aria-label="Eliminar evidencia {{ ev.descripcion|default:ev.ruta }}">Eliminar</button>
+                  </form>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="text-body-secondary mb-0">No hay evidencias adjuntas para este ítem.</p>
+        {% endif %}
+      </div>
+    </section>
+
+    {% if puede_editar %}
+      <section class="card mb-3" aria-labelledby="sec-adjuntar-archivo">
+        <div class="card-body">
+          <h2 id="sec-adjuntar-archivo" class="h6 mb-2">Adjuntar archivo</h2>
+          <p class="small text-body-secondary mb-2">Máximo {{ tamano_maximo_mb }} MB. Extensiones permitidas: {{ extensiones_permitidas }}.</p>
+          <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="hidden" name="accion" value="archivo">
+            {% for campo in archivo_form %}
+              <div class="mb-2">
+                <label class="form-label small mb-1" for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+                {{ campo }}
+                {% if campo.errors %}
+                  <div class="text-danger small mt-1">{{ campo.errors }}</div>
+                {% endif %}
+              </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-sm btn-outline-primary">Subir archivo</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="sec-adjuntar-enlace">
+        <div class="card-body">
+          <h2 id="sec-adjuntar-enlace" class="h6 mb-2">Adjuntar enlace</h2>
+          <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="accion" value="enlace">
+            {% for campo in enlace_form %}
+              <div class="mb-2">
+                <label class="form-label small mb-1" for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+                {{ campo }}
+                {% if campo.errors %}
+                  <div class="text-danger small mt-1">{{ campo.errors }}</div>
+                {% endif %}
+              </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-sm btn-outline-primary">Guardar enlace</button>
+          </form>
+        </div>
+      </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

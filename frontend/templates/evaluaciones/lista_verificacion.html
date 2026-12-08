@@ -3,11 +3,63 @@
 {% block contenido %}
 <nav aria-label="Ruta"><ol class="breadcrumb">
   <li class="breadcrumb-item"><a href="{% url 'evaluaciones:listas' %}">Listas de verificación</a></li>
-  <li class="breadcrumb-item active" aria-current="page">{{ norma.codigo }}</li>
+  <li class="breadcrumb-item"><a href="{% url 'catalogo:ficha' norma.codigo %}">{{ norma.codigo }}</a></li>
+  <li class="breadcrumb-item active" aria-current="page">Lista de verificación</li>
 </ol></nav>
-<h1 class="h3">Lista de verificación: {{ norma.codigo }} {{ norma.titulo }}</h1>
-<p class="text-body-secondary">{{ norma.familia }} · {{ total_items }} ítem{{ total_items|pluralize:"s" }}</p>
+
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+  <div>
+    <h1 class="h3 mb-1">Lista de verificación: {{ norma.codigo }} {{ norma.titulo }}</h1>
+    <p class="text-body-secondary mb-0">{{ norma.familia }} · {{ total_items }} ítem{{ total_items|pluralize:"s" }}</p>
+  </div>
+  {% if puede_evaluar and organizaciones %}
+    <a class="btn btn-sm btn-primary" href="{% url 'evaluaciones:crear_evaluacion' %}?norma={{ norma.pk }}{% if organizacion_activa %}&amp;organizacion={{ organizacion_activa.pk }}{% endif %}">
+      Nueva evaluación
+    </a>
+  {% endif %}
+</div>
+
 {% if total_items %}
+  {% if evaluaciones_norma or organizaciones %}
+    <div class="row g-2 align-items-end mb-3">
+      {% if evaluaciones_norma %}
+        <div class="col-md-6">
+          <form method="get" class="d-flex gap-2 align-items-end">
+            <div class="flex-grow-1">
+              <label for="selector-evaluacion" class="form-label small mb-1">Evaluación registrada</label>
+              <select id="selector-evaluacion" name="evaluacion" class="form-select form-select-sm">
+                {% for ev in evaluaciones_norma %}
+                  <option value="{{ ev.pk }}"{% if evaluacion and evaluacion.pk == ev.pk %} selected{% endif %}>
+                    {{ ev.organizacion.nombre }} · {{ ev.fecha|date:"d/m/Y" }}{% if ev.cerrada %} (cerrada){% endif %}
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+            <button type="submit" class="btn btn-sm btn-outline-secondary">Cargar</button>
+          </form>
+        </div>
+      {% endif %}
+      {% if puede_evaluar and organizaciones|length > 1 %}
+        <div class="col-md-6">
+          <form method="get" class="d-flex gap-2 align-items-end">
+            <div class="flex-grow-1">
+              <label for="selector-organizacion" class="form-label small mb-1">Evaluar organización</label>
+              <select id="selector-organizacion" name="organizacion" class="form-select form-select-sm">
+                {% for org in organizaciones %}
+                  <option value="{{ org.pk }}"{% if organizacion_activa and organizacion_activa.pk == org.pk %} selected{% endif %}>
+                    {{ org.nombre }} ({{ org.perfil_objetivo.nombre }})
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+            <button type="submit" class="btn btn-sm btn-outline-secondary">Cambiar</button>
+          </form>
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  {% include "evaluaciones/_resumen_evaluacion.html" %}
   {% include "evaluaciones/_nodos_lista.html" with nodos=arbol nivel=2 %}
 {% else %}
   <p>Esta norma todavía no tiene ítems de verificación.</p>

@@ -1,0 +1,45 @@
+{% load indicadores %}
+<div id="resumen-evaluacion" class="card mb-4"{% if oob %} hx-swap-oob="outerHTML"{% endif %}>
+  <div class="card-body">
+    {% if evaluacion and indicador %}
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+          <p class="small text-body-secondary mb-1">
+            Evaluación activa: <strong>{{ evaluacion.organizacion.nombre }}</strong> · {{ evaluacion.fecha|date:"d/m/Y" }}
+            {% if evaluacion.cerrada %}<span class="badge text-bg-secondary ms-1">Cerrada</span>{% endif %}
+          </p>
+          <div class="d-flex flex-wrap align-items-center gap-3">
+            <span class="h5 mb-0" aria-live="polite">{{ indicador.porcentaje_texto }}</span>
+            <span>{% insignia_estado indicador.estado %}</span>
+            <span class="small text-body-secondary">
+              Respondidos: <strong>{{ indicador.conteo.respondidos }}/{{ indicador.conteo.total }}</strong>
+              · Brechas: <strong>{{ indicador.conteo.brechas }}</strong>
+            </span>
+          </div>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <a class="btn btn-sm btn-outline-primary" href="{% url 'evaluaciones:detalle_evaluacion' evaluacion.pk %}">Ver detalle</a>
+          <a class="btn btn-sm btn-outline-secondary" href="{% url 'evaluaciones:brechas' evaluacion.pk %}">Brechas ({{ indicador.conteo.brechas }})</a>
+          {% if puede_evaluar and not evaluacion.cerrada %}
+            <form method="post" action="{% url 'evaluaciones:cerrar_evaluacion' evaluacion.pk %}" class="d-inline">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-sm btn-outline-dark">Cerrar evaluación</button>
+            </form>
+          {% endif %}
+        </div>
+      </div>
+    {% elif organizacion_activa and puede_evaluar %}
+      <p class="mb-0">
+        Listo para evaluar <strong>{{ organizacion_activa.nombre }}</strong> en <strong>{{ norma.codigo }}</strong>.
+        Haga clic en <strong>C</strong>, <strong>P</strong>, <strong>NC</strong> o <strong>NA</strong> en cualquier ítem para iniciar y guardar automáticamente.
+      </p>
+    {% elif puede_evaluar %}
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <p class="mb-0">Registre una organización o proyecto antes de marcar los ítems de esta lista.</p>
+        <a class="btn btn-sm btn-primary" href="{% url 'evaluaciones:registrar_organizacion' %}">Registrar organización</a>
+      </div>
+    {% else %}
+      <p class="mb-0 text-body-secondary">Vista de consulta de la lista de verificación. Aún no existen evaluaciones registradas para esta norma.</p>
+    {% endif %}
+  </div>
+</div>
