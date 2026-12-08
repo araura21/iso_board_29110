@@ -26,7 +26,7 @@ Las columnas de diseño y código se completan durante la construcción. El Perf
 | RNF-03 | E0 | HU-03 | PNF-03 | `backend/apps/cuentas/` (`models.py`, `permisos.py`, `decoradores.py`) | En revisión |
 | RNF-04 | Todos | HU-24 | PNF-04 | | Pendiente |
 | RNF-05 | E0 | HU-01 | PNF-05 | | Pendiente |
-| RNF-06 | Cierre | HU-25 | PNF-06 | | Pendiente |
+| RNF-06 | Cierre | HU-25 | PNF-06 | `docs/09-entrega/manual-tecnico.md`; instalación limpia desde GitHub probada el 2026-12-07 en el equipo de I1 (migrate, importar_contenido, createsuperuser, runserver y 128 pruebas en verde) | En revisión; falta probar en otro equipo |
 | RNF-07 | Todos | HU-24 | PNF-07 | | Pendiente |
 
 ## Trazabilidad de funciones mínimas de M1 sin código RF
