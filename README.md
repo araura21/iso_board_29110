@@ -13,37 +13,64 @@ Biblioteca digital, listas de verificación y tablero de estado de la familia IS
 
 ## Requisitos
 
-- Python 3.10 o superior (el proyecto apunta a 3.12; Django 5.2 necesita 3.10+).
+- Python 3.10 o superior (el proyecto apunta a 3.12; Django 5.2 necesita 3.10+). Compruebe con `python --version`.
 - Git.
 
-## Instalación
+El paso a paso completo, con variables de entorno, puesta en producción y solución de problemas, está en el [manual técnico](docs/09-entrega/manual-tecnico.md).
+
+## Instalación desde cero
+
+1. Clonar el repositorio y entrar a la carpeta:
 
 ```bash
-python -m venv .venv
-# Windows
-.venv\Scripts\activate
-# Linux o macOS
-source .venv/bin/activate
+git clone https://github.com/araura21/iso_board_29110.git
+cd iso_board_29110
+```
 
+2. Crear y activar el entorno virtual, e instalar las dependencias.
+
+Windows (PowerShell):
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
 pip install -r backend/requirements.txt
+```
+
+Si PowerShell no deja ejecutar `Activate.ps1`, habilítelo solo para esa ventana con `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` y vuelva a activar.
+
+Linux o macOS:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r backend/requirements.txt
+```
+
+3. Crear la base de datos, cargar el contenido de las normas y crear el primer administrador (desde `backend/`, con el entorno activo):
+
+```bash
 cd backend
 python manage.py migrate
+python manage.py importar_contenido
 python manage.py createsuperuser   # queda con rol administrador
 ```
 
+`importar_contenido` puede mostrar avisos de «normas vinculadas aún no cargadas»: son vínculos a partes cuyo YAML todavía no existe y no impiden la carga.
+
 ## Ejecución
 
-Desde la carpeta `backend/`:
+Desde la carpeta `backend/`, con el entorno activo:
 
 ```bash
 python manage.py runserver
 ```
 
-Abrir http://127.0.0.1:8000/. Los usuarios y su rol (administrador, evaluador o consultor) se crean desde `/admin/` (enlace "Administración" del menú). Solo entra el rol administrador: el acceso al panel lo da el rol, no la casilla `is_staff` de Django. Si el sistema se queda sin administradores, `python manage.py createsuperuser` crea uno nuevo.
+Abrir http://127.0.0.1:8000/ e ingresar con el administrador. Los demás usuarios y su rol (administrador, evaluador o consultor) se crean desde `/admin/` (enlace "Administración" del menú). Solo entra el rol administrador: el acceso al panel lo da el rol, no la casilla `is_staff` de Django. Si el sistema se queda sin administradores, `python manage.py createsuperuser` crea uno nuevo.
 
-## Importación de contenido
+## Actualizar el contenido
 
-Desde la carpeta `backend/`, después de `migrate`:
+Para corregir una norma, edite su YAML en `contenido/iso-29110/` y vuelva a importar desde `backend/`:
 
 ```bash
 python manage.py importar_contenido            # todos los YAML de contenido/
