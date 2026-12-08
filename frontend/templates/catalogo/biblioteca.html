@@ -3,17 +3,29 @@
 {% block contenido %}
 <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
   <div>
-    <h1 class="h3 mb-1">Biblioteca de la familia ISO/IEC 29110</h1>
+    <h1 class="h3 mb-1">Biblioteca de la familia {{ familia.nombre|default:"ISO/IEC 29110" }}</h1>
     <p class="text-muted mb-0">
       {% if familia %}{{ familia.nombre }}. {% endif %}
       Consulta las partes de la familia, su propósito y el acceso al documento oficial.
     </p>
   </div>
   <div class="d-flex gap-2">
-    <a class="btn btn-outline-primary btn-sm" href="{% url 'catalogo:guia' %}">Ver guía por capítulos</a>
-    <a class="btn btn-outline-primary btn-sm" href="{% url 'catalogo:mapa' %}">Ver mapa de la familia</a>
+    <a class="btn btn-outline-primary btn-sm" href="{% url 'catalogo:guia' %}{% if familia %}?familia={{ familia.pk }}{% endif %}">Ver guía por capítulos</a>
+    <a class="btn btn-outline-primary btn-sm" href="{% url 'catalogo:mapa' %}{% if familia %}?familia={{ familia.pk }}{% endif %}">Ver mapa de la familia</a>
   </div>
 </div>
+
+{% if familias|length > 1 %}
+  <nav aria-label="Seleccionar familia de normas" class="mb-3">
+    <ul class="nav nav-pills nav-sm">
+      {% for fam in familias %}
+        <li class="nav-item">
+          <a class="nav-link{% if familia and fam.pk == familia.pk %} active{% endif %}" href="{% url 'catalogo:biblioteca' %}?familia={{ fam.pk }}">{{ fam.nombre }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+{% endif %}
 
 <form class="row g-2 mb-4" role="search" action="{% url 'catalogo:buscar' %}" method="get">
   <div class="col-sm-9 col-md-6">

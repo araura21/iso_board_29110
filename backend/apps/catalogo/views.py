@@ -12,9 +12,14 @@ from .models import Apartado, Familia, Item, Norma, TipoDocumento
 
 
 def _familia_actual(request=None):
-    # Por ahora se muestra la primera familia registrada. Si se gestionan varias,
-    # se puede seleccionar por parámetro o por contexto de usuario.
-    return Familia.objects.order_by("nombre").first()
+    """Devuelve la familia seleccionada por parámetro `?familia=<id>` o la primera registrada."""
+    if request is not None:
+        param = request.GET.get("familia", "").strip()
+        if param.isdigit():
+            elegida = Familia.objects.filter(pk=int(param)).first()
+            if elegida is not None:
+                return elegida
+    return Familia.objects.order_by("id").first()
 
 
 def _tipos_con_normas(familia):
@@ -50,6 +55,7 @@ def biblioteca(request):
     grupos, sin_tipo = _agrupar_normas(familia)
     contexto = {
         "familia": familia,
+        "familias": list(Familia.objects.order_by("id")),
         "grupos": grupos,
         "sin_tipo": sin_tipo,
         "q": request.GET.get("q", "").strip(),
