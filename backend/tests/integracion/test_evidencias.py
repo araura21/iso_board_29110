@@ -165,3 +165,45 @@ def test_consultor_y_evaluacion_cerrada_no_pueden_modificar_evidencias(
     client.force_login(evaluador)
     assert client.post(url, {"accion": "detalle", "observacion": "Tarde"}).status_code == 403
     assert client.post(url_borrar).status_code == 403
+
+
+def test_abrir_item_evidencias_exige_post(client, evaluador, organizacion, crear_norma):
+    norma = crear_norma("N-POST", {"P1": 1})
+    item = Item.objects.get(apartado__norma=norma, codigo="P1.1.1")
+    url = reverse("evaluaciones:abrir_item_evidencias", args=[norma.pk, item.pk])
+
+    client.force_login(evaluador)
+    # GET no debe crear evaluaciones ni permitir la operación (405)
+    assert client.get(url).status_code == 405
+    # POST crea/obtiene la evaluación abierta y redirige al detalle de evidencias del ítem
+    resp = client.post(url, {"organizacion": organizacion.pk})
+    assert resp.status_code == 302
+    assert f"/item/{item.pk}/" in resp.url
+
+
+def test_conforme_exige_evidencia_en_cada_item_cumplido(client, evaluador, crear_norma, crear_evaluacion):
+    """RN-02: con 100 % (todos C), basta un ítem C sin evidencia para permanecer en Casi conforme."""
+    norma = crear_norma("N-DOS", {"P1": 2})
+    evaluacion = crear_evaluacion(norma, {"P1.1.1": "C", "P1.1.2": "C"})
+    item_1 = Item.objects.get(apartado__norma=norma, codigo="P1.1.1")
+    item_2 = Item.objects.get(apartado__norma=norma, codigo="P1.1.2")
+
+    assert evaluacion.porcentaje == 100
+    assert evaluacion.estado == Estado.CASI_CONFORME.value
+
+    client.force_login(evaluador)
+    # Adjuntar evidencia solo al primer ítem: sigue en Casi conforme porque falta en P1.1.2
+    url_1 = reverse("evaluaciones:item_evidencias", args=[evaluacion.pk, item_1.pk])
+    assert client.post(url_1, {"accion": "enlace", "url": "https://ejemplo.test/ev1"}).status_code == 302
+    evaluacion.refresh_from_db()
+    assert evaluacion.estado == Estado.CASI_CONFORME.value
+
+    # El detalle lista P1.1.2 como evidencia faltante, pero ya no P1.1.1
+    detalle_html = client.get(reverse("evaluaciones:detalle_evaluacion", args=[evaluacion.pk])).content.decode()
+    assert "P1.1.2" in detalle_html and "Evidencias que faltan" in detalle_html
+
+    # Al adjuntar evidencia al segundo ítem cumplido, pasa a Conforme
+    url_2 = reverse("evaluaciones:item_evidencias", args=[evaluacion.pk, item_2.pk])
+    assert client.post(url_2, {"accion": "enlace", "url": "https://ejemplo.test/ev2"}).status_code == 302
+    evaluacion.refresh_from_db()
+    assert evaluacion.estado == Estado.CONFORME.value

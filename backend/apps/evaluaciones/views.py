@@ -248,11 +248,12 @@ def cerrar_evaluacion_vista(request, pk):
 
 
 @requiere_permiso(Accion.EVALUAR)
+@require_POST
 def abrir_item_evidencias(request, norma_pk, item_pk):
-    """Obtiene o crea la evaluación abierta de la organización para abrir los detalles del ítem (HU-14)."""
+    """Obtiene o crea por POST la evaluación abierta de la organización para abrir los detalles del ítem (HU-14)."""
     norma = get_object_or_404(Norma, pk=norma_pk)
     item = get_object_or_404(Item, pk=item_pk, apartado__norma=norma, activo=True)
-    organizacion_param = request.GET.get("organizacion", "").strip()
+    organizacion_param = request.POST.get("organizacion", "").strip()
     if organizacion_param:
         try:
             organizacion_pk = int(organizacion_param)

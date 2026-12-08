@@ -78,9 +78,11 @@
         <div class="small text-body-secondary mt-1">{{ entrada.respuesta.responsable }}</div>
       {% endif %}
     {% elif puede_editar and organizacion_activa %}
-      <a class="btn btn-sm btn-outline-secondary" href="{% url 'evaluaciones:abrir_item_evidencias' norma.pk entrada.item.pk %}?organizacion={{ organizacion_activa.pk }}">
-        Evidencias (0)
-      </a>
+      <form method="post" action="{% url 'evaluaciones:abrir_item_evidencias' norma.pk entrada.item.pk %}" class="d-inline">
+        {% csrf_token %}
+        <input type="hidden" name="organizacion" value="{{ organizacion_activa.pk }}">
+        <button type="submit" class="btn btn-sm btn-outline-secondary">Evidencias (0)</button>
+      </form>
     {% else %}
       <span class="small text-body-secondary">—</span>
     {% endif %}
