@@ -26,11 +26,12 @@ norma:
   fuentes:
     - "ISO/IEC. (2024). ISO/IEC 29110-1-2:2024 Systems and software engineering — Lifecycle profiles for Very Small Entities (VSEs) — Part 1-2: Vocabulary. https://www.iso.org/standard/85338.html"
     - "Resumen oficial y datos de la página del catálogo ISO (edición 1, mayo de 2024; CHF 0), consultados el 2026-12-07."
-    - "Guía de actividad práctica ISO/IEC 29110, ESPE, tabla 6."
+    - "Verificación cruzada en el catálogo oficial del coeditor IEC Webstore (https://webstore.iec.ch/en/publication/95155): edición 2024 a CHF 0.- (gratuito), consultado el 2026-12-08."
+    - "Guía de actividad práctica ISO/IEC 29110, ESPE, tabla 6 (indica 'Catálogo ISO'; confirmado sin costo CHF 0 en ISO e IEC)."
   normas_vinculadas: [29110-1-1]
   enlace_oficial: "https://www.iso.org/standard/85338.html"
   tipo_acceso: gratuito
-  enlace_verificado_el: 2026-12-07
+  enlace_verificado_el: 2026-12-08
 apartados:
   - codigo: VO.1
     nombre: Uso del vocabulario común

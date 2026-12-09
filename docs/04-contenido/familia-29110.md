@@ -30,7 +30,7 @@ La introducción de cada ficha se redacta a partir de fuentes oficiales, con par
 | Parte | Responsable | Introducción y fuentes | Enlace verificado (fecha) | Tipo de acceso | Lista (mín. 5) |
 |---|---|---|---|---|---|
 | 29110-1-1 | I1 | [x] borrador con resumen oficial ISO | 2026-12-07 (ISO 85337) | Gratuito: CHF 0 | [x] borrador (5 ítems, contrastar con el documento completo) |
-| 29110-1-2 | I1 | [x] borrador con resumen oficial ISO | 2026-12-07 (ISO 85338) | Gratuito: CHF 0 | [x] borrador (5 ítems, contrastar con el documento completo) |
+| 29110-1-2 | I1 | [x] borrador con resumen oficial ISO | 2026-12-08 (ISO 85338; IEC 95155) | Gratuito: CHF 0 (confirmado en ISO e IEC) | [x] borrador (5 ítems, contrastar con el documento completo) |
 | 29110-2-1 | I1 | [x] borrador con resumen oficial ISO | 2026-12-07 (ISO 62712; Amd 1: 82492) | De pago: CHF 159 | [x] borrador (5 ítems, verificar contra norma) |
 | 29110-3-1 | I1 | [x] borrador con resumen oficial ISO | 2026-12-07 (ISO 71951) | De pago: CHF 227 | [x] borrador (6 ítems, verificar contra norma) |
 | 29110-3-2 | I2 | [x] borrador con resumen oficial IEC/ISO | 2026-12-07 (IEC 63070; Amd 1: 109498) | De pago: CHF 135 (Amd 1: CHF 18) | [x] borrador (6 ítems, verificar contra norma) |
@@ -41,7 +41,7 @@ La introducción de cada ficha se redacta a partir de fuentes oficiales, con par
 | 29110-5-1-4 | I3 | [x] borrador con fuentes ISO | 2026-12-06 (ISO 86299; reemplaza 72898) | De pago: CHF 227 en la edición 2018 | [x] borrador (7 ítems, verificar contra norma) |
 | 29110-5-3 | I3 | [x] borrador con fuentes ISO | 2026-12-06 (ISO 86302; reemplaza 69049) | De pago: CHF 159 en la edición 2018 | [x] borrador (6 ítems, verificar contra norma) |
 | 29110-5-4 | I3 | [x] borrador con fuentes ISO | 2026-12-06 (ISO 82668) | pago (catálogo ISO/IEC) | [x] borrador (6 ítems, verificar contra norma) |
-| 29110-5-6-1 | I3 | [x] borrador con fuentes ISO | 2026-12-06 (ISO 86341; reemplaza 66342) | Gratuito: CHF 0 en la edición 2015 | [x] borrador (6 ítems, verificar contra norma) |
+| 29110-5-6-1 | I3 | [x] borrador con fuentes ISO | 2026-12-08 (ISO 66342; reemplazo 86341 en publicación) | Gratuito: CHF 0 en la edición vigente 2015 (tras cierre de ISO ITTF PAS) | [x] borrador (6 ítems, verificar contra norma) |
 | 29110-5-6-2 | I4 | [x] ficha completa con fuentes (edición nueva en publicación) | 2026-12-08 (plataforma de lectura del INEN) | Gratuito con registro y motivo de consulta (INEN) | [x] completa (70 tareas, 10 actividades) |
 
 ## Enlaces que aparecen en la guía
@@ -51,7 +51,7 @@ Todavía deben verificarse antes de la entrega.
 | Parte | Enlace |
 |---|---|
 | 29110-1-1:2024 | https://www.iso.org/standard/85337.html (verificado 2026-12-07) |
-| 29110-1-2:2024 | https://www.iso.org/standard/85338.html (verificado 2026-12-07) |
+| 29110-1-2:2024 | https://www.iso.org/standard/85338.html y https://webstore.iec.ch/en/publication/95155 (CHF 0, gratuito; verificados 2026-12-07 y 2026-12-08) |
 | 29110-2-1:2015 | https://www.iso.org/standard/62712.html; Amd 1:2022 https://www.iso.org/standard/82492.html; DAmd 2 https://www.iso.org/standard/94717.html (verificados 2026-12-07) |
 | 29110-3-1:2020 | https://www.iso.org/standard/71951.html (verificado 2026-12-07) |
 | 29110-3-2 Amd 1:2025 | https://webstore.iec.ch/en/publication/63070 (Amd 1: https://webstore.iec.ch/en/publication/109498; ISO 62732; verificados 2026-12-07) |
@@ -69,4 +69,14 @@ Consulta realizada el 6 de diciembre de 2026. Las páginas nuevas todavía apare
 | 29110-5-1-4 | [ISO/IEC 29110-5-1-4, ISO 86299](https://www.iso.org/standard/86299.html), en publicación | [ISO/IEC TR 29110-5-1-4:2018, ISO 72898](https://www.iso.org/standard/72898.html): CHF 227 (de pago) |
 | 29110-5-3 | [ISO/IEC 29110-5-3, ISO 86302](https://www.iso.org/standard/86302.html), en publicación | [ISO/IEC TR 29110-5-3:2018, ISO 69049](https://www.iso.org/standard/69049.html): CHF 159 (de pago) |
 | 29110-5-6-1 | [ISO/IEC 29110-5-6-1, ISO 86341](https://www.iso.org/standard/86341.html), en publicación | [ISO/IEC TR 29110-5-6-1:2015, ISO 66342](https://www.iso.org/standard/66342.html): CHF 0 (gratuito) |
+
+## Trazabilidad de tipos de acceso verificados frente a la Tabla 6
+
+Las tres partes siguientes figuran en la Tabla 6 de la guía de actividad como «Catálogo ISO» o «Verificar» y se cargan con `tipo_acceso: gratuito` tras verificación directa en los catálogos oficiales de ISO e IEC (el antiguo portal ISO ITTF Publicly Available Standards en `https://standards.iso.org/ittf/PubliclyAvailableStandards/index.html` cerró oficialmente y migró los estándares sin costo al ISO Webstore y al IEC Webstore):
+
+| Parte | Tabla 6 de la guía | Valor en YAML | Evidencia de verificación | Fecha |
+|---|---|---|---|---|
+| 29110-1-2 | Catálogo ISO | `gratuito` | ISO 85338 (`https://www.iso.org/standard/85338.html`) y coeditor IEC Webstore 95155 (`https://webstore.iec.ch/en/publication/95155`): edición 2024 a **CHF 0.-**. | 2026-12-08 |
+| 29110-5-1-1 | Verificar | `gratuito` | IEC Webstore 105847 (`https://webstore.iec.ch/en/publication/105847`): edición vigente 2025 a **CHF 0.-** (el antiguo TR 2012 retirado, IEC 11346, figura a CHF 67.-). | 2026-12-08 |
+| 29110-5-6-1 | Verificar | `gratuito` | ISO 66342 (`https://www.iso.org/standard/66342.html`): edición vigente 2015 a **CHF 0**; su reemplazo (ISO 86341) sigue en publicación sin precio asignado. | 2026-12-08 |
 
