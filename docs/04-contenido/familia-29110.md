@@ -21,7 +21,7 @@ Datos de la tabla 6 de la guía. Las ediciones provienen de ISO/IEC (2024a, 2024
 
 La guía presenta 5-6-1 y 5-6-2 en una sola fila. Aquí se separan porque cada parte necesita ficha y lista propias.
 
-"Verificar" significa que el equipo debe confirmar en ISO Publicly Available Standards si el documento sigue disponible sin costo.
+"Verificar" significa que el equipo debe confirmar en ISO Publicly Available Standards si el documento sigue disponible sin costo. Al verificar `https://standards.iso.org/ittf/PubliclyAvailableStandards/index.html` (2026-12-08), el sitio oficial informa que el portal ITTF cerró y que esos estándares gratuitos pasaron al **ISO Webstore** y al **IEC Webstore** a costo cero (`CHF 0`). Por eso, las partes verificadas a `CHF 0` en dichos catálogos oficiales se registran con `tipo_acceso: gratuito`.
 
 ## Estado de la carga
 
@@ -35,7 +35,7 @@ La introducción de cada ficha se redacta a partir de fuentes oficiales, con par
 | 29110-3-1 | I1 | [x] borrador con resumen oficial ISO | 2026-12-07 (ISO 71951) | De pago: CHF 227 | [x] borrador (6 ítems, verificar contra norma) |
 | 29110-3-2 | I2 | [x] borrador con resumen oficial IEC/ISO | 2026-12-07 (IEC 63070; Amd 1: 109498) | De pago: CHF 135 (Amd 1: CHF 18) | [x] borrador (6 ítems, verificar contra norma) |
 | 29110-4-1 | I2 | [x] borrador con resumen oficial IEC/ISO | 2026-12-07 (IEC 63001) | De pago: CHF 100 | [x] borrador (6 ítems, verificar contra norma) |
-| 29110-5-1-1 | I2 | [x] borrador con resumen oficial IEC/ISO | 2026-12-07 (IEC 105847; reemplaza 11346) | Gratuito: CHF 0 (edición 2025) | [x] borrador (8 ítems, contrastar con documento completo) |
+| 29110-5-1-1 | I2 | [x] borrador con resumen oficial IEC/ISO | 2026-12-08 (IEC 105847; reemplaza 11346) | Gratuito: CHF 0 en edición 2025 (TR 2012 retirado: CHF 67) | [x] borrador (8 ítems, contrastar con documento completo) |
 | 29110-5-1-2 | I4 | [x] ficha completa con fuentes | 2026-12-08 (plataforma de lectura del INEN) | Gratuito con registro y motivo de consulta (INEN) | [x] completa (72 tareas, 10 actividades) |
 | 29110-5-1-3 | I2 | [x] borrador con resumen oficial IEC/ISO | 2026-12-07 (IEC 60040) | De pago: CHF 204 | [x] borrador (8 ítems, verificar contra norma) |
 | 29110-5-1-4 | I3 | [x] borrador con fuentes ISO | 2026-12-06 (ISO 86299; reemplaza 72898) | De pago: CHF 227 en la edición 2018 | [x] borrador (7 ítems, verificar contra norma) |
@@ -56,7 +56,7 @@ Todavía deben verificarse antes de la entrega.
 | 29110-3-1:2020 | https://www.iso.org/standard/71951.html (verificado 2026-12-07) |
 | 29110-3-2 Amd 1:2025 | https://webstore.iec.ch/en/publication/63070 (Amd 1: https://webstore.iec.ch/en/publication/109498; ISO 62732; verificados 2026-12-07) |
 | 29110-4-1:2018 | https://webstore.iec.ch/en/publication/63001 (verificado 2026-12-07) |
-| 29110-5-1-1:2025 | https://webstore.iec.ch/en/publication/105847 (CHF 0, reemplaza TR 2012 IEC 11346; verificado 2026-12-07) |
+| 29110-5-1-1:2025 | https://webstore.iec.ch/en/publication/105847 (CHF 0, gratuito; reemplaza TR 2012 IEC 11346 de CHF 67; verificado 2026-12-08 tras cierre de ISO ITTF PAS) |
 | 29110-5-1-3:2017 | https://webstore.iec.ch/en/publication/60040 (verificado 2026-12-07) |
 | 29110-5-4:2025 | https://www.iso.org/standard/82668.html |
 

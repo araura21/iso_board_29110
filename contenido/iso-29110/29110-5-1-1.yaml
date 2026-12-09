@@ -1,6 +1,9 @@
 # Guía del Perfil de Entrada (HU-23, responsable I2 / Matías Lugmaña).
 # Redacción propia a partir del resumen público del catálogo oficial IEC/ISO y la guía de actividad. No copia texto de la norma.
-# Estado: borrador completo. La edición vigente 2025 (reemplaza al TR 2012) figura con CHF 0 en el catálogo oficial IEC Webstore.
+# Estado: borrador completo. Verificación de acceso (Tabla 6 "Verificar"): el antiguo sitio ISO ITTF Publicly Available
+# Standards cerró oficialmente y trasladó los estándares sin costo al ISO Webstore y al IEC Webstore. En el IEC Webstore
+# (publicación 105847), la edición vigente ISO/IEC 29110-5-1-1:2025 figura a CHF 0.- (gratuito), mientras que el antiguo
+# TR 2012 retirado (publicación 11346) figura a CHF 67.-. Verificado el 2026-12-08.
 familia: ISO/IEC 29110
 norma:
   codigo: 29110-5-1-1
@@ -31,12 +34,13 @@ norma:
     y criterios de transición progresiva hacia el Perfil Básico (29110-5-1-2).
   fuentes:
     - "ISO/IEC. (2025). ISO/IEC 29110-5-1-1:2025 Systems and software engineering — Life cycle profiles for very small entities (VSEs) — Part 5-1-1: Software engineering guidelines for the generic Entry profile. https://webstore.iec.ch/en/publication/105847 (reemplaza a ISO/IEC TR 29110-5-1-1:2012: https://webstore.iec.ch/en/publication/11346)"
-    - "Resumen público y disponibilidad gratuita del catálogo oficial IEC Webstore (CHF 0.-), consultados el 2026-12-07."
-    - "Guía de actividad práctica ISO/IEC 29110, ESPE, tabla 6."
+    - "ISO/IEC ITTF. Aviso oficial de cierre de Publicly Available Standards (traslado de documentos gratuitos al ISO Webstore e IEC Webstore): https://standards.iso.org/ittf/PubliclyAvailableStandards/index.html (consultado el 2026-12-08)."
+    - "Verificación de precio en catálogo oficial IEC Webstore: edición 2025 (105847) a CHF 0.- (gratuito); edición retirada TR 2012 (11346) a CHF 67.-, consultados el 2026-12-08."
+    - "Guía de actividad práctica ISO/IEC 29110, ESPE, tabla 6 (indica 'Verificar' para confirmar disponibilidad gratuita)."
   normas_vinculadas: [29110-1-1, 29110-4-1, 29110-5-1-2]
   enlace_oficial: "https://webstore.iec.ch/en/publication/105847"
   tipo_acceso: gratuito
-  enlace_verificado_el: 2026-12-07
+  enlace_verificado_el: 2026-12-08
 apartados:
   - codigo: PE.GP
     nombre: Gestión del Proyecto (Perfil de Entrada)
