@@ -1,13 +1,14 @@
 {% extends "base.html" %}
 {% block titulo %}Listas de verificación{% endblock %}
 {% block contenido %}
-<h1 class="h3 mb-3">Listas de verificación</h1>
+<header class="titular"><div><h1>Listas de verificación</h1><p class="bajada">Una lista por parte de la familia, ordenada por proceso, actividad y tarea. Elija una para evaluar una organización.</p></div></header>
 {% if normas %}
-  <ul class="list-group">
+  <ul class="indice-partes">
     {% for norma in normas %}
-      <li class="list-group-item">
-        <a href="{% url 'evaluaciones:lista_verificacion' norma.pk %}"><strong>{{ norma.codigo }}</strong> {{ norma.titulo }}</a>
-        <span class="text-body-secondary small">· {{ norma.familia }}</span>
+      <li>
+        <span class="cod">{{ norma.codigo }}</span>
+        <div><h3><a href="{% url 'evaluaciones:lista_verificacion' norma.pk %}">{{ norma.titulo }}</a></h3><p>{{ norma.familia }}</p></div>
+        <a class="btn btn-sm btn-outline-secondary" href="{% url 'evaluaciones:lista_verificacion' norma.pk %}" aria-label="Abrir lista de {{ norma.codigo }}">Abrir lista</a>
       </li>
     {% endfor %}
   </ul>

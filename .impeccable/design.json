@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T12:00:00-05:00",
+  "title": "Design System: iso_board_29110",
+  "extensions": {
+    "colorMeta": {
+      "tinta": { "role": "neutral", "displayName": "Tinta" },
+      "papel": { "role": "neutral", "displayName": "Papel" },
+      "rojo-cubierta": { "role": "primary", "displayName": "Rojo de cubierta" },
+      "azul-norma": { "role": "secondary", "displayName": "Azul de norma" },
+      "regla": { "role": "neutral", "displayName": "Regla" },
+      "gris": { "role": "neutral", "displayName": "Gris de texto secundario" },
+      "gris-claro": { "role": "neutral", "displayName": "Gris de hover" },
+      "valor-cumple": { "role": "tertiary", "displayName": "Cumple" },
+      "valor-parcial": { "role": "tertiary", "displayName": "Cumple parcialmente" },
+      "valor-no-cumple": { "role": "tertiary", "displayName": "No cumple" },
+      "valor-no-aplica": { "role": "tertiary", "displayName": "No aplica" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Titular", "purpose": "Titular de página con el código en rojo dentro." },
+      "cifra": { "displayName": "Cifra", "purpose": "Porcentaje de cumplimiento." },
+      "title": { "displayName": "Título de sección", "purpose": "Procesos y grupos." },
+      "body": { "displayName": "Texto", "purpose": "Enunciados y fichas." },
+      "label": { "displayName": "Insignia", "purpose": "Estados y valores en mayúsculas." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "cambio-de-estado", "value": "background-color .15s ease-out", "purpose": "Botones y celdas del segmentado." },
+      { "name": "fila-actualizada", "value": "background-color .6s ease-out", "purpose": "Destello azul tenue de la fila recién marcada por HTMX." }
+    ],
+    "breakpoints": [
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "992px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón primario",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal de la página (Nueva evaluación, Guardar).",
+      "html": "<button class=\"ds-btn-primary\">Nueva evaluación</button>",
+      "css": ".ds-btn-primary { background: #111418; color: #fff; border: 1px solid #111418; border-radius: 0; padding: .5rem 1rem; font: 600 1rem Archivo, system-ui, sans-serif; transition: background-color .15s ease-out; } .ds-btn-primary:hover { background: #d52b1e; border-color: #d52b1e; } .ds-btn-primary:focus-visible { outline: 3px solid #1f4e8c; outline-offset: 2px; }"
+    },
+    {
+      "name": "Botón secundario",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Acciones secundarias (Ver ficha, Exportar PDF).",
+      "html": "<button class=\"ds-btn-sec\">Ver ficha</button>",
+      "css": ".ds-btn-sec { background: #fff; color: #111418; border: 1px solid #111418; border-radius: 0; padding: .5rem 1rem; font: 600 1rem Archivo, system-ui, sans-serif; transition: background-color .15s ease-out, color .15s ease-out; } .ds-btn-sec:hover { background: #111418; color: #fff; } .ds-btn-sec:focus-visible { outline: 3px solid #1f4e8c; outline-offset: 2px; }"
+    },
+    {
+      "name": "Control segmentado",
+      "kind": "custom",
+      "refersTo": "segmento-cumple",
+      "description": "Marca un ítem como C, P, NC o NA; la celda seleccionada toma el color de su valor.",
+      "html": "<div class=\"ds-seg\" role=\"group\" aria-label=\"Evaluar ítem PM.01.01\"><button aria-pressed=\"true\" value=\"C\">C</button><button aria-pressed=\"false\" value=\"P\">P</button><button aria-pressed=\"false\" value=\"NC\">NC</button><button aria-pressed=\"false\" value=\"NA\">NA</button><button aria-label=\"Quitar respuesta\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" aria-hidden=\"true\"><path d=\"M3.5 3.5l9 9M12.5 3.5l-9 9\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"square\" fill=\"none\"/></svg></button></div>",
+      "css": ".ds-seg { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 3rem; border: 1px solid #111418; } .ds-seg button { border: 0; border-left: 1px solid #111418; background: #fff; color: #111418; font: 700 .875rem/1 Archivo, system-ui, sans-serif; height: 2.25rem; display: grid; place-items: center; cursor: pointer; } .ds-seg button:first-child { border-left: 0; } .ds-seg button:hover { background: #f4f5f7; } .ds-seg button[aria-pressed=true][value=C] { background: #1b6b3a; color: #fff; } .ds-seg button[aria-pressed=true][value=P] { background: #e0a526; } .ds-seg button[aria-pressed=true][value=NC] { background: #b42318; color: #fff; } .ds-seg button[aria-pressed=true][value=NA] { background: #5b6470; color: #fff; } .ds-seg button:focus-visible { outline: 3px solid #1f4e8c; outline-offset: 2px; }"
+    },
+    {
+      "name": "Insignia de estado",
+      "kind": "chip",
+      "description": "Estado de aplicación o valor de una respuesta.",
+      "html": "<span class=\"ds-badge\">En progreso</span>",
+      "css": ".ds-badge { display: inline-block; background: #e0a526; color: #111418; font: 700 .75rem Archivo, system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; padding: .35em .6em; border-radius: 0; }"
+    },
+    {
+      "name": "Campo de texto",
+      "kind": "input",
+      "description": "Campos de formularios y buscador.",
+      "html": "<input class=\"ds-input\" placeholder=\"Buscar norma\">",
+      "css": ".ds-input { border: 1px solid #8a9199; border-radius: 0; padding: .5rem .75rem; font: 400 1rem Archivo, system-ui, sans-serif; color: #111418; background: #fff; } .ds-input::placeholder { color: #6b7178; } .ds-input:focus { outline: 0; border-color: #1f4e8c; box-shadow: 0 0 0 3px rgba(31,78,140,.2); }"
+    },
+    {
+      "name": "Cabecera",
+      "kind": "nav",
+      "description": "Banda roja de 8 px y menú con subrayado rojo en la sección activa.",
+      "html": "<div class=\"ds-banda\"></div><nav class=\"ds-nav\"><a class=\"ds-marca\">iso_board<span>·</span>29110</a><a>Biblioteca</a><a aria-current=\"page\" class=\"on\">Listas de verificación</a><a>Tablero</a></nav>",
+      "css": ".ds-banda { height: 8px; background: #d52b1e; } .ds-nav { display: flex; align-items: center; gap: 1.4rem; height: 64px; padding: 0 1.5rem; border-bottom: 1px solid #111418; font: 500 1rem Archivo, system-ui, sans-serif; } .ds-nav a { color: #111418; text-decoration: none; padding: 1.3rem 0 1.15rem; border-bottom: 3px solid transparent; } .ds-nav a.on { border-bottom-color: #d52b1e; font-weight: 700; } .ds-marca { font-weight: 700; margin-right: 1rem; } .ds-marca span { color: #d52b1e; }"
+    },
+    {
+      "name": "Libro de cifras",
+      "kind": "custom",
+      "description": "De dónde sale el porcentaje: conteos con reglas grises.",
+      "html": "<dl class=\"ds-cifras\"><dt>Respondidos</dt><dd>66 de 72</dd><dt>Cumple</dt><dd>40</dd><dt>No cumple</dt><dd>10</dd></dl>",
+      "css": ".ds-cifras { display: grid; grid-template-columns: 1fr auto; border-top: 1px solid #e3e6ea; font: 400 .9375rem Archivo, system-ui, sans-serif; margin: 0; } .ds-cifras dt, .ds-cifras dd { padding: .45rem 0; border-bottom: 1px solid #e3e6ea; margin: 0; } .ds-cifras dd { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "La norma impresa",
+    "overview": "La aplicación se lee como la propia norma ISO/IEC: página blanca, banda roja de cubierta, tinta casi negra, reglas de 1 px y códigos de cláusula colgados en rojo. Es una herramienta de trabajo para un docente que la recorre en un proyector; todo porcentaje muestra su libro de cifras.",
+    "keyCharacteristics": ["Papel blanco y banda roja de 8 px", "Archivo como única familia", "Radio cero", "Color solo para valores y estados"],
+    "rules": [
+      { "name": "La regla del color con significado", "body": "El color saturado solo aparece para un valor de respuesta, un estado o el rojo de cubierta.", "section": "colors" },
+      { "name": "La regla sin rótulos", "body": "Nunca un rótulo sobre un titular; el código y el nombre forman el titular.", "section": "typography" },
+      { "name": "La regla del papel", "body": "Ninguna superficie se eleva; lo que se separa lleva una regla.", "section": "elevation" }
+    ],
+    "dos": ["Do poner el código en rojo dentro del titular o colgado a la izquierda", "Do acompañar todo porcentaje con su libro de cifras", "Do usar reglas de 1 px en lugar de cajas"],
+    "donts": ["Don't usar radios ni sombras", "Don't poner eyebrows sobre los titulares", "Don't construir mosaicos de indicadores", "Don't usar caracteres Unicode como íconos"]
+  }
+}

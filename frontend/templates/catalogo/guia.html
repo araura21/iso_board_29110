@@ -1,20 +1,20 @@
-﻿{% extends "base.html" %}
+{% extends "base.html" %}
 {% block titulo %}Guía por capítulos{% endblock %}
 {% block contenido %}
-<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+<header class="titular">
   <div>
-    <h1 class="h3 mb-1">Guía de la familia ISO/IEC 29110</h1>
-    <p class="text-muted mb-0">Recorre las partes de la familia por capítulos, con índice general y navegación anterior/siguiente.</p>
+    <h1>Guía de la familia ISO/IEC 29110</h1>
+    <p class="bajada">Recorre las partes de la familia por capítulos, con índice general y navegación anterior y siguiente.</p>
   </div>
-  <a class="btn btn-outline-primary btn-sm" href="{% url 'catalogo:mapa' %}">Ver mapa</a>
-</div>
+  <div class="acciones"><a class="btn btn-outline-secondary" href="{% url 'catalogo:mapa' %}">Ver mapa</a></div>
+</header>
 
 {% if not familia %}
   <div class="alert alert-warning">No hay una familia registrada todavía.</div>
 {% elif not indice %}
   <div class="alert alert-warning">No hay normas cargadas. Importa el contenido YAML.</div>
 {% else %}
-<div class="row g-4">
+<div class="row g-5">
   <aside class="col-lg-4">
     <nav aria-label="Índice general de la guía" class="card">
       <div class="card-header">
@@ -22,14 +22,14 @@
       </div>
       <div class="list-group list-group-flush">
         {% for grupo in indice %}
-          <div class="list-group-item bg-light fw-semibold">
+          <div class="list-group-item fw-bold pt-3 border-bottom border-dark">
             {% if grupo.tipo %}{{ grupo.tipo.nombre }}{% else %}Sin grupo{% endif %}
           </div>
           {% for norma in grupo.normas %}
             <a class="list-group-item list-group-item-action{% if seleccionada and norma.pk == seleccionada.pk %} active{% endif %}"
                href="{% url 'catalogo:guia' %}?norma={{ norma.codigo|urlencode }}"
                {% if seleccionada and norma.pk == seleccionada.pk %}aria-current="true"{% endif %}>
-              <span class="d-block small">{{ norma.codigo }}</span>
+              <span class="d-block small fw-bold">{{ norma.codigo }}</span>
               <span class="d-block">{{ norma.titulo }}</span>
             </a>
           {% endfor %}
@@ -42,8 +42,7 @@
     {% if seleccionada %}
       <article class="card">
         <div class="card-body">
-          <p class="text-muted mb-1">Capítulo / parte</p>
-          <h2 class="h4">{{ seleccionada.codigo }} - {{ seleccionada.titulo }}</h2>
+          <h2 class="h3 mb-3"><span class="cod-rojo me-2">{{ seleccionada.codigo }}</span>{{ seleccionada.titulo }}</h2>
           <dl class="row ficha-dato mb-0">
             <dt class="col-sm-3">Edición</dt>
             <dd class="col-sm-9">{{ seleccionada.edicion|default:"No disponible" }}</dd>
@@ -55,20 +54,20 @@
           <hr>
           <h3 class="h6">Introducción</h3>
           <p>{{ seleccionada.introduccion|default:"No disponible. Pendiente de redacción con paráfrasis y fuente." }}</p>
-          <a class="btn btn-primary btn-sm" href="{% url 'catalogo:ficha' seleccionada.codigo %}">Ver ficha completa</a>
+          <a class="btn btn-primary" href="{% url 'catalogo:ficha' seleccionada.codigo %}">Ver ficha completa</a>
         </div>
       </article>
 
       <nav class="d-flex justify-content-between gap-2 mt-3" aria-label="Navegación entre capítulos">
         {% if anterior %}
-          <a class="btn btn-outline-secondary" href="{% url 'catalogo:guia' %}?norma={{ anterior.codigo|urlencode }}">&larr; Anterior: {{ anterior.codigo }}</a>
+          <a class="btn btn-outline-secondary" href="{% url 'catalogo:guia' %}?norma={{ anterior.codigo|urlencode }}">Anterior: {{ anterior.codigo }}</a>
         {% else %}
-          <span class="btn btn-outline-secondary disabled" aria-disabled="true">&larr; Anterior</span>
+          <span class="btn btn-outline-secondary disabled" aria-disabled="true">Anterior</span>
         {% endif %}
         {% if siguiente %}
-          <a class="btn btn-outline-secondary" href="{% url 'catalogo:guia' %}?norma={{ siguiente.codigo|urlencode }}">Siguiente: {{ siguiente.codigo }} &rarr;</a>
+          <a class="btn btn-outline-secondary" href="{% url 'catalogo:guia' %}?norma={{ siguiente.codigo|urlencode }}">Siguiente: {{ siguiente.codigo }}</a>
         {% else %}
-          <span class="btn btn-outline-secondary disabled" aria-disabled="true">Siguiente &rarr;</span>
+          <span class="btn btn-outline-secondary disabled" aria-disabled="true">Siguiente</span>
         {% endif %}
       </nav>
     {% else %}

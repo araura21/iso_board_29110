@@ -8,7 +8,7 @@
   <li class="breadcrumb-item active" aria-current="page">Historial {{ norma.codigo }}</li>
 </ol></nav>
 
-<h1 class="h3">Historial de {{ norma.codigo }} en {{ organizacion.nombre }}</h1>
+<header class="titular"><div><h1><span class="codigo">{{ norma.codigo }}</span>Historial</h1><p class="bajada">{{ organizacion.nombre }} · todas las evaluaciones de la norma y comparación entre dos fechas.</p></div></header>
 
 {% if puntos %}
   {% include "evaluaciones/_grafico.html" with id="grafico-historial" tipo="line" titulo="Cumplimiento en el tiempo" serie=grafico porcentaje=1 %}
@@ -35,7 +35,7 @@
     </table>
   </div>
 
-  <h2 class="h5 mt-4">Comparar dos evaluaciones</h2>
+  <h2 class="h4 mt-5 pb-2 border-bottom border-dark">Comparar dos evaluaciones</h2>
   {% if puntos|length < 2 %}
     <p>Se necesitan al menos dos evaluaciones para comparar.</p>
   {% else %}

@@ -1,27 +1,25 @@
 {# Recursivo: un apartado con sus ítems y sus hijos. aria-level refleja la profundidad (proceso, actividad, tarea...). #}
 {% for nodo in nodos %}
-  <section class="{% if nivel > 2 %}ms-3 ps-3 border-start{% endif %} mb-3">
-    <p class="{% if nivel == 2 %}h5{% else %}h6{% endif %} mt-3" role="heading" aria-level="{{ nivel }}">
-      {{ nodo.apartado.codigo }} {{ nodo.apartado.nombre }}
-      <span class="badge text-bg-light fw-normal">{{ nodo.apartado.get_tipo_display }}</span>
+  <section class="{% if nivel == 2 %}proceso{% else %}subapartado{% endif %}">
+    <p class="rotulo-apartado {% if nivel == 2 %}h4{% else %}h6{% endif %}" role="heading" aria-level="{{ nivel }}">
+      <span class="cod">{{ nodo.apartado.codigo }}</span> {{ nodo.apartado.nombre }}
+      <span class="tipo">{{ nodo.apartado.get_tipo_display }}</span>
     </p>
     {% if nodo.items %}
-      <div class="table-responsive">
-        <table class="table table-sm align-middle">
-          <caption class="visually-hidden">Ítems de {{ nodo.apartado.codigo }}</caption>
-          <thead><tr>
-            <th scope="col">Código</th>
-            <th scope="col">Ítem</th>
-            <th scope="col">Cumplimiento</th>
-            <th scope="col">Evidencias y detalle</th>
-          </tr></thead>
-          <tbody>
-            {% for entrada in nodo.items %}
-              {% include "evaluaciones/_fila_item.html" %}
-            {% endfor %}
-          </tbody>
-        </table>
-      </div>
+      <table class="tabla-items">
+        <caption class="visually-hidden">Ítems de {{ nodo.apartado.codigo }}</caption>
+        <thead class="visually-hidden"><tr>
+          <th scope="col">Código</th>
+          <th scope="col">Ítem</th>
+          <th scope="col">Cumplimiento</th>
+          <th scope="col">Evidencias y detalle</th>
+        </tr></thead>
+        <tbody>
+          {% for entrada in nodo.items %}
+            {% include "evaluaciones/_fila_item.html" %}
+          {% endfor %}
+        </tbody>
+      </table>
     {% endif %}
     {% if nodo.hijos %}{% include "evaluaciones/_nodos_lista.html" with nodos=nodo.hijos nivel=nivel|add:1 %}{% endif %}
   </section>

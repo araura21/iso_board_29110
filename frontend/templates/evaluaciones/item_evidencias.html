@@ -9,23 +9,23 @@
   <li class="breadcrumb-item active" aria-current="page">{{ item.codigo }}</li>
 </ol></nav>
 
-<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+<header class="titular">
   <div>
-    <p class="text-body-secondary mb-1">{{ evaluacion.norma.codigo }} · {{ evaluacion.organizacion.nombre }} · {{ evaluacion.fecha|date:"d/m/Y" }}</p>
-    <h1 class="h3 mb-1">{{ item.codigo }} — Evidencias y detalles</h1>
+    <h1><span class="codigo">{{ item.codigo }}</span>Evidencias y detalles</h1>
+    <p class="bajada">{{ evaluacion.norma.codigo }} · {{ evaluacion.organizacion.nombre }} · evaluación del {{ evaluacion.fecha|date:"d/m/Y" }}</p>
   </div>
-  <div class="d-flex align-items-center gap-2">
-    <span class="fw-semibold">{{ indicador.porcentaje_texto }}</span>
+  <div class="acciones align-items-center">
+    <span class="fw-bold fs-5 me-1">{{ indicador.porcentaje_texto }}</span>
     {% insignia_estado indicador.estado %}
-    <a class="btn btn-sm btn-outline-secondary" href="{% url 'evaluaciones:lista_verificacion' evaluacion.norma.pk %}?evaluacion={{ evaluacion.pk }}#item-{{ item.pk }}">
+    <a class="btn btn-outline-secondary ms-2" href="{% url 'evaluaciones:lista_verificacion' evaluacion.norma.pk %}?evaluacion={{ evaluacion.pk }}#item-{{ item.pk }}">
       Volver a la lista
     </a>
   </div>
-</div>
+</header>
 
 <div class="card mb-4">
   <div class="card-body">
-    <p class="mb-2">{{ item.enunciado }}</p>
+    <p class="fs-5 mb-2">{{ item.enunciado }}</p>
     <div class="small text-body-secondary d-flex flex-wrap gap-3">
       {% if item.producto_esperado %}<span><strong>Producto esperado:</strong> {{ item.producto_esperado }}</span>{% endif %}
       {% if item.rol_responsable %}<span><strong>Roles:</strong> {{ item.rol_responsable }}</span>{% endif %}
@@ -36,7 +36,7 @@
             {{ respuesta.get_valor_display }}
           </span>
         {% else %}
-          <span class="badge text-bg-light text-dark border">Sin respuesta</span>
+          <span class="badge text-bg-light">Sin respuesta</span>
         {% endif %}
       </span>
     </div>
@@ -46,7 +46,7 @@
   </div>
 </div>
 
-<div class="row g-4">
+<div class="row g-5">
   <div class="col-lg-6">
     <section class="card h-100" aria-labelledby="sec-detalle-respuesta">
       <div class="card-body">
@@ -64,7 +64,7 @@
                 {% endif %}
               </div>
             {% endfor %}
-            <button type="submit" class="btn btn-primary btn-sm">Guardar detalles</button>
+            <button type="submit" class="btn btn-primary">Guardar detalles</button>
           </form>
         {% else %}
           <dl class="mb-0">
@@ -123,14 +123,23 @@
             <input type="hidden" name="accion" value="archivo">
             {% for campo in archivo_form %}
               <div class="mb-2">
+                {% if campo.field.widget.input_type == "file" %}
+                  <span class="form-label small mb-1 d-block">{{ campo.label }}</span>
+                  <div class="selector-archivo">
+                    <input type="file" name="{{ campo.html_name }}" id="{{ campo.id_for_label }}" class="archivo-input"{% if campo.field.required %} required{% endif %} aria-describedby="{{ campo.id_for_label }}-estado">
+                    <label class="btn btn-outline-secondary" for="{{ campo.id_for_label }}">Elegir archivo</label>
+                    <span class="archivo-estado" id="{{ campo.id_for_label }}-estado" aria-live="polite">Ningún archivo elegido</span>
+                  </div>
+                {% else %}
                 <label class="form-label small mb-1" for="{{ campo.id_for_label }}">{{ campo.label }}</label>
                 {{ campo }}
+                {% endif %}
                 {% if campo.errors %}
                   <div class="text-danger small mt-1">{{ campo.errors }}</div>
                 {% endif %}
               </div>
             {% endfor %}
-            <button type="submit" class="btn btn-sm btn-outline-primary">Subir archivo</button>
+            <button type="submit" class="btn btn-outline-secondary">Subir archivo</button>
           </form>
         </div>
       </section>
@@ -150,11 +159,22 @@
                 {% endif %}
               </div>
             {% endfor %}
-            <button type="submit" class="btn btn-sm btn-outline-primary">Guardar enlace</button>
+            <button type="submit" class="btn btn-outline-secondary">Guardar enlace</button>
           </form>
         </div>
       </section>
     {% endif %}
   </div>
 </div>
+{% endblock %}
+{% block scripts %}
+<script>
+  // Muestra en español el nombre del archivo elegido (el texto nativo depende del idioma del navegador).
+  document.querySelectorAll(".archivo-input").forEach(function (input) {
+    input.addEventListener("change", function () {
+      document.getElementById(input.id + "-estado").textContent =
+        input.files.length ? input.files[0].name : "Ningún archivo elegido";
+    });
+  });
+</script>
 {% endblock %}

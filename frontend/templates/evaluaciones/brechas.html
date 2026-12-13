@@ -7,15 +7,16 @@
   <li class="breadcrumb-item"><a href="{% url 'evaluaciones:detalle_evaluacion' evaluacion.pk %}">{{ evaluacion.norma.codigo }}</a></li>
   <li class="breadcrumb-item active" aria-current="page">Brechas</li>
 </ol></nav>
-<h1 class="h3">Brechas y acciones de mejora</h1>
-<p class="text-body-secondary">
-  {{ evaluacion.norma.codigo }} · evaluación del {{ evaluacion.fecha|date:"d/m/Y" }}.
+<header class="titular"><div>
+<h1><span class="codigo">{{ evaluacion.norma.codigo }}</span>Brechas y acciones de mejora</h1>
+<p class="bajada">
+  {{ evaluacion.organizacion.nombre }} · evaluación del {{ evaluacion.fecha|date:"d/m/Y" }}.
   Una brecha es un ítem marcado como No cumple o Cumple parcialmente.
   {% if evaluacion.cerrada %}La evaluación está cerrada: las acciones no se pueden editar.{% endif %}
-</p>
+</p></div></header>
 {% if brechas %}
-  <div class="table-responsive">
-    <table class="table align-middle">
+  <div>
+    <table class="table tabla-brechas">
       <caption>{{ brechas|length }} brecha{{ brechas|length|pluralize:"s" }} de la evaluación.</caption>
       <thead><tr>
         <th scope="col">Ítem</th><th scope="col">Enunciado</th><th scope="col">Valor</th>
@@ -24,7 +25,7 @@
       <tbody>
         {% for brecha in brechas %}
           <tr id="brecha-{{ brecha.pk }}">
-            <th scope="row" class="text-nowrap">{{ brecha.item.codigo }}</th>
+            <th scope="row" class="text-nowrap cod-rojo">{{ brecha.item.codigo }}</th>
             <td>{{ brecha.item.enunciado }}</td>
             <td><span class="badge {% if brecha.valor == 'NC' %}text-bg-danger{% else %}text-bg-warning{% endif %}">{{ brecha.get_valor_display }}</span></td>
             <td>

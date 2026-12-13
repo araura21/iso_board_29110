@@ -2,12 +2,15 @@
 {% load indicadores %}
 {% block titulo %}Tablero{% endblock %}
 {% block contenido %}
-<div class="d-flex justify-content-between align-items-center mb-3">
-  <h1 class="h3 mb-0">Tablero de estado</h1>
+<header class="titular">
+  <div>
+    <h1>Tablero de estado</h1>
+    <p class="bajada">Cumplimiento de cada organización según la última evaluación de cada norma.</p>
+  </div>
   {% if puede_evaluar %}
-    <a class="btn btn-primary" href="{% url 'evaluaciones:registrar_organizacion' %}">Registrar organización</a>
+    <div class="acciones"><a class="btn btn-primary" href="{% url 'evaluaciones:registrar_organizacion' %}">Registrar organización</a></div>
   {% endif %}
-</div>
+</header>
 {% if resumenes %}
   <div class="table-responsive">
     <table class="table table-hover align-middle">
@@ -27,7 +30,7 @@
             <th scope="row"><a href="{% url 'evaluaciones:tablero_organizacion' resumen.organizacion.pk %}">{{ resumen.organizacion.nombre }}</a></th>
             <td>{{ resumen.organizacion.perfil_objetivo }}</td>
             <td class="text-end">{{ resumen.filas|length }}</td>
-            <td class="text-end">{{ resumen.indicador.porcentaje_texto }}</td>
+            <td class="text-end fw-bold">{{ resumen.indicador.porcentaje_texto }}</td>
             <td>{% insignia_estado resumen.indicador.estado %}</td>
           </tr>
         {% endfor %}
