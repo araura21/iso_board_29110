@@ -75,7 +75,7 @@ Reparto de HU-23. Las introducciones se entregan el 1 de diciembre y las listas 
 | HU-24 | Verificar rendimiento y accesibilidad | RNF-04 y RNF-07 | 3 | I3 | 3 | 6 dic | Pendiente |
 | HU-25 | Manuales de usuario y técnico y [documento de mantenimiento](../09-entrega/documento-mantenimiento.md) (I2 revisa la parte técnica); instalación en otro equipo | RNF-06, IS.6.1 | 3 | I1 | 3 | 7 dic | En progreso: manuales y mantenimiento en `main` (PR #4); falta la URL de HU-28 y probar la instalación en otro equipo |
 | HU-26 | Evaluar una organización de ejemplo y generar su reporte | Entregable 6 | 2 | I4 | 3 | 6 dic | Pendiente |
-| HU-27 | Informe técnico APA 7 | Entregable 3 | 5 | I1 | 3 | 7 dic | Terminada (PR #4); actualizar si se integran HU-13, HU-14 o HU-28 |
+| HU-27 | Informe técnico APA 7 | Entregable 3 | 5 | I1 | 3 | 7 dic | Terminada (PR #4); actualizado el 13 dic con HU-13, HU-14, HU-21, las 14 partes y 153 pruebas. Falta la URL de HU-28 |
 | HU-28 | Desplegar en una URL con almacenamiento persistente y crear el usuario de prueba para el docente | Entregable 2 | 3 | I2 | 3 | 6 dic | Pendiente |
 | HU-29 | Carpeta de evidencias y presentación de 10 minutos | Entregables 4 y 7 | 3 | Todos | 3 | 8 dic | Pendiente |
 
