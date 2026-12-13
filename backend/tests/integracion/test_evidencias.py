@@ -207,3 +207,12 @@ def test_conforme_exige_evidencia_en_cada_item_cumplido(client, evaluador, crear
     assert client.post(url_2, {"accion": "enlace", "url": "https://ejemplo.test/ev2"}).status_code == 302
     evaluacion.refresh_from_db()
     assert evaluacion.estado == Estado.CONFORME.value
+
+
+def test_campo_fecha_se_muestra_en_formato_iso_para_input_date():
+    # <input type="date"> solo acepta AAAA-MM-DD; con el formato local (dd/mm/aaaa) el navegador
+    # lo muestra vacío y, al volver a guardar, la fecha se pierde.
+    from apps.evaluaciones.forms import DetalleRespuestaForm
+
+    html = str(DetalleRespuestaForm(initial={"fecha": datetime.date(2026, 12, 10)})["fecha"])
+    assert 'value="2026-12-10"' in html
