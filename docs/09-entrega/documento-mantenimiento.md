@@ -59,7 +59,7 @@ Revisión de enlaces oficiales: antes de cada entrega o semestre, abra el `enlac
 
 ## Operación
 
-- **Despliegue:** la URL y el proveedor se definen en HU-28 (I2). Los requisitos que debe cumplir cualquier alojamiento están en la sección 10 del [manual técnico](manual-tecnico.md).
+- **Despliegue:** PythonAnywhere, en <https://mattariell.pythonanywhere.com/cuentas/ingresar/> (HU-28, I2). Los requisitos que debe cumplir cualquier alojamiento están en la sección 10 del [manual técnico](manual-tecnico.md).
 - **Variables de entorno:** `DJANGO_DEBUG`, `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, `DJANGO_DB_PATH` y `DJANGO_MEDIA_ROOT`. Su significado está en el manual técnico. Los valores reales de producción no se escriben en el repositorio.
 - **Copia y restauración:** con el servidor detenido, copie el archivo SQLite y la carpeta de evidencias; para restaurar, reemplácelos por la copia. Registre cada copia en los [reportes de avance](../08-gestion-29110/04-reportes-de-avance.md).
 - **Alta y baja de usuarios:** desde el panel de administración (botón «Administración»). Solo entra el rol administrador; el acceso al panel lo da el rol, no la casilla `is_staff`. Para dar de baja a alguien con evaluaciones, desactívelo en lugar de eliminarlo. Si no queda ningún administrador, `python manage.py createsuperuser` crea uno.
@@ -81,7 +81,6 @@ Situación al 7 de diciembre de 2026.
 |---|---|---|
 | Marcado de ítems (HU-13) y evidencias (HU-14) sin implementar | La lista de verificación no se puede responder desde la interfaz | Las respuestas solo se pueden cargar desde el panel de administración; completar HU-13 y HU-14 (I2) |
 | Administración de contenido propia (HU-21) sin implementar | Normas e ítems se editan con el panel genérico de Django | Usar el panel y copiar los cambios al YAML |
-| Sistema sin desplegar (HU-28) | No hay URL pública ni usuario de prueba para el docente | Seguir la sección 10 del manual técnico |
 | 4 de las 14 partes sin YAML (3-2, 4-1, 5-1-1, 5-1-3) | Esas fichas no existen; algunos vínculos entre normas quedan pendientes | Redactar sus YAML; los vínculos se crean al reimportar |
 | Ítems de normas de pago derivados solo del resumen público | Pueden no coincidir con las tareas reales de la norma | Contrastarlos con una copia institucional (RN-06) |
 | En pantallas de menos de unos 1400 px el menú parte «Listas de verificación» en dos líneas | Solo estética | Acortar la etiqueta o ajustar el menú |

@@ -1,6 +1,6 @@
 # Enunciado del trabajo
 
-Versión: 0.1 (borrador). Fecha de revisión: ____
+Versión: 1.0. Fecha de revisión: 25 de noviembre de 2026
 
 ## Descripción
 
@@ -21,8 +21,8 @@ Los siete de [entregables](../09-entrega/entregables-rubrica.md).
 ## Instrucciones de entrega
 
 - Medio: repositorio GitHub y plataforma Moodle (confirmar).
-- Fecha: según Moodle: ____
-- Forma del sistema: URL desplegada: ____
+- Fecha: 8 de diciembre de 2026
+- Forma del sistema: URL desplegada: <https://mattariell.pythonanywhere.com/cuentas/ingresar/>
 - Usuario de prueba para el docente: se entrega por el canal de la actividad, no en el repositorio.
 
 ## Supuestos y restricciones
@@ -34,6 +34,6 @@ Los siete de [entregables](../09-entrega/entregables-rubrica.md).
 
 | Nombre | Rol | Fecha | Conformidad |
 |---|---|---|---|
-| Zaith Manangón | GP | | |
-| Matías Lugmaña | LT | | |
+| Zaith Manangón | GP | 25 nov 2026 | Conforme |
+| Matías Lugmaña | LT | 25 nov 2026 | Conforme |
 | Ing. Diego Gamboa Mgtr. | CL | | |

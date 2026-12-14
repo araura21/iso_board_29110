@@ -1,6 +1,6 @@
 # Plan del proyecto
 
-Versión: 0.1 (borrador). Aprobado por: ____ Fecha: ____
+Versión: 1.0. Aprobado por: Zaith Manangón (GP) Fecha: 25 de noviembre de 2026
 
 ## Equipo y roles (GP.1)
 

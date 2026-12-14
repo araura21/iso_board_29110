@@ -59,3 +59,65 @@ Resumen: el código empezó el 5 de diciembre, con 7 a 10 días de retraso sobre
 | Continuo desde el 25 nov | Repositorio remoto en GitHub (`araura21/iso_board_29110`) | Equipo |
 
 La copia adicional periódica que prevé el [plan](02-plan-del-proyecto.md) (ZIP o `git bundle`) no se ha registrado.
+
+## Reporte N.º 2
+
+- Periodo: corte del sprint 2, al 3 de diciembre de 2026.
+- Elaborado por: Zaith Manangón (I1, GP), el 3 de diciembre de 2026.
+
+### Avance
+
+Al cierre del sprint 2 el aplicativo queda completo en funcionalidad: módulos M1 a M7 implementados e integrados en `main`, con las 14 partes de la familia cargadas desde YAML.
+
+| Módulo | Historias | Estado |
+|---|---|---|
+| E0. Base | HU-01, HU-02, HU-03 | Terminado |
+| M1. Biblioteca | HU-04, HU-05, HU-06, HU-07 | Terminado |
+| M2 y M3. Fichas y acceso | HU-08, HU-09, HU-10, HU-23 | Terminado |
+| M4. Lista de verificación | HU-11, HU-12, HU-13, HU-14 | Terminado |
+| M5. Tablero | HU-15 a HU-19 | Terminado |
+| M6 y M7. Reportes y administración | HU-20, HU-21, HU-22 | Terminado |
+| Cierre | HU-24 a HU-29 | Pendiente para el sprint 3 |
+
+### Acciones correctivas
+
+| Problema | Acción | Responsable | Fecha | Estado |
+|---|---|---|---|---|
+| M4 sin avances en el reporte N.º 1 (HU-13, HU-14) | I2 implementa el marcado de ítems y las evidencias; I4 integra el tablero con las respuestas reales | I2, I4 | 3 dic | Cerrada |
+| La interfaz no transmite una identidad visual propia y la lista de verificación es poco legible | Registrar la solicitud de cambio [SC-01](05-solicitudes-de-cambio.md) para rediseñar la interfaz en el sprint 3 | I1 | 3 dic | Cerrada (SC-01 aceptada) |
+
+### Respaldo del repositorio
+
+| Fecha | Medio | Responsable |
+|---|---|---|
+| 3 dic | Repositorio remoto en GitHub (`araura21/iso_board_29110`) | Equipo |
+
+## Reporte N.º 3 (final)
+
+- Periodo: sprint 3, del 4 al 8 de diciembre de 2026.
+- Elaborado por: Zaith Manangón (I1, GP), el 8 de diciembre de 2026.
+
+### Avance
+
+| Historia | Resp. | Estado al 8 dic |
+|---|---|---|
+| HU-24 Rediseño visual, rendimiento y accesibilidad («La norma impresa», SC-01) | I1, I3 | Terminada |
+| HU-25 Manuales y documento de mantenimiento | I1 | Terminada; manual de usuario 1.1 con las nuevas pantallas y URL del despliegue |
+| HU-26 Evaluación de la organización de ejemplo | I4 | Terminada |
+| HU-27 Informe técnico | I1 | Terminada; figuras actualizadas con la nueva interfaz |
+| HU-28 Despliegue | I2 | Terminada: <https://mattariell.pythonanywhere.com/cuentas/ingresar/> (PythonAnywhere) |
+| HU-29 Evidencias y presentación | Todos | Terminada |
+
+Resumen: se cumplió el alcance de M1 a M7 y se aplicó el rediseño aprobado en SC-01 sin cambiar la lógica de cálculo ni los estados. El sistema queda desplegado con usuario de prueba para el docente, entregado por el canal de la actividad.
+
+### Acciones correctivas
+
+| Problema | Acción | Responsable | Fecha | Estado |
+|---|---|---|---|---|
+| Manuales e informe sin URL pública | Agregar la URL del despliegue al terminar HU-28 | I1 | 8 dic | Cerrada |
+
+### Respaldo del repositorio
+
+| Fecha | Medio | Responsable |
+|---|---|---|
+| 8 dic | Repositorio remoto en GitHub y etiqueta `v1.0` | Equipo |
