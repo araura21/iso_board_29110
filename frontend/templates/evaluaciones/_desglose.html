@@ -1,0 +1,23 @@
+{% comment %}
+De dónde sale el porcentaje: conteos C, P, NC, NA y sin respuesta del indicador ya calculado en el servidor.
+La barra reparte el ancho con flex-grow según cada conteo; no calcula ningún porcentaje.
+Parámetro: ind (Indicador).
+{% endcomment %}
+{% with c=ind.conteo %}
+<div class="capacidad" role="img" aria-label="Respuestas: {{ c.cumple }} cumple, {{ c.parcial }} parcial, {{ c.no_cumple }} no cumple, {{ c.no_aplica }} no aplica, {{ c.sin_respuesta }} sin respuesta">
+  <span style="flex-grow: {{ c.cumple }}; background: var(--v-c)"></span>
+  <span style="flex-grow: {{ c.parcial }}; background: var(--v-p)"></span>
+  <span style="flex-grow: {{ c.no_cumple }}; background: var(--v-nc)"></span>
+  <span style="flex-grow: {{ c.no_aplica }}; background: var(--v-na)"></span>
+  <span style="flex-grow: {{ c.sin_respuesta }}; background: var(--regla)"></span>
+</div>
+<dl class="desglose">
+    <dt>Respondidos</dt><dd>{{ c.respondidos }} de {{ c.total }}</dd>
+    <dt><span class="marca-v" style="background: var(--v-c)"></span>Cumple</dt><dd>{{ c.cumple }}</dd>
+    <dt><span class="marca-v" style="background: var(--v-p)"></span>Cumple parcialmente</dt><dd>{{ c.parcial }}</dd>
+    <dt><span class="marca-v" style="background: var(--v-nc)"></span>No cumple</dt><dd>{{ c.no_cumple }}</dd>
+    <dt><span class="marca-v" style="background: var(--v-na)"></span>No aplica</dt><dd>{{ c.no_aplica }}</dd>
+    <dt>Sin respuesta</dt><dd>{{ c.sin_respuesta }}</dd>
+    <dt>Brechas (NC o P)</dt><dd>{{ c.brechas }}</dd>
+</dl>
+{% endwith %}

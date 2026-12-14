@@ -8,44 +8,31 @@
   <li class="breadcrumb-item active" aria-current="page">{{ org.nombre }}</li>
 </ol></nav>
 
-<div class="d-flex flex-wrap justify-content-between align-items-start mb-3 gap-2">
+<header class="titular">
   <div>
-    <h1 class="h3 mb-1">{{ org.nombre }}</h1>
-    <p class="text-body-secondary mb-0">{{ org.numero_personas }} personas · Perfil objetivo: {{ org.perfil_objetivo }}</p>
+    <h1>{{ org.nombre }}</h1>
+    <p class="bajada">{{ org.numero_personas }} personas · Perfil objetivo: {{ org.perfil_objetivo }} · {{ resumen.filas|length }} norma{{ resumen.filas|length|pluralize:"s" }} evaluada{{ resumen.filas|length|pluralize:"s" }}</p>
   </div>
-  <div class="d-flex flex-wrap gap-2">
+  <div class="acciones">
+    {# RN-04: los tres roles pueden exportar; el servidor lo verifica de nuevo. #}
+    <a class="btn btn-outline-secondary" href="{% url 'reportes:exportar' org.pk 'pdf' %}">Exportar PDF</a>
+    <a class="btn btn-outline-secondary" href="{% url 'reportes:exportar' org.pk 'xlsx' %}">Exportar hoja de cálculo</a>
     {% if puede_evaluar %}
       <a class="btn btn-primary" href="{% url 'evaluaciones:crear_evaluacion' %}?organizacion={{ org.pk }}">Nueva evaluación</a>
     {% endif %}
-    {# RN-04: los tres roles pueden exportar; el servidor lo verifica de nuevo. #}
-    <div class="btn-group" role="group" aria-label="Exportar reporte">
-      <a class="btn btn-outline-primary" href="{% url 'reportes:exportar' org.pk 'pdf' %}">Exportar PDF</a>
-      <a class="btn btn-outline-primary" href="{% url 'reportes:exportar' org.pk 'xlsx' %}">Exportar hoja de cálculo</a>
-    </div>
   </div>
-</div>
+</header>
 
-<div class="row g-3 mb-4">
-  <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body">
-    <p class="text-body-secondary mb-1">Cumplimiento</p>
-    <p class="h4 mb-0">{{ ind.porcentaje_texto }}</p>
-  </div></div></div>
-  <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body">
-    <p class="text-body-secondary mb-1">Estado</p>
-    <p class="h4 mb-0">{% insignia_estado ind.estado %}</p>
-  </div></div></div>
-  <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body">
-    <p class="text-body-secondary mb-1">Normas evaluadas</p>
-    <p class="h4 mb-0">{{ resumen.filas|length }}</p>
-  </div></div></div>
-  <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body">
-    <p class="text-body-secondary mb-1">Brechas (NC o P)</p>
-    <p class="h4 mb-0">{{ ind.conteo.brechas }}</p>
-  </div></div></div>
-</div>
+<section class="franja" aria-label="Cumplimiento global de la organización">
+  <div>
+    <div class="cifra">{{ ind.porcentaje_texto }}</div>
+    <div class="cifra-estado mb-0">{% insignia_estado ind.estado %}</div>
+  </div>
+  <div>{% include "evaluaciones/_desglose.html" with ind=ind %}</div>
+</section>
 
 {% if resumen.filas %}
-<div class="row g-4 mb-4">
+<div class="row g-5 mb-4">
   <div class="col-lg-8">
     {% include "evaluaciones/_grafico.html" with id="grafico-normas" tipo="bar" titulo="Cumplimiento por norma" serie=resumen.grafico_normas porcentaje=1 %}
   </div>
@@ -72,12 +59,12 @@
     <tbody>
       {% for fila in resumen.filas %}
       <tr>
-        <th scope="row">{{ fila.evaluacion.norma.codigo }} <span class="fw-normal">{{ fila.evaluacion.norma.titulo }}</span></th>
+        <th scope="row"><span class="cod-rojo">{{ fila.evaluacion.norma.codigo }}</span> <span class="fw-normal">{{ fila.evaluacion.norma.titulo }}</span></th>
         <td>{{ fila.evaluacion.fecha|date:"d/m/Y" }}</td>
         <td>{{ fila.evaluacion.evaluador.nombre_visible }}</td>
         <td class="text-end">{{ fila.indicador.conteo.total }}</td>
         <td class="text-end">{{ fila.indicador.conteo.brechas }}</td>
-        <td class="text-end">{{ fila.indicador.porcentaje_texto }}</td>
+        <td class="text-end fw-bold">{{ fila.indicador.porcentaje_texto }}</td>
         <td>{% insignia_estado fila.indicador.estado %}</td>
         <td class="text-nowrap">
           <a href="{% url 'evaluaciones:detalle_evaluacion' fila.evaluacion.pk %}">Detalle<span class="visually-hidden"> de {{ fila.evaluacion.norma.codigo }}</span></a> ·

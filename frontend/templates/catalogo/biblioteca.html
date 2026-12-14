@@ -1,82 +1,69 @@
-﻿{% extends "base.html" %}
+{% extends "base.html" %}
 {% block titulo %}Biblioteca{% endblock %}
 {% block contenido %}
-<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+<header class="titular">
   <div>
-    <h1 class="h3 mb-1">Biblioteca de la familia {{ familia.nombre|default:"ISO/IEC 29110" }}</h1>
-    <p class="text-muted mb-0">
-      {% if familia %}{{ familia.nombre }}. {% endif %}
-      Consulta las partes de la familia, su propósito y el acceso al documento oficial.
-    </p>
+    <h1>Biblioteca de la familia {{ familia.nombre|default:"ISO/IEC 29110" }}</h1>
+    <p class="bajada">Las partes de la familia agrupadas por tipo de documento, con su propósito y el acceso al documento oficial. {{ total_normas }} parte{{ total_normas|pluralize:"s" }} activa{{ total_normas|pluralize:"s" }}.</p>
   </div>
-  <div class="d-flex gap-2">
-    <a class="btn btn-outline-primary btn-sm" href="{% url 'catalogo:guia' %}{% if familia %}?familia={{ familia.pk }}{% endif %}">Ver guía por capítulos</a>
-    <a class="btn btn-outline-primary btn-sm" href="{% url 'catalogo:mapa' %}{% if familia %}?familia={{ familia.pk }}{% endif %}">Ver mapa de la familia</a>
+  <div class="acciones">
+    <a class="btn btn-outline-secondary" href="{% url 'catalogo:guia' %}{% if familia %}?familia={{ familia.pk }}{% endif %}">Guía por capítulos</a>
+    <a class="btn btn-outline-secondary" href="{% url 'catalogo:mapa' %}{% if familia %}?familia={{ familia.pk }}{% endif %}">Mapa de la familia</a>
   </div>
-</div>
+</header>
 
 {% if familias|length > 1 %}
-  <nav aria-label="Seleccionar familia de normas" class="mb-3">
-    <ul class="nav nav-pills nav-sm">
+  <nav aria-label="Seleccionar familia de normas" class="mb-4">
+    <ul class="nav nav-pills">
       {% for fam in familias %}
         <li class="nav-item">
-          <a class="nav-link{% if familia and fam.pk == familia.pk %} active{% endif %}" href="{% url 'catalogo:biblioteca' %}?familia={{ fam.pk }}">{{ fam.nombre }}</a>
+          <a class="nav-link{% if familia and fam.pk == familia.pk %} active{% endif %}" href="{% url 'catalogo:biblioteca' %}?familia={{ fam.pk }}"{% if familia and fam.pk == familia.pk %} aria-current="page"{% endif %}>{{ fam.nombre }}</a>
         </li>
       {% endfor %}
     </ul>
   </nav>
 {% endif %}
 
-<form class="row g-2 mb-4" role="search" action="{% url 'catalogo:buscar' %}" method="get">
-  <div class="col-sm-9 col-md-6">
+<form class="d-flex flex-wrap align-items-end gap-2 mb-2" role="search" action="{% url 'catalogo:buscar' %}" method="get">
+  <div class="busqueda-campo">
     <label class="form-label" for="q">Buscar por código, título o introducción</label>
     <input id="q" name="q" class="form-control" type="search" value="{{ q }}" placeholder="Ejemplo: 29110-5-1-2 o gestión de proyecto">
   </div>
-  <div class="col-auto align-self-end">
-    <button class="btn btn-primary" type="submit">Buscar</button>
-  </div>
+  <button class="btn btn-primary" type="submit">Buscar</button>
 </form>
 
 {% if not familia %}
-  <div class="alert alert-warning">No hay una familia registrada todavía. Importa el contenido YAML para cargar las normas.</div>
+  <div class="alert alert-warning mt-4">No hay una familia registrada todavía. Importa el contenido YAML para cargar las normas.</div>
 {% endif %}
 
-<p class="small text-muted">Partes activas: {{ total_normas }}</p>
-
 {% for grupo in grupos %}
-  <section class="mb-4" aria-labelledby="grupo-{{ grupo.tipo.clave }}">
-    <h2 id="grupo-{{ grupo.tipo.clave }}" class="h4 border-bottom pb-2">{{ grupo.tipo.nombre }}</h2>
-    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
+  <section aria-labelledby="grupo-{{ grupo.tipo.clave }}">
+    <h2 id="grupo-{{ grupo.tipo.clave }}" class="grupo-titulo">{{ grupo.tipo.nombre }} <small>{{ grupo.normas|length }} parte{{ grupo.normas|length|pluralize:"s" }}</small></h2>
+    <ul class="indice-partes">
       {% for norma in grupo.normas %}
-        <div class="col">
-          <article class="card h-100">
-            <div class="card-body">
-              <p class="text-muted small mb-1">{{ norma.codigo }}{% if norma.edicion %} ({{ norma.edicion }}){% endif %}</p>
-              <h3 class="h6 card-title">
-                <a href="{% url 'catalogo:ficha' norma.codigo %}">{{ norma.titulo }}</a>
-              </h3>
-              <p class="card-text small">{{ norma.proposito|default:norma.introduccion|default:"Sin descripción disponible."|truncatechars:180 }}</p>
-            </div>
-            <div class="card-footer bg-transparent">
-              <a class="btn btn-sm btn-outline-secondary" href="{% url 'catalogo:ficha' norma.codigo %}">Ver ficha</a>
-            </div>
-          </article>
-        </div>
+        <li>
+          <span class="cod">{{ norma.codigo }}{% if norma.edicion %}<small>Edición {{ norma.edicion }}</small>{% endif %}</span>
+          <div>
+            <h3><a href="{% url 'catalogo:ficha' norma.codigo %}">{{ norma.titulo }}</a></h3>
+            <p>{{ norma.proposito|default:norma.introduccion|default:"Sin descripción disponible."|truncatechars:200 }}</p>
+          </div>
+          <a class="btn btn-sm btn-outline-secondary" href="{% url 'catalogo:ficha' norma.codigo %}" aria-label="Ver ficha de {{ norma.codigo }}">Ver ficha</a>
+        </li>
       {% endfor %}
-    </div>
+    </ul>
   </section>
 {% empty %}
   {% if familia %}
-    <p>No hay normas cargadas para esta familia. Ejecuta la importación de contenido.</p>
+    <p class="mt-4">No hay normas cargadas para esta familia. Ejecuta la importación de contenido.</p>
   {% endif %}
 {% endfor %}
 
 {% if sin_tipo %}
-  <section class="mb-4" aria-labelledby="grupo-sin-tipo">
-    <h2 id="grupo-sin-tipo" class="h4 border-bottom pb-2">Sin grupo</h2>
-    <ul>
+  <section aria-labelledby="grupo-sin-tipo">
+    <h2 id="grupo-sin-tipo" class="grupo-titulo">Sin grupo</h2>
+    <ul class="indice-partes">
       {% for norma in sin_tipo %}
-        <li><a href="{% url 'catalogo:ficha' norma.codigo %}">{{ norma.codigo }} - {{ norma.titulo }}</a></li>
+        <li><span class="cod">{{ norma.codigo }}</span><div><h3><a href="{% url 'catalogo:ficha' norma.codigo %}">{{ norma.titulo }}</a></h3></div><span></span></li>
       {% endfor %}
     </ul>
   </section>

@@ -64,7 +64,7 @@ class NuevaEvaluacionForm(forms.Form):
     fecha = forms.DateField(
         label="Fecha de evaluación",
         required=False,
-        widget=forms.DateInput(attrs={"type": "date", "class": "form-control"}),
+        widget=forms.DateInput(attrs={"type": "date", "class": "form-control"}, format="%Y-%m-%d"),
     )
 
     def __init__(self, *args, **kwargs):
@@ -93,7 +93,7 @@ class DetalleRespuestaForm(forms.Form):
     fecha = forms.DateField(
         label="Fecha",
         required=False,
-        widget=forms.DateInput(attrs={"type": "date", "class": "form-control"}),
+        widget=forms.DateInput(attrs={"type": "date", "class": "form-control"}, format="%Y-%m-%d"),
     )
 
 

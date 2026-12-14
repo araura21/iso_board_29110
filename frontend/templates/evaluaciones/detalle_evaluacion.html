@@ -9,55 +9,34 @@
   <li class="breadcrumb-item active" aria-current="page">{{ ev.norma.codigo }}</li>
 </ol></nav>
 
-<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+<header class="titular">
   <div>
-    <h1 class="h3 mb-1">{{ ev.norma.codigo }} {{ ev.norma.titulo }}</h1>
-    <p class="text-body-secondary mb-0">Evaluación del {{ ev.fecha|date:"d/m/Y" }} por {{ ev.evaluador.nombre_visible }}{% if ev.cerrada %} · cerrada{% endif %}</p>
+    <h1><span class="codigo">{{ ev.norma.codigo }}</span>{{ ev.norma.titulo }}</h1>
+    <p class="bajada">{{ ev.organizacion.nombre }} · evaluación del {{ ev.fecha|date:"d/m/Y" }} por {{ ev.evaluador.nombre_visible }}{% if ev.cerrada %} · cerrada{% endif %}</p>
   </div>
-  <div class="d-flex flex-wrap gap-2">
-    <a class="btn btn-sm btn-primary" href="{% url 'evaluaciones:lista_verificacion' ev.norma.pk %}?evaluacion={{ ev.pk }}">
+  <div class="acciones">
+    <a class="btn btn-primary" href="{% url 'evaluaciones:lista_verificacion' ev.norma.pk %}?evaluacion={{ ev.pk }}">
       {% if puede_evaluar and not ev.cerrada %}Evaluar / editar ítems{% else %}Ver lista evaluada{% endif %}
     </a>
     {% if puede_evaluar and not ev.cerrada %}
       <form method="post" action="{% url 'evaluaciones:cerrar_evaluacion' ev.pk %}" class="d-inline">
         {% csrf_token %}
         <input type="hidden" name="siguiente" value="detalle">
-        <button type="submit" class="btn btn-sm btn-outline-dark">Cerrar evaluación</button>
+        <button type="submit" class="btn btn-outline-secondary">Cerrar evaluación</button>
       </form>
     {% endif %}
   </div>
-</div>
+</header>
 
-<div class="row g-3 mb-4">
-  <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body">
-    <p class="text-body-secondary mb-1">Cumplimiento</p><p class="h4 mb-0">{{ ind.porcentaje_texto }}</p>
-  </div></div></div>
-  <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body">
-    <p class="text-body-secondary mb-1">Estado</p><p class="h4 mb-0">{% insignia_estado ind.estado %}</p>
-  </div></div></div>
-  <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body">
-    <p class="text-body-secondary mb-1">Respondidos</p><p class="h4 mb-0">{{ ind.conteo.respondidos }} de {{ ind.conteo.total }}</p>
-  </div></div></div>
-  <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body">
-    <p class="text-body-secondary mb-1">Brechas (NC o P)</p><p class="h4 mb-0">{{ ind.conteo.brechas }}</p>
-  </div></div></div>
-</div>
+<section class="franja" aria-label="Resultado de la evaluación">
+  <div>
+    <div class="cifra">{{ ind.porcentaje_texto }}</div>
+    <div class="cifra-estado mb-0">{% insignia_estado ind.estado %}</div>
+  </div>
+  <div>{% include "evaluaciones/_desglose.html" with ind=ind %}</div>
+</section>
 
-{% if detalle.items_sin_evidencia %}
-<div class="alert alert-warning" role="status">
-  <h2 class="h6">Evidencias que faltan para declarar Conforme</h2>
-  <ul class="mb-0">
-    {% for item in detalle.items_sin_evidencia %}
-      <li>
-        <a href="{% url 'evaluaciones:item_evidencias' ev.pk item.item_id %}"><strong>{{ item.codigo }}</strong></a>
-        {{ item.enunciado }}
-      </li>
-    {% endfor %}
-  </ul>
-</div>
-{% endif %}
-
-<div class="row g-4 mb-4">
+<div class="row g-5 mb-4">
   <div class="col-lg-8">
     {% include "evaluaciones/_grafico.html" with id="grafico-apartados" tipo="bar" titulo="Cumplimiento por proceso" serie=detalle.grafico_apartados porcentaje=1 %}
   </div>
@@ -66,7 +45,7 @@
   </div>
 </div>
 
-<div class="table-responsive">
+<div class="table-responsive mb-4">
   <table class="table align-middle">
     <caption>Cumplimiento por proceso o apartado principal.</caption>
     <thead>
@@ -82,22 +61,38 @@
     <tbody>
       {% for fila in detalle.apartados %}
       <tr>
-        <th scope="row">{{ fila.apartado.codigo }} <span class="fw-normal">{{ fila.apartado.nombre }}</span></th>
+        <th scope="row"><span class="cod-rojo">{{ fila.apartado.codigo }}</span> <span class="fw-normal">{{ fila.apartado.nombre }}</span></th>
         <td class="text-end">{{ fila.indicador.conteo.cumple }}</td>
         <td class="text-end">{{ fila.indicador.conteo.parcial }}</td>
         <td class="text-end">{{ fila.indicador.conteo.no_cumple }}</td>
         <td class="text-end">{{ fila.indicador.conteo.no_aplica }}</td>
         <td class="text-end">{{ fila.indicador.conteo.sin_respuesta }}</td>
-        <td class="text-end">{{ fila.indicador.porcentaje_texto }}</td>
+        <td class="text-end fw-bold">{{ fila.indicador.porcentaje_texto }}</td>
         <td>{% insignia_estado fila.indicador.estado %}</td>
       </tr>
       {% endfor %}
     </tbody>
   </table>
 </div>
-<p>
-  <a href="{% url 'evaluaciones:brechas' ev.pk %}">Ver brechas y acciones de mejora ({{ ind.conteo.brechas }})</a> ·
+
+<p class="d-flex flex-wrap gap-3 mb-5">
+  <a href="{% url 'evaluaciones:brechas' ev.pk %}">Ver brechas y acciones de mejora ({{ ind.conteo.brechas }})</a>
   <a href="{% url 'evaluaciones:historial' ev.organizacion.pk ev.norma.pk %}">Ver historial y comparar evaluaciones</a>
 </p>
+
+{% if detalle.items_sin_evidencia %}
+<section class="alert alert-warning" role="status" aria-labelledby="faltan-evidencias">
+  <h2 id="faltan-evidencias" class="h6">Evidencias que faltan para declarar Conforme ({{ detalle.items_sin_evidencia|length }})</h2>
+  <p class="small mb-2">Estos ítems están marcados como Cumple pero no tienen ninguna evidencia adjunta.</p>
+  <ul class="mb-0 small" style="columns: 2 22rem; column-gap: 2rem">
+    {% for item in detalle.items_sin_evidencia %}
+      <li class="mb-1">
+        <a href="{% url 'evaluaciones:item_evidencias' ev.pk item.item_id %}"><strong>{{ item.codigo }}</strong></a>
+        {{ item.enunciado }}
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
 {% endwith %}
 {% endblock %}
