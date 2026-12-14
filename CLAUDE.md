@@ -68,6 +68,7 @@ Terminar M1 a M5 (obligatorios para aprobar) antes de M6 y M7. La autenticación
 
 - `main` siempre ejecutable. Rama por historia: `feature/HU-13-marcar-items`.
 - Mensaje de commit con el ID de la historia.
+- Todo cambio entra a `main` por pull request revisado por otro integrante; no hacer push directo.
 - Nunca subir secretos, la base de datos ni archivos de evidencias.
 
 ## Evidencias ISO/IEC 29110

@@ -49,4 +49,4 @@ Los casos PU-06, PU-09, PU-10 y PU-11 prueban los casos límite de [RN-02](../01
 
 ## Informe de pruebas
 
-Registrar fecha, versión (commit), casos ejecutados, fallos, correcciones y resultado final. Se entrega en la [carpeta de evidencias](../08-gestion-29110/README.md).
+Registrar fecha, versión (commit), casos ejecutados, fallos, correcciones y resultado final. Se entrega en la [carpeta de evidencias](../08-gestion-29110/README.md). El informe en curso está en [informe-pruebas.md](informe-pruebas.md).
