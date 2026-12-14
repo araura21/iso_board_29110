@@ -28,14 +28,15 @@ norma:
   fuentes:
     - "ISO/IEC. (2015). ISO/IEC TR 29110-5-6-1:2015 Systems and software engineering - Lifecycle profiles for Very Small Entities (VSEs) - Part 5-6-1: Systems engineering - Management and engineering guide: Generic profile group: Entry profile. https://www.iso.org/standard/66342.html"
     - "ISO/IEC. (en desarrollo). ISO/IEC 29110-5-6-1 System engineering guidelines for the generic entry profile (página oficial). https://www.iso.org/standard/86341.html"
-    - "Guía de actividad práctica ISO/IEC 29110, ESPE, tabla 6."
-    - "Nota de acceso: ISO indica CHF 0 en la página del catálogo (verificado 2026-12-06); confirmar disponibilidad final de descarga."
+    - "ISO/IEC ITTF. Aviso oficial de cierre de Publicly Available Standards (traslado de documentos sin costo al ISO Webstore e IEC Webstore): https://standards.iso.org/ittf/PubliclyAvailableStandards/index.html (consultado el 2026-12-08)."
+    - "Guía de actividad práctica ISO/IEC 29110, ESPE, tabla 6 (indica 'Verificar' para confirmar acceso gratuito)."
+    - "Nota de acceso: ISO indica CHF 0 (gratuito) en la página oficial de la edición vigente 2015 (ISO 66342, verificado 2026-12-06); el reemplazo (ISO 86341) sigue en publicación sin precio asignado."
   normas_vinculadas:
     - 29110-4-6
     - 29110-5-6-2
   enlace_oficial: "https://www.iso.org/standard/66342.html"
   tipo_acceso: "gratuito"
-  enlace_verificado_el: 2026-12-06
+  enlace_verificado_el: 2026-12-08
 apartados:
   - codigo: SE
     nombre: Ingeniería de sistemas (Entrada)
