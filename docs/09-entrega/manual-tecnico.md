@@ -114,7 +114,7 @@ Los secretos, la base de datos y las evidencias no se suben al repositorio.
 
 ## 10. Puesta en producción
 
-La URL y el proveedor de alojamiento se definen en la historia HU-28 (responsable I2) y se agregarán a este manual cuando estén listos. Cualquier alojamiento debe cumplir esto:
+El sistema está desplegado en PythonAnywhere (HU-28, I2): <https://mattariell.pythonanywhere.com/cuentas/ingresar/>. Cualquier alojamiento debe cumplir esto:
 
 1. Definir `DJANGO_DEBUG=0`, `DJANGO_SECRET_KEY` y `DJANGO_ALLOWED_HOSTS` con el dominio real.
 2. Conservar en disco persistente el archivo SQLite y la carpeta de evidencias (`DJANGO_DB_PATH` y `DJANGO_MEDIA_ROOT`). Si el disco se borra en cada despliegue, se pierden las evaluaciones.
