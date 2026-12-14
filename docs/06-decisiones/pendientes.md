@@ -21,4 +21,4 @@ No quedan decisiones abiertas. Las nuevas se registran aquí con el siguiente n�
 | P-14 | Permisos | Por rol, según [RN-04](../01-requisitos/reglas-de-negocio.md) |
 | P-15 | Cliente | El docente, que valida y califica el proyecto |
 | P-16 | Tamaño del equipo | 4 estudiantes |
-| P-17 | Edición de la parte 5-1-2 | La de la guía (2011), tabla 6 |
+| P-17 | Edición de la parte 5-1-2 | La de la guía (2011), tabla 6. Modificada por [SC-04](../08-gestion-29110/05-solicitudes-de-cambio.md): se cargó la edición 2025 |
